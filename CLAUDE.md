@@ -116,3 +116,17 @@ HF_HUB_DISABLE_XET=1 ~/.cache/watch/whisperx-venv/bin/whisperx audio.wav \
 
 The user's editing style lives in the `rolland-edit-style` skill. Brand fonts are
 in `brand-kit/fonts/`.
+
+## Editing from Google Drive (worked Nov 2026)
+
+- Rolland's edit folder is `Claude-Code` in the Revia Tex Drive: `Raw Footage`
+  (input), `B-Rolls`, `Final Result` (output).
+- The Drive connector only moves files under 10 MB, both ways. For larger raw
+  footage, Rolland turns on "Anyone with the link" for the file, then
+  `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`
+  (host is allowed). The finished edit can't be uploaded back, so deliver it
+  with SendUserFile and he puts it in `Final Result` himself.
+- Sound effects: Higgsfield `search_sound_effects` + `download_sound_effect`
+  (Epidemic Sound; `pdn.epidemicsound.com` is allowed). For typing that matches
+  on-screen text exactly, cut single keystrokes out of a "typing, fast" clip and
+  place one per character.
