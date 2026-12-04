@@ -198,6 +198,10 @@ never invent one, so if this section is empty, every draft comes back with
   Best lines: "you break down everything so that a beginner can learn" and "I
   don't have any experience with sourcing and selling clothing".
 - The course includes bonus materials called The Vault.
+- A typical thrift store truckload is 43,000-44,000 lbs; he uses 43,000 lbs in
+  scripts. So a 5c/lb markup is $2,150 a load and 10c/lb is $4,300.
+- Cart history: the course cart opened, closed after 3 days as announced, and
+  reopens Dec 11 (waitlist phase). ACCESS DMs explain this; the scarcity is real.
 - Kenya buyer (Dec 2026): sells him loads at $0.19/lb, 53,000 lbs a load, so
   $10,070 a load (sale price, not profit). Gave back his first load (Dec 3
   pickup) when he had no freight 5 days out; he called back 2 days later and
