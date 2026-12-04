@@ -129,8 +129,8 @@ when an `/ig-*` skill is running. Run each step as the SKILL.md says.
   run that one as written. When he asks for content without naming one, his
   usual skills apply as before; if both clearly fit, ask which he wants.
 - **Adapting to him happens only through the pack's own input files**: his
-  voice profile at `instagram/voice.md` (the pack's `templates/voice.md`, still
-  blank; the pack says to fill it in or write it from three of his reels), plus
+  voice profile at `instagram/voice.md` (the pack's `templates/voice.md`, written
+  Dec 2026 from three of his reels; `{{...}}` fields still need his answers), plus
   the swipe file, plan and log the skills write themselves.
 - **Saving those files:** the skills read and write `~/.claude/instagram/`,
   which is wiped with each cloud container. A SessionStart hook in
