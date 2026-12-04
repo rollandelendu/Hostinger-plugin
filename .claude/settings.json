@@ -9,5 +9,17 @@
   },
   "enabledPlugins": {
     "hostinger@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mkdir -p \"$HOME/.claude\" && ln -sfn \"$CLAUDE_PROJECT_DIR/instagram\" \"$HOME/.claude/instagram\""
+          }
+        ]
+      }
+    ]
   }
 }

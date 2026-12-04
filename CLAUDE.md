@@ -133,10 +133,11 @@ when an `/ig-*` skill is running. Run each step as the SKILL.md says.
   blank; the pack says to fill it in or write it from three of his reels), plus
   the swipe file, plan and log the skills write themselves.
 - **Saving those files:** the skills read and write `~/.claude/instagram/`,
-  which is wiped with each cloud container. At the start of a session, before
-  running any `/ig-*` skill, link it to the repo folder so the files persist:
-  `mkdir -p ~/.claude && ln -sfn "$PWD/instagram" ~/.claude/instagram`
-  (run from the repo root). Commit changes to `instagram/`.
+  which is wiped with each cloud container. A SessionStart hook in
+  `.claude/settings.json` links it to the repo's `instagram/` folder so the
+  files persist; if `~/.claude/instagram` is missing, run
+  `mkdir -p ~/.claude && ln -sfn "$PWD/instagram" ~/.claude/instagram` from the
+  repo root. Commit changes to `instagram/`.
 - `/ig-viral` step 2 says to read with a browser the user drives, or have him
   paste, and explicitly says not to use a scraping service. Follow that, not
   the Apify routine above, when running `/ig-viral`.
