@@ -112,6 +112,12 @@ the words out loud. A line you would never say is not a draft, it is a retake.
   million dollars in a single year", "Goodwill bins", "resellers", "gurus",
   "comment the word access and I'll send you a link". Uses "we" when talking
   about the right way to resell ("We want to make more money than we spent").
+- **Clarity rule (his, from 5 years of posting):** write at a 7th-grade level.
+  Jargon ("brokering", technical terms) got nowhere; plain words got attention.
+  Say the action, not the label: "buying and selling truckloads of used clothing
+  with $0 upfront" (or "flipping truckloads... $0 upfront"), not "brokering".
+  Give every number its unit (cents a pound, pounds a truckload, profit per load),
+  and never leave a line a brand-new viewer would have to decode.
 - **Words I would never say out loud:** none listed yet (will add as they come
   to mind). None of the three reels use corporate or guru-marketing language
   ("unlock", "passive income", "financial freedom journey", "game-changer").
