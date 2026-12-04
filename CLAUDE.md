@@ -116,3 +116,21 @@ HF_HUB_DISABLE_XET=1 ~/.cache/watch/whisperx-venv/bin/whisperx audio.wav \
 
 The user's editing style lives in the `rolland-edit-style` skill. Brand fonts are
 in `brand-kit/fonts/`.
+
+## Instagram agent skills (`/ig-*`)
+
+Thirteen skills from github.com/Jakeschincariol/instagram-agent-skill (MIT,
+installed Dec 2026) live in `.claude/skills/ig-*`. Their working files
+(`voice.md`, `swipe.md`, `plan.md`, `log.md`) are kept in `instagram/` in this
+repo (paths rewritten from `~/.claude/instagram/`, which would be wiped with each
+cloud container). Commit changes there so they persist.
+
+- Fill in `instagram/voice.md` first; every `/ig-*` skill reads it.
+- `/ig-viral` assumes manual browsing or yt-dlp. Here, collect its data with
+  Apify instead (reel scraper with `includeSharesCount`, account medians from
+  recent posts), then feed the TSV to `swipe.py`.
+- `/ig-carousel` overlaps with `carousel-maker`; carousel-maker holds Rolland's
+  own style and post log, so prefer it for carousels.
+- Hooks: `four-step-hook` stays the default method; use `/ig-reel`'s
+  `hookscore.py` to screen out weak hooks (it catches bad hooks, it does not
+  pick winners).
