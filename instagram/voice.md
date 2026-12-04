@@ -13,42 +13,132 @@ the words out loud. A line you would never say is not a draft, it is a retake.
 
 ---
 
+> Written by Claude on 2026-12-04 from three reels (DgI8-MqRc6t, DgX0RSqRkUz,
+> Dgaw2fxxjDd): their captions, their WhisperX transcripts and their frames.
+> Anything marked `{{...}}` was not in the reels and still needs Rolland's
+> answer.
+
 ## Who I am
 
-- **Name:**
-- **Handle:**
-- **What I do, in one sentence:**
-- **Who I am talking to:** (be specific: "photographers charging under $2,000",
-  not "creatives")
-- **What I sell:**
+- **Name:** Rolland Elendu
+- **Handle:** @rollandelendu
+- **What I do, in one sentence:** I teach people how to make money flipping used
+  clothing at wholesale volume (bales, brokering, donation bins, bin stores),
+  not by thrifting single pieces.
+- **Who I am talking to:** resellers and would-be resellers who thrift Goodwill
+  bins and sell piece by piece on eBay, Depop or vintage, and want a faster way
+  to their first $10,000 with little or no money upfront.
+- **What I sell:** seven mini courses, one for each way to make money with used
+  clothing (donation bins, brokering, sorting mixed loads into 100 lb bales,
+  flipping bales as-is, selling bales piece by piece, thrifting, opening a bin
+  store), delivered as full lessons through the keyword DM.
 
 ## What I sound like
 
-- **Three of my own reels or captions that sound most like me:** (paste them)
-- **On camera I am:** (fast and loud / dry / calm / funny / deadpan)
-- **Words I actually use:**
-- **Words I would never say out loud:**
-- **Do I swear:** (yes / mild / no)
-- **Emoji in captions:** (never / one, rarely / freely)
-- **Face on camera:** (always / sometimes / faceless)
-- **Voiceover or to-camera:**
-- **Pace:** (words per minute, if you have timed yourself reading a script.
-  `beats.py --wpm` uses this. Most people are between 150 and 200.)
+- **Three of my own reels or captions that sound most like me:**
+
+  1. *8 ways to flip used clothing (DgI8-MqRc6t, 100 s, to camera):* "Did you
+     know that there are seven to eight ways to make money flipping used
+     clothing and most people pick the slowest and the least profitable way?
+     Number one is donation bins. You just set up donation bins like non-profits
+     do. You collect free clothes and you sell thousands of dollars worth of
+     used clothing. Number two is brokering. You pretty much just buy truckloads
+     of excess donations from thrift stores and then you resell those to used
+     clothing wholesalers at a markup, but you do the whole thing without
+     spending any of your money upfront. [...] I just dropped seven courses
+     teaching all seven ways and if you want a full lesson on how to start
+     either one of those just comment access and I'll send you the link."
+     Caption: "8 different ways to make money flipping used clothing and most
+     people still pick the slowest, least profitable way to make money with used
+     clothing: thrifting and flipping. There are faster ways that don't involve
+     digging through Goodwill bins, including the one I used to generate
+     $500,000 in a single year without listing a single item. Want a deeper
+     dive? Comment ACCESS and I'll send you the link."
+
+  2. *$200 to $400 in 60 seconds (DgX0RSqRkUz, 63 s, to camera):* "In just 60
+     seconds, I'm going to show you how to take $200 and turn it into $400 this
+     month in just four easy steps. I want you to Google used clothing
+     wholesalers in [your big city]. So for example, it's going to be used
+     clothing wholesalers in Los Angeles, California. Next, I want you to call
+     them and say you want to buy a hundred pound bale of t-shirts and ask if
+     they have any bales available. Once you find one, take $200 and head on
+     over there and buy two bales of t-shirts. Now with those bales still in
+     your car, I want you to drive straight to a Goodwill bin where you'll find
+     resellers who are just lurking. I want you to resell both bales to a
+     reseller there for double. Congrats, you just turned $200 into $400. Now,
+     if you want to learn how to buy your next set of bales for even cheaper and
+     how to sell them out even faster, I just filmed an entire lesson where I
+     show you how to do that step by step. And if you want access, just comment
+     the word access and I'll send you a link."
+
+  3. *5 mistakes (Dgaw2fxxjDd, 91 s, to camera):* "Avoid these five mistakes if
+     you want your first $10,000 in 30 days as a reseller. First, stop spending
+     five hours going through bins at Goodwill. We want to spend time making
+     money, not spending money on overpriced items. Number two, speaking of
+     overpriced items, you need to stop overpaying for things you want to make
+     money on. We want to make more money than we spent and I don't mean we
+     bought for 40 and sold for 60. That's a $20 profit. That's not more money
+     than we spent. I mean, we buy for 40 and we sell for more than 80. That's
+     what I'm talking about. Number three, stop spending hours optimizing
+     keywords for your listings. I know that's what the fake reselling gurus
+     taught you, but those guys have a job and no freedom. We're trying to make
+     money, not become search engine optimization experts trapped in an
+     apartment. Number four, stop watching reselling gurus who claim to be
+     making 6 figures on eBay, Depop or vintage by selling piece by piece.
+     They're all traveling in the wrong direction anyway so following them means
+     you're traveling in the wrong direction too. Listen, take it from someone
+     who has sold over 9 million pounds of used clothing and generated half a
+     million dollars in a single year. I just recorded a full lesson that goes
+     even deeper and shows you step by step how I went from broke to generating
+     half a million dollars in a single year with no money down whatsoever. And
+     if you want access, just comment the word access and I'll send you a link."
+
+- **On camera I am:** fast and energetic, warm, big smile, talks with his hands
+  constantly. Direct and a little cheeky when calling out gurus ("fake reselling
+  gurus", "trapped in an apartment"). Coaches the viewer step by step ("I want
+  you to...", "Congrats, you just...").
+- **Words I actually use:** "pretty much", "you just", "I want you to", "Number
+  one / number two", "Listen,", "take it from someone who...", "That's what I'm
+  talking about", "Congrats, you just...", "head on over there", "lurking",
+  "flip", "bales", "100 pound bales", "truckloads", "brokering", "markup",
+  "for double", "zero dollars upfront", "no money down whatsoever", "half a
+  million dollars in a single year", "Goodwill bins", "resellers", "gurus",
+  "comment the word access and I'll send you a link". Uses "we" when talking
+  about the right way to resell ("We want to make more money than we spent").
+- **Words I would never say out loud:** {{not answerable from the reels; add
+  any}}. None of the three reels use corporate or guru-marketing language
+  ("unlock", "passive income", "financial freedom journey", "game-changer").
+- **Do I swear:** no (none in these three reels) {{confirm}}
+- **Emoji in captions:** never (none in the one caption with text) {{confirm}}
+- **Face on camera:** always
+- **Voiceover or to-camera:** to-camera, selfie framing, lav mic, filmed at home.
+  Serif on-screen text for the hook and list numbers, plus B-roll overlays
+  (Google search screen, flying cash).
+- **Pace:** about 190 words per minute (measured: 200, 190 and 179 wpm across
+  the three reels)
 
 ## My positions
 
 Three to five things I believe that some of my audience does not. These are
 where the good reels come from.
 
-1.
-2.
-3.
+1. Thrifting and selling piece by piece is the slowest, least profitable way to
+   make money with used clothing. Volume (bales, brokering, bins) beats digging
+   through Goodwill bins.
+2. A flip that isn't at least double isn't worth it: buy for 40, sell for more
+   than 80. Buying at 40 and selling at 60 is not "making more than you spent".
+3. Spending hours on keyword/SEO optimization for listings is a waste of time;
+   the gurus who teach it "have a job and no freedom".
+4. Reselling gurus making "6 figures" on eBay, Depop or vintage piece by piece
+   are going in the wrong direction, and following them takes you the wrong
+   direction too.
+5. You can start with zero dollars upfront (brokering) and make thousands.
 
 ## Off limits
 
-- **Topics I do not post about:**
-- **Clients, numbers or names I cannot say publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
+- **Topics I do not post about:** {{fill in}}
+- **Clients, numbers or names I cannot say publicly:** {{fill in}}
+- **Claims I am not allowed to make:** {{fill in, e.g. income guarantees}}
 
 ## Proof I can use
 
@@ -56,12 +146,15 @@ Real numbers, outcomes and stories I am happy to put my name on. The skills will
 never invent one, so if this section is empty, every draft comes back with
 `{{your number}}` in it.
 
--
--
--
+- Sold over 9 million pounds of used clothing.
+- Generated $500,000 (half a million dollars) in a single year, without listing
+  a single item, starting with no money down.
+- Went from broke to that $500,000 year.
+- {{more: student results, a specific deal, how long you've been doing this}}
 
 ## The ask
 
-- **My keyword CTA, if I use one:** (one word, sayable, no spaces)
-- **What the keyword sends them:**
-- **Where my link goes:**
+- **My keyword CTA, if I use one:** ACCESS
+- **What the keyword sends them:** a link to a full lesson on the topic of the
+  reel, from the seven courses (one per way to make money with used clothing).
+- **Where my link goes:** {{fill in; usedclothingincomemastery.com?}}
