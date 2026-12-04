@@ -48,8 +48,12 @@ ENGAGE  (5 reach / 3 peers / 2 buyers)
   peers   @shopoldschoolvintage (5.4K)  @torgomvintageclothing (66.4K)
           @timelessvintageorange (71.1K). Every day. Reply to their stories too;
           this is the group that comments back.
-  buyers  {{pending: 2 people from the ACCESS DMs}}. Comment for weeks before any
-          DM, and never pitch in a comment.
+  buyers  @gnf_vault (22 followers; Carhartt/Free People finds, website coming soon)
+          @melzvintage (474; Depop vintage + home, posts hauls and sales)
+          Both commented ACCESS and got the waitlist link; both follow you.
+          Comment on their posts for weeks before any DM, and never pitch in a
+          comment. Small accounts notice every comment, so make it specific to the
+          item or the haul.
 ```
 
 Held for later (true, from this week, not used yet):
