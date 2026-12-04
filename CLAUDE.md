@@ -119,18 +119,24 @@ in `brand-kit/fonts/`.
 
 ## Instagram agent skills (`/ig-*`)
 
-Thirteen skills from github.com/Jakeschincariol/instagram-agent-skill (MIT,
-installed Dec 2026) live in `.claude/skills/ig-*`. Their working files
-(`voice.md`, `swipe.md`, `plan.md`, `log.md`) are kept in `instagram/` in this
-repo (paths rewritten from `~/.claude/instagram/`, which would be wiped with each
-cloud container). Commit changes there so they persist.
+Thirteen skills from github.com/Jakeschincariol/instagram-agent-skill (MIT)
+live in `.claude/skills/ig-*`, **unmodified**. Rolland is testing the whole pack
+as its author built it. Do not edit these files, and do not swap in, merge or
+layer his other skills (four-step-hook, carousel-maker, open-loop-script, etc.)
+when an `/ig-*` skill is running. Run each step as the SKILL.md says.
 
-- Fill in `instagram/voice.md` first; every `/ig-*` skill reads it.
-- `/ig-viral` assumes manual browsing or yt-dlp. Here, collect its data with
-  Apify instead (reel scraper with `includeSharesCount`, account medians from
-  recent posts), then feed the TSV to `swipe.py`.
-- `/ig-carousel` overlaps with `carousel-maker`; carousel-maker holds Rolland's
-  own style and post log, so prefer it for carousels.
-- Hooks: `four-step-hook` stays the default method; use `/ig-reel`'s
-  `hookscore.py` to screen out weak hooks (it catches bad hooks, it does not
-  pick winners).
+- **His existing skills stay as they were.** When he names an `/ig-*` skill,
+  run that one as written. When he asks for content without naming one, his
+  usual skills apply as before; if both clearly fit, ask which he wants.
+- **Adapting to him happens only through the pack's own input files**: his
+  voice profile at `instagram/voice.md` (the pack's `templates/voice.md`, still
+  blank; the pack says to fill it in or write it from three of his reels), plus
+  the swipe file, plan and log the skills write themselves.
+- **Saving those files:** the skills read and write `~/.claude/instagram/`,
+  which is wiped with each cloud container. At the start of a session, before
+  running any `/ig-*` skill, link it to the repo folder so the files persist:
+  `mkdir -p ~/.claude && ln -sfn "$PWD/instagram" ~/.claude/instagram`
+  (run from the repo root). Commit changes to `instagram/`.
+- `/ig-viral` step 2 says to read with a browser the user drives, or have him
+  paste, and explicitly says not to use a scraping service. Follow that, not
+  the Apify routine above, when running `/ig-viral`.
