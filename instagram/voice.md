@@ -25,9 +25,16 @@ the words out loud. A line you would never say is not a draft, it is a retake.
 - **What I do, in one sentence:** I teach people how to make money flipping used
   clothing at wholesale volume (bales, brokering, donation bins, bin stores),
   not by thrifting single pieces.
-- **Who I am talking to:** resellers and would-be resellers who thrift Goodwill
-  bins and sell piece by piece on eBay, Depop or vintage, and want a faster way
-  to their first $10,000 with little or no money upfront.
+- **Who I am talking to:** resellers who dig through bins and sell piece by
+  piece, and are worn out by it: hours at the bins, hours prepping and listing,
+  having to learn SEO to get seen, packing every sale and driving to the post
+  office. People who gave reselling a real try and it isn't what they pictured,
+  whose reselling business is failing, or who dream of 6 or 7 figures but can't
+  see a path there from where they are. Also: people who know wholesalers make
+  more but don't know how to make the switch; beginners looking for a low-risk
+  business with 6-7 figure potential; side hustlers who want a path out of their
+  9 to 5; and would-be clothing-brand founders (used clothing is something people
+  already buy, no convincing needed).
 - **What I sell:** seven mini courses, one for each way to make money with used
   clothing (donation bins, brokering, sorting mixed loads into 100 lb bales,
   flipping bales as-is, selling bales piece by piece, thrifting, opening a bin
@@ -133,6 +140,11 @@ where the good reels come from.
    are going in the wrong direction, and following them takes you the wrong
    direction too.
 5. You can start with zero dollars upfront (brokering) and make thousands.
+6. Piece-by-piece reselling is capped: the best you can do is whatever you can
+   physically get done in 24 hours. Wholesaling isn't.
+7. Brokering truckloads may be the best business model there is: you can do it
+   from anywhere (he has sold loads from a bar on a Saturday night, by email
+   and text).
 
 ## Off limits
 
@@ -152,6 +164,14 @@ never invent one, so if this section is empty, every draft comes back with
 - Generated $500,000 (half a million dollars) in a single year, without listing
   a single item, starting with no money down.
 - Went from broke to that $500,000 year.
+- Featured in news articles and local magazines.
+- Comes from a family of used clothing wholesalers (grandparents, parents,
+  uncles and aunties).
+- First person teaching used clothing wholesaling, 5 years ago, and still the
+  only one teaching it.
+- Studied computer science; builds AI automations (an email automation found
+  12 European load options for a client without him emailing a supplier or
+  googling one himself).
 - Student review, Michael (course student, no prior experience; a review of
   the course content, not an income result). Quote it exactly, never edit it
   into a money claim:
