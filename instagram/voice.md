@@ -152,8 +152,33 @@ never invent one, so if this section is empty, every draft comes back with
 - Generated $500,000 (half a million dollars) in a single year, without listing
   a single item, starting with no money down.
 - Went from broke to that $500,000 year.
-- Student reviews of the course: {{paste the exact review text and the
-  student's name or handle before using one}}
+- Student review, Michael (course student, no prior experience; a review of
+  the course content, not an income result). Quote it exactly, never edit it
+  into a money claim:
+
+  > I've only just started the course, but I already appreciate the content.
+  > I like how the videos are in bite-sized chunks, because I have limited time
+  > this month, and the shorter videos help me digest the info whenever I have
+  > time.
+  >
+  > I'm trying to do about 10% of the videos per day and hopefully finish in 10
+  > days or so.
+  >
+  > The information itself is exactly what I was hoping to get. I was worried
+  > that I wouldn't be able to follow along, because I don't have any
+  > experience with sourcing and selling clothing, but you break down
+  > everything so that a beginner can learn.
+  >
+  > I also got The Vault materials, and they are super helpful, as well.
+  >
+  > Thanks for putting this together!
+  >
+  > -Michael
+
+  Best lines: "you break down everything so that a beginner can learn" and "I
+  don't have any experience with sourcing and selling clothing".
+- The course includes bonus materials called The Vault.
+- {{more student reviews or results as they come in}}
 
 ## The ask
 
