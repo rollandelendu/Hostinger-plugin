@@ -38,14 +38,16 @@ STORIES  every day, 3 to 5 frames. Tue: the Kenya load videos. Thu: question box
          first replies. Every frame ends on ACCESS or a DM prompt.
 
 ENGAGE  (5 reach / 3 peers / 2 buyers)
-  reach   pool of 8, rotate 5 a day so the round stays at 10 accounts / 20 min:
+  reach   pool of 7, rotate 5 a day so the round stays at 10 accounts / 20 min:
           A  @jacob_harveyy (347K)  @reunionupland (205K)  @edjvntge (575K)
-             @torgomvintageclothing (66.4K)  @kaywayshop (100K)
-          B  @vibn (145K)  @undisputedprinciples (182K)  @thrift_con (254K)
-             + @jacob_harveyy  @kaywayshop
+             @kaywayshop (100K)  @thrift_con (254K)
+          B  @vibn (145K)  @undisputedprinciples (182K)
+             + @jacob_harveyy  @kaywayshop  @reunionupland
           Mon/Wed/Fri/Sun: list A.  Tue/Thu/Sat: list B.
           Comment early, before the thread is 200 deep. Hand to /ig-comment.
-  peers   {{pending: 3 small reselling accounts}}
+  peers   @shopoldschoolvintage (5.4K)  @torgomvintageclothing (66.4K)
+          @timelessvintageorange (71.1K). Every day. Reply to their stories too;
+          this is the group that comments back.
   buyers  {{pending: 2 people from the ACCESS DMs}}. Comment for weeks before any
           DM, and never pitch in a comment.
 ```
