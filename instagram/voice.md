@@ -15,8 +15,8 @@ the words out loud. A line you would never say is not a draft, it is a retake.
 
 > Written by Claude on 2026-12-04 from three reels (DgI8-MqRc6t, DgX0RSqRkUz,
 > Dgaw2fxxjDd): their captions, their WhisperX transcripts and their frames.
-> Anything marked `{{...}}` was not in the reels and still needs Rolland's
-> answer.
+> Gaps filled in from Rolland's answers the same day. Anything still marked
+> `{{...}}` needs his input.
 
 ## Who I am
 
@@ -105,11 +105,11 @@ the words out loud. A line you would never say is not a draft, it is a retake.
   million dollars in a single year", "Goodwill bins", "resellers", "gurus",
   "comment the word access and I'll send you a link". Uses "we" when talking
   about the right way to resell ("We want to make more money than we spent").
-- **Words I would never say out loud:** {{not answerable from the reels; add
-  any}}. None of the three reels use corporate or guru-marketing language
+- **Words I would never say out loud:** none listed yet (will add as they come
+  to mind). None of the three reels use corporate or guru-marketing language
   ("unlock", "passive income", "financial freedom journey", "game-changer").
-- **Do I swear:** no (none in these three reels) {{confirm}}
-- **Emoji in captions:** never (none in the one caption with text) {{confirm}}
+- **Do I swear:** mild
+- **Emoji in captions:** never
 - **Face on camera:** always
 - **Voiceover or to-camera:** to-camera, selfie framing, lav mic, filmed at home.
   Serif on-screen text for the hook and list numbers, plus B-roll overlays
@@ -136,9 +136,11 @@ where the good reels come from.
 
 ## Off limits
 
-- **Topics I do not post about:** {{fill in}}
-- **Clients, numbers or names I cannot say publicly:** {{fill in}}
-- **Claims I am not allowed to make:** {{fill in, e.g. income guarantees}}
+- **Topics I do not post about:** anything outside my niche (making money with
+  used clothing)
+- **Clients, numbers or names I cannot say publicly:** none at the moment
+- **Claims I am not allowed to make:** never promise or guarantee that anyone
+  will make a certain amount of money
 
 ## Proof I can use
 
@@ -150,11 +152,15 @@ never invent one, so if this section is empty, every draft comes back with
 - Generated $500,000 (half a million dollars) in a single year, without listing
   a single item, starting with no money down.
 - Went from broke to that $500,000 year.
-- {{more: student results, a specific deal, how long you've been doing this}}
+- Student reviews of the course: {{paste the exact review text and the
+  student's name or handle before using one}}
 
 ## The ask
 
 - **My keyword CTA, if I use one:** ACCESS
 - **What the keyword sends them:** a link to a full lesson on the topic of the
   reel, from the seven courses (one per way to make money with used clothing).
-- **Where my link goes:** {{fill in; usedclothingincomemastery.com?}}
+- **Where my link goes:** depends on the launch phase:
+  - Waitlist open: usedclothingmasterywaitlist.com (get on the waitlist).
+  - Early access for waitlist members: the link is emailed to waitlist members.
+  - Public access open: usedclothingincomemastery.com.
