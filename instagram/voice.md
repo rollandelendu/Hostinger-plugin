@@ -198,6 +198,11 @@ never invent one, so if this section is empty, every draft comes back with
   Best lines: "you break down everything so that a beginner can learn" and "I
   don't have any experience with sourcing and selling clothing".
 - The course includes bonus materials called The Vault.
+- Kenya buyer (Dec 2026): sells him loads at $0.19/lb, 53,000 lbs a load, so
+  $10,070 a load (sale price, not profit). Gave back his first load (Dec 3
+  pickup) when he had no freight 5 days out; he called back 2 days later and
+  committed to 3-4 loads (about $30,000), loading after Dec 18 when a new baler
+  arrives at his warehouse in Kenya. Committed, not yet shipped or paid.
 - {{more student reviews or results as they come in}}
 
 ## The ask
