@@ -118,6 +118,12 @@ the words out loud. A line you would never say is not a draft, it is a retake.
   with $0 upfront" (or "flipping truckloads... $0 upfront"), not "brokering".
   Give every number its unit (cents a pound, pounds a truckload, profit per load),
   and never leave a line a brand-new viewer would have to decode.
+  Every line must make sense to someone who unmutes right at that line ("how
+  to flip truckloads of used clothing", not "flipping truckloads"). Never lean
+  on niche context in the hook (e.g. "Goodwill bins" alone); say what the
+  thing is. Every word and sentence needs a job (watch time, views, leads,
+  sales); cut filler. CTAs name exactly what they get ("my early access
+  waitlist"), and say what it's worth and when it closes.
 - **Words I would never say out loud:** none listed yet (will add as they come
   to mind). None of the three reels use corporate or guru-marketing language
   ("unlock", "passive income", "financial freedom journey", "game-changer").
