@@ -208,9 +208,10 @@ never invent one, so if this section is empty, every draft comes back with
   scripts. So a 5c/lb markup is $2,150 a load and 10c/lb is $4,300.
 - Cart history: the course cart opened, closed after 3 days as announced, and
   reopens Dec 11 (waitlist phase). ACCESS DMs explain this; the scarcity is real.
-- Dec 2026 launch: early access for waitlist members only, Fri Dec 11 to Sun
-  Dec 13, $40 off. Public cart, full price, Mon Dec 14 12:00am to Wed Dec 16
-  11:59pm, then closed to everybody.
+- Dec 2026 launch (all times Central): waitlist closes Thu Dec 10 11:59pm CT.
+  Early access for waitlist members only, Fri Dec 11 to Sun Dec 13, $40 off.
+  Public cart, full price, Mon Dec 14 12:00am CT to Wed Dec 16 11:59pm CT, then
+  closed to everybody.
 - Kenya buyer (Dec 2026): sells him loads at $0.19/lb, 53,000 lbs a load, so
   $10,070 a load (sale price, not profit). Gave back his first load (Dec 3
   pickup) when he had no freight 5 days out; he called back 2 days later and
