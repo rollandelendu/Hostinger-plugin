@@ -2,6 +2,12 @@
 
 ## Reels
 
+- 2026-12-06 · for Wed Dec 9, 6:30pm CT · OPINION · #2 Negative Command (scored 92.6 STRONG) ·
+  "Stop digging through Goodwill bins. Sell entire truckloads instead." · 46.1s, 190 wpm, human 76.9 PASS.
+  Final wording is Rolland's own edit. Ends on "So." as a spoken loop into "Stop digging..." (beats.py can't
+  detect that kind of loop). CTA: early access waitlist, $40 off, closes tomorrow night (Thu 11:59pm CT).
+  Script: instagram/scripts/wed-stop-digging.txt.
+
 - 2026-12-04 · unscheduled (spare) · TEACH · #20 Permission (scored 81.4 STRONG) ·
   "You don't need money to make $100k flipping clothes." · 47.1s, 18 beats, 190 wpm, human 77.7 PASS.
   FINAL, approved by Rolland ("no confusion whatsoever"). Full script: instagram/scripts/100k-flipping-truckloads.txt.
