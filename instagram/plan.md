@@ -47,7 +47,7 @@ WED  6:30pm  REEL  OPINION  #2  Negative Cmd   - "Stop trading hours at the bins
                                                  isn't. I sold one from a bar on a Saturday night.
                                                  Ask adds: waitlist closes tomorrow night.
 THU  6:30pm  REEL  OFFER    #19 The Deadline   - "My waitlist closes tonight at midnight." Only the
-                                                 waitlist gets in Friday, at $40 off. 7 ways to make
+                                                 waitlist gets in Friday (no price or $40 on camera). 7 ways to make
                                                  money with used clothing, 7 mini courses. Michael:
                                                  "you break down everything so that a beginner can
                                                  learn." Posted ~5.5 hours before the close.
