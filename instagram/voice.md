@@ -222,12 +222,14 @@ never invent one, so if this section is empty, every draft comes back with
 - How the $0-upfront truckload flip works, always stated in full: "the
   wholesaler pays the day before pickup, and the thrift store gets paid after
   pickup." Never shorten it to only one half.
+  Why wholesalers agree: paying the day before pickup is standard practice in
+  the used clothing wholesale industry. Nothing new to them.
 - A typical thrift store truckload is 43,000-44,000 lbs; he uses 43,000 lbs in
   scripts. So a 5c/lb markup is $2,150 a load and 10c/lb is $4,300.
 - Cart history: the course cart opened, closed after 3 days as announced, and
   reopens Dec 11 (waitlist phase). ACCESS DMs explain this; the scarcity is real.
 - Course price: early access $67, public $107. NEVER say a price or the $40
-  discount in a reel. Viewers learn price and discount from the ACCESS DM and
+  discount in a reel (Stories may mention the $40 off). Viewers learn price and discount from the ACCESS DM and
   the landing page; the reel only has to make them curious enough to comment.
 - Dec 2026 launch (all times Central): waitlist closes Thu Dec 10 11:59pm CT.
   Early access for waitlist members only, Fri Dec 11 to Sun Dec 13, $40 off.
