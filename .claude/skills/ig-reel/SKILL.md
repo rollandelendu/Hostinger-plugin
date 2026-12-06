@@ -13,17 +13,14 @@ description: >-
 
 Turns one raw idea into a Reel that somebody finishes.
 
-Hooks are built with `hook-checklist.md` (Rolland's 4-step guide). Length is
-measured, not guessed, and every script is tested on two no-context viewers
-(`viewers/`) before the user sees it.
+Two tools live in this folder and they both actually run. Use them. Do not
+eyeball the hook and do not guess at the length.
 
 ```bash
+python3 hookscore.py hooks.txt              # rank your hook options
+python3 hookscore.py --hook "one line"      # score a single one
 python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 ```
-
-> Rolland's version of the pack's ig-reel (Dec 2026): hooks from his checklist
-> instead of hooks.json/hookscore.py, and a two-viewer test as the last step.
-> Everything else is the original skill.
 
 ## Before you write
 
@@ -32,9 +29,10 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
    to. If it does not exist, ask for **three of their own reels**, transcribe or
    read them, infer the voice, and write the file. A script in the wrong voice
    is unusable, because they have to say it out loud.
-2. Read `hook-checklist.md` in this folder (Rolland's hook guide: one person,
-   what's at stake, a new angle, a clear promise). Every hook is built with it.
-   `hooks.json` and `hookscore.py` are no longer used for hooks.
+2. Read `hooks.json` in this folder. 26 formulas, each with a template, a filled
+   example, the on-screen version, what it is for, and how it gets ruined.
+   Four of them are in there because they kept turning up in real hooks, not
+   because they completed a pattern.
 3. If the idea is thin, do not pad it. Ask one batched question: what happened,
    to whom, and what did it cost or return. A Reel needs one specific true
    thing. Get it before writing.
@@ -47,11 +45,9 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 A Reel is decided in the first two seconds and kept by the next five.
 
 ```
-0:00 - ~0:12  HOOK        the 4-step hook from hook-checklist.md: one person and
-                          their frustration (this part stops the scroll in the
-                          first 2 seconds), what's at stake, a new angle, a clear
-                          promise. Spoken line and on-screen line, written
+0:00 - 0:02   HOOK        the claim. Spoken line and on-screen line, written
                           separately. Motion in the first frame, not a static face.
+0:02 - 0:07   THE STAKE   why this matters to the person watching. One line.
 0:07 - ...    THE BODY    one idea per beat, and the frame changes every beat.
 LAST 3s       THE PAYOFF  deliver what the hook promised, then the single ask.
 LAST LINE     THE LOOP    echo one word from the hook so the replay lands clean.
@@ -63,17 +59,13 @@ nothing else does.
 
 ## The loop
 
-**1. Write three hooks with the checklist.** Fill in `hook-checklist.md` three
-times for the idea: one person and their frustration, what's at stake, a new
-angle, a clear promise. Show the four filled-in steps for each, then the hook
-put together as connected spoken sentences, plus its on-screen line. Make the
-three genuinely different (a different person, or a different angle), not
-three rewrites of one.
+**1. Pick three hooks, not one.** Run the idea through `hooks.json`, choose
+three formulas that genuinely fit it, and write the spoken line plus the
+on-screen line for each. Different formulas, not three rewrites of one.
 
-**2. Pick one.** The first line must answer "what's in it for me?" for a
-stranger who has never heard of the user. Never open on the user's offer,
-course or deadline. Recommend one hook and say why in a sentence; the user
-decides.
+**2. Score them.** Put the three spoken lines in a file, one per line, and run
+`hookscore.py`. Show the user the ranking. If the top one is under 50, you do
+not have the hook yet and no amount of editing fixes that.
 
 **3. Write the script** on the winning hook. Plain spoken language, the way the
 user actually talks. Contractions. Short lines. No sentence they would have to
@@ -81,53 +73,26 @@ rehearse.
 
 **4. Time it.** Run `beats.py script.txt --target {length}`. Fix every flag:
 a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
-concrete in them, no loop. Re-run until it is clean. (The 4-step hook runs past
-3 seconds by design; ignore that one flag. Fix a long beat by changing what is
-on screen inside it, not by chopping a sentence into fragments.)
+concrete in them, no loop. Re-run until it is clean.
 
 **5. Humanize it.** Run the script through `/ig-human` before showing it. A
 written-sounding line is obvious the moment someone says it out loud.
 
-**6. Test it on two viewers.** Launch two subagents (Agent tool), each with no
-context except its persona file and the script:
-
-- `viewers/reseller.md`: a 22-year-old reseller worn out by the bins and the
-  listing grind. Knows reselling words, not wholesale words.
-- `viewers/nine-to-five.md`: a 35-year-old 9-to-5 worker who wants a low-risk
-  business with 6-7 figure upside. Knows neither.
-
-Give each the full script (spoken lines and on-screen cards) and ask it to
-watch it as that person, knowing nothing else, and return:
-
-1. **Understand** (1-10): could they follow every line? Quote each line that
-   confused them and say why ("who is he talking to?", "what $40?").
-2. **Save** (yes/no): did the reel, or a part of it, give them information
-   valuable enough to save and come back to? Which part, or why not.
-3. **Comment the CTA** (yes/no): would they comment the CTA word? If no,
-   explain exactly why not.
-
-Fix every line either viewer quoted as confusing, keeping the rest word for
-word, and re-run both viewers on the new version. Stop when both understand
-it (8+), or after three rounds, and show the user the last round's results.
-Sounding human beats the beat sheet: never fix a line by making it choppier.
-
-**7. Print the block.** The script in a fenced block, the on-screen text as a
+**6. Print the block.** The script in a fenced block, the on-screen text as a
 separate list with timings, and then:
 
 ```
 REEL READY
-hook:       4-step (person / stake / angle / promise), one line on why
-length:     38.4s across 12 beats at 190 wpm
+hook:       #3 Nobody Tells You, scored 86 STRONG
+length:     28.4s across 9 beats at 165 wpm
 on-screen:  6 cards
 humanizer:  4 artefacts stripped, human score 81 PASS
-viewers:    reseller  understand 9/10 · save yes · comment yes
-            9-to-5    understand 8/10 · save yes · comment no (why)
 caption:    run /ig-caption next
 
 Reply "yes" to log it, or tell me what to change.
 ```
 
-**8. Never publish.** This skill produces a script. The user shoots it and
+**7. Never publish.** This skill produces a script. The user shoots it and
 posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
 hook formula used and the first line, so `/ig-audit` has a history later.
 
@@ -169,18 +134,14 @@ Write it separately, every time. It is read before it is heard.
 ```
 
 ```
-HOOK 1
-  one person   freelancer spending 5 hours writing every proposal
-  stake        that's a full workday a week you don't get paid for
-  new angle    the time isn't the writing, it's starting from a blank page
-  promise      the one template that got mine to 20 minutes
-  spoken:      "If you're spending 5 hours writing every proposal, that's a
-                full workday a week nobody pays you for. The problem isn't the
-                writing. It's starting from a blank page. Here's the template
-                that got mine down to 20 minutes."
-  on screen:   5 HOURS -> 20 MIN
+HOOKS  (scored)
+  86  STRONG  #5  Time Collapse   "Proposals used to take me five hours. Twenty minutes now."
+                                  on screen: 5 HOURS -> 20 MIN
+  71  STRONG  #1  Cost Confession "I billed four hours a week for formatting. For two years."
+                                  on screen: 2 YEARS WASTED
+  54  OK      #9  The Steal       "Steal the proposal template that did it."
+                                  on screen: STEAL THIS
 
-(HOOK 2 and HOOK 3 the same way, with a different person or angle.)
-
-Shooting hook 1: the stranger hears their own problem in the first line.
+Shooting #5: the ratio is believable, it reads in one glance on screen,
+and the number is yours.
 ```

@@ -120,17 +120,10 @@ in `brand-kit/fonts/`.
 ## Instagram agent skills (`/ig-*`)
 
 Thirteen skills from github.com/Jakeschincariol/instagram-agent-skill (MIT)
-live in `.claude/skills/ig-*`. Rolland tested the pack as its author built it
-and is now **making it his, one skill at a time, only when he asks**. Do not
-edit an `/ig-*` skill on your own initiative, and do not swap in, merge or
+live in `.claude/skills/ig-*`, **unmodified**. Rolland is testing the whole pack
+as its author built it. Do not edit these files, and do not swap in, merge or
 layer his other skills (four-step-hook, carousel-maker, open-loop-script, etc.)
 when an `/ig-*` skill is running. Run each step as the SKILL.md says.
-
-- **Customised so far:** `/ig-reel` (Dec 2026, at his request). Hooks come from
-  his 4-step checklist (`ig-reel/hook-checklist.md`, from Hilary Zuckerman's
-  guide) instead of `hooks.json`/`hookscore.py`, and the last step tests every
-  script on two no-context viewer subagents (`ig-reel/viewers/`). Every other
-  `/ig-*` skill is still upstream and unmodified.
 
 - **His existing skills stay as they were.** When he names an `/ig-*` skill,
   run that one as written. When he asks for content without naming one, his
