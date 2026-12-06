@@ -242,6 +242,21 @@ never invent one, so if this section is empty, every draft comes back with
   truckload, and gave up. Rolland (computer science degree) found the Google
   keyword combinations that surface both sides. His exact methods are his
   edge; the free guide shares the basics.
+- Why the thrift store agrees to be paid after pickup: you'd rather pay for
+  the actual weight they loaded with one bank wire. Paying before loading
+  means if they load under you've overpaid, and if they load over you owe a
+  small difference (say $40) and pay another ~$40 wire fee just to send it.
+  (There are finer details that raise the odds; those stay in the course.)
+- What can go wrong (say it honestly): 1) the buyer schedules a pickup but
+  never sends a truck (no truck found yet, or backed out). Costs you nothing:
+  the store never loaded and the buyer never paid. 2) You skip due diligence
+  (taught in the course), the buyer gets a load nothing like they expected,
+  is angry, won't buy again and may tell others: your reputation takes a hit.
+- Prices per pound vary by what's in the load and where it's from (e.g. "credentials"
+  sell at a different price than mixed rags; New York vs Fargo differ). Keep
+  one example consistent across a reel and the guide it points to.
+- Deadline language: don't say "closes tonight" in reels. Say early access is
+  open for 3 days only.
 - Free guide (ManyChat keyword GUIDE): "How to buy & sell truckloads of used
   clothing with no money down", 3 steps, with a $3,225 example (43,000 lbs
   bought at $0.25/lb, sold at $0.325/lb). File:
