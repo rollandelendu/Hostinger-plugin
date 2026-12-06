@@ -123,7 +123,15 @@ the words out loud. A line you would never say is not a draft, it is a retake.
   "Goodwill bins", never "bins" alone or "thrift store bins". When he flags
   specific lines, change only those lines and keep the rest word for word.
   Every word and sentence needs a job (watch time, views, leads,
-  sales); cut filler. CTAs name exactly what they get ("my early access
+  sales); cut filler.
+  The first line must answer "what's in it for me?" for a stranger who knows
+  nothing about him. Never open on his offer, his course or his deadline.
+  Write the way he talks: full, connected sentences with "you can", "so",
+  "and". No fragment lists ("Donation bins. Truckloads. Bales.") and no bare
+  name tags before quotes ("My student Michael:"). Introduce every reference
+  before using it (never "the $40" or "midnight tonight" without setup). If a
+  line reads strangely out loud, rewrite it even if a tool likes it. Sounding
+  human beats the beat sheet's 4-second and 9-word rules. CTAs name exactly what they get ("my early access
   waitlist"), and say what it's worth and when it closes.
 - **Words I would never say out loud:** none listed yet (will add as they come
   to mind). None of the three reels use corporate or guru-marketing language
