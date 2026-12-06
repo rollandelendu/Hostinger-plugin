@@ -219,6 +219,9 @@ never invent one, so if this section is empty, every draft comes back with
   Best lines: "you break down everything so that a beginner can learn" and "I
   don't have any experience with sourcing and selling clothing".
 - The course includes bonus materials called The Vault.
+- How the $0-upfront truckload flip works, always stated in full: "the
+  wholesaler pays the day before pickup, and the thrift store gets paid after
+  pickup." Never shorten it to only one half.
 - A typical thrift store truckload is 43,000-44,000 lbs; he uses 43,000 lbs in
   scripts. So a 5c/lb markup is $2,150 a load and 10c/lb is $4,300.
 - Cart history: the course cart opened, closed after 3 days as announced, and
