@@ -224,6 +224,29 @@ never invent one, so if this section is empty, every draft comes back with
   pickup." Never shorten it to only one half.
   Why wholesalers agree: paying the day before pickup is standard practice in
   the used clothing wholesale industry. Nothing new to them.
+- Buyers arrange their own shipping (standard practice): they hire a freight
+  company that sends a truck straight to the thrift store. He never touches
+  the load.
+- Why buyers don't cut out the middleman: they can, but they get blacklisted.
+  Suppliers and buyers all know each other, and going behind someone to
+  solicit their supplier is an unspoken rule you never break. True story: a
+  buyer the Salvation Army had quietly stopped selling to asked Rolland for a
+  load of shoes; once he knew a load existed he went straight to the Salvation
+  Army behind Rolland's back, and Rolland's contact there called him at once
+  and said that was exactly why they'd cut that buyer off.
+- Why middlemen exist at all: no clear way for buyers and suppliers to find
+  each other (most deals come by referral and word of mouth); language and
+  accent barriers (e.g. overseas wholesalers who fear not being understood);
+  and most big players are baby boomers who never use Google to find
+  suppliers, or tried once, hit thrift stores that don't sell by the
+  truckload, and gave up. Rolland (computer science degree) found the Google
+  keyword combinations that surface both sides. His exact methods are his
+  edge; the free guide shares the basics.
+- Free guide (ManyChat keyword GUIDE): "How to buy & sell truckloads of used
+  clothing with no money down", 3 steps, with a $3,225 example (43,000 lbs
+  bought at $0.25/lb, sold at $0.325/lb). File:
+  instagram/lead-magnets/free-guide-truckloads-no-money-down.pdf. Reels can
+  ask viewers to comment GUIDE for it.
 - A typical thrift store truckload is 43,000-44,000 lbs; he uses 43,000 lbs in
   scripts. So a 5c/lb markup is $2,150 a load and 10c/lb is $4,300.
 - Cart history: the course cart opened, closed after 3 days as announced, and
