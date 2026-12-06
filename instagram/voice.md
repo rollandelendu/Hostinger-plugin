@@ -255,6 +255,32 @@ never invent one, so if this section is empty, every draft comes back with
 - Prices per pound vary by what's in the load and where it's from (e.g. "credentials"
   sell at a different price than mixed rags; New York vs Fargo differ). Keep
   one example consistent across a reel and the guide it points to.
+- Why a wholesaler doesn't go around the middleman (simple version: the
+  downside is too big, so it's an unspoken rule). If the middleman finds out
+  (usually from the supplier), the wholesaler loses him and maybe the supplier
+  too, and with it the profit on loads he'd bring. Word gets around, so other
+  suppliers stop working with them. All that to save an amount they can't even
+  measure, because they don't know what the middleman makes on each load.
+- Weight settlement: the buyer pays for the weight you quoted (43,000 lbs).
+  Under or over, the balance goes on the next invoice. They trusted you to pay
+  first; you trust them to settle the balance on the next one. Wholesalers like
+  this because it means another load.
+- Checking a load: pictures and videos from the supplier. You never inspect it
+  in person.
+- Why a buyer pays a stranger first: everyone is a stranger at first; buyers do
+  due diligence. Some ask for your bank details to check the account name
+  matches your company (you can't open business checking without a real
+  business). Some (it happened to him) wait until their driver reaches the
+  warehouse and confirms the bales are ready, then wire; a domestic wire takes
+  2-3 hours, the driver waits, then loads. After the first pickup the trust is
+  there and they just wire. Buyers also get skeptical when you don't sound
+  confident or don't know the terms: that's what the course teaches (every
+  technical term and every step of the process, and why).
+- Search terms: there are four buyer searches; only ONE is public (guide and
+  reels): "used clothing wholesalers in [enter city]". The other three are
+  course-only.
+- No student income results yet: the course just launched. Say so honestly and
+  use Michael's review (a screenshot of his message) instead.
 - Deadline language: don't say "closes tonight" in reels. Say early access is
   open for 3 days only.
 - Free guide (ManyChat keyword GUIDE): "How to buy & sell truckloads of used
