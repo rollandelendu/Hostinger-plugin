@@ -261,6 +261,13 @@ never invent one, so if this section is empty, every draft comes back with
   too, and with it the profit on loads he'd bring. Word gets around, so other
   suppliers stop working with them. All that to save an amount they can't even
   measure, because they don't know what the middleman makes on each load.
+- THE payment lesson: get paid BEFORE the buyer's truck is loaded. Most buyers
+  pay the day before pickup; one of his buyers always pays the day of, once the
+  driver arrives, still before loading. Both are correct. Don't write it as if
+  every buyer does the same thing.
+- If there's no next truckload, the weight balance is simply paid or requested.
+- Proof in the guide: no bank screenshot, no Michael. Keep the honest "no
+  student results yet, you could be one of the first" note.
 - Weight settlement: the buyer pays for the weight you quoted (43,000 lbs).
   Under or over, the balance goes on the next invoice. They trusted you to pay
   first; you trust them to settle the balance on the next one. Wholesalers like
