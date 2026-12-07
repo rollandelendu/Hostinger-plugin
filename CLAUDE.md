@@ -141,3 +141,10 @@ when an `/ig-*` skill is running. Run each step as the SKILL.md says.
 - `/ig-viral` step 2 says to read with a browser the user drives, or have him
   paste, and explicitly says not to use a scraping service. Follow that, not
   the Apify routine above, when running `/ig-viral`.
+
+## Fact Flash (his approved reel edit)
+
+"Fact Flash" is the name for the edit done on "Load to Kenya" and "$100k strategy": one-word
+captions, numbers that flash in blurred and fill solid on the word, sound effects, a ducked music
+bed and punch-in zooms. When he says "Fact Flash this" (or "same edit as last time"), use the
+`fact-flash` skill (`.claude/skills/fact-flash/`). No AI camera angles: lip sync failed.

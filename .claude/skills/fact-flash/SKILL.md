@@ -1,0 +1,104 @@
+---
+name: fact-flash
+description: Rolland's "Fact Flash" edit for a talking-head reel - one-word captions, every number or key fact flashes in blurred and fills solid on the exact word (thin lead-in line, huge bold number, italic serif accent), whoosh/pop/ka-ching sound effects, a custom music bed ducked under his voice, and punch-in zooms on the key moments. Use when he says "Fact Flash this", "fact flash", "do the Fact Flash edit", "same edit as Load to Kenya / $100k strategy", or "edit this like last time".
+---
+
+# Fact Flash
+
+The house edit Rolland approved on "Load to Kenya" and "$100k strategy" (Dec 2026). The text
+style comes from @wafa_explains' reel DgXsS_MBrys. Four layers, all synced to his words:
+
+1. **One-word captions**: Inter Bold, about 62 px, white with a soft shadow, centered at chest height.
+2. **Fact moments** for every number, money figure, key word or punchline:
+   - lead-in line: Inter Regular, about 52 px, wide word spacing, each word typed in as he says it;
+   - BIG line: Inter Bold, 230 px, tight tracking, auto-shrunk to 960 px wide;
+   - italic accent: Instrument Serif Italic, 175 px (`brand-kit/fonts/`), overlapping the BIG line slightly.
+   - The BIG and italic words show as a faint blur only **0.15 s** before he says them, then fill solid
+     on the word. He rejected a longer preview: "I don't wanna see a blurred writing and already guess
+     what it is."
+   - A short punchline can be an italic-only block ("I was broke.", "No fluff, just math.").
+   - Captions are hidden while a fact block is on screen.
+3. **Sound**:
+   - a whoosh on each BIG line; a ka-ching on the biggest money figures; a soft glass pop on each
+     italic accent; a swish on italic-only punchlines; a notification ding on the CTA keyword;
+   - a custom instrumental music bed, sidechain-ducked under his voice (sound effects alone sounded
+     "awkward");
+   - whole reel normalized to -14 LUFS.
+4. **Punch-in zooms**: snap in (0.07 s) to 1.10-1.27x on each BIG number, hardest on the emotional
+   and payoff lines. Between punches, a slow 1.00-1.05 push-in. A slow push through the CTA to the end.
+   The zoom anchor is his face. Text is not zoomed.
+
+**Do not**:
+- add AI camera angles; the Higgsfield/Kling side-angle B-cam failed because the lips didn't sync;
+- put text over his face;
+- re-grade, re-cut or reframe his footage.
+
+## Steps
+
+All work happens in the scratchpad; deliverables go to `edits/` in the repo.
+
+1. **Get the video.** It is usually in Google Drive (`search_files` with `title contains '...'`).
+   The connector refuses files over 10 MB. Download directly instead:
+   `curl -sSL -o src.mov 'https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t'`.
+   Check the byte size matches.
+2. **Transcribe with word timestamps.**
+   - Run WhisperX with alignment (command in CLAUDE.md) on `ffmpeg -ac 1 -ar 16000` audio.
+   - Fix mishearings: "axis" is always **ACCESS** (his CTA word).
+   - Check the maths: a misheard figure must be corrected from the numbers he gives, e.g. "$21.50"
+     was really 43,000 lbs x 5¢ = **$2,150**. Tell him about any correction.
+3. **Check framing.** Make a 1 fps contact sheet. Find where his face ends and his chest is, then set:
+   - `block_center_y`: 1180 to 1270;
+   - `caption_y`: 1060 to 1120;
+   - `zoom_anchor` on his face, about [540, 420-600].
+   - If he leans in anywhere, a 4-line block can cover his mouth: lower it.
+4. **Write `spec.json`.** Copy `examples/100k-strategy.json`.
+   - Each block is `{start, end, lines: [[style, [[word, t_solid], ...]], ...]}`.
+   - Styles: `eyebrow`, `big`, `italic`. `t_solid` is the word's start time from WhisperX.
+   - Start a block about 0.03 s before its first word. End it at the next sentence (`null` = end of video).
+   - Use `¢` for cents, and show numbers as figures ("9M", "3-4", "$0").
+   - Put the biggest money figures in `cash_words`.
+   - Add a `zoom` list of `[start, end, scale_from, scale_to]` segments, punching in at each BIG
+     word's time.
+5. **Sound effects.** Download fresh copies for every video with Higgsfield `download_sound_effect`
+   (quality high). The Epidemic licence is one download per track per video. Save as:
+
+   | File | Epidemic ID |
+   |---|---|
+   | `whoosh.mp3` | `epidemic_sound:e1c4c3b0-fdd4-47c3-8339-8ddc787e8176` |
+   | `swish.mp3` | `epidemic_sound:93505bfe-e95d-4b5f-96aa-508d405b7013` |
+   | `pop.mp3` | `epidemic_sound:9da883ac-6b03-4df0-b8e6-cd85c7c926a5` |
+   | `cash.mp3` | `epidemic_sound:6caad476-d3e4-44ad-afa1-1e9187c46bd0` |
+   | `ding.mp3` | `epidemic_sound:b671d57a-4e9e-4b0b-bef3-b8753b5b4f2b` |
+
+   Fetch each from `pdn.epidemicsound.com`.
+6. **Music.** Generate a new track per video with Higgsfield `generate_audio`:
+   - model `elevenlabs_music_v2_5`, `force_instrumental: true`, `batch_size: 1`,
+     `duration` = video length + 2 s. About 7.5 credits; quote first with `estimate_audio_cost`.
+   - Prompt: a "90-95 BPM modern hip hop beat, warm Rhodes keys, soft 808 bass, crisp hats, no
+     vocals, leaves space for a voiceover", with a time map that follows the story: hook, build,
+     reveal riser, triumphant payoff, resolving outro.
+   - Download from `d8j0ntlcm91z4.cloudfront.net` and set `"music"` in the spec. `music_db` -17 sits
+     about 10 dB under his voice.
+7. **Render and mix.**
+   ```bash
+   S=.claude/skills/fact-flash/scripts
+   python3 $S/render.py spec.json src.mov transcript.json text.mp4   # ~80 s for 50 s of video
+   python3 $S/mix.py spec.json text.mp4 final.mp4 sfx_dir
+   ```
+8. **Check before sending.**
+   - Pull frames at each block's solid moment and at a few blur moments. Check that text is clear of
+     his face and that the blur shows only just before each word.
+   - Check loudness with `ebur128` (about -14 LUFS).
+   - You can't listen to it: ask him to check the mix.
+9. **Deliver.**
+   - Copy to `edits/<title> - edit.mp4` along with the spec, then commit and push.
+   - Send the file with SendUserFile.
+   - Report the fact-moment table (time / lead-in / big / italic / sound), any transcript or maths
+     corrections, the credits spent and the credits left (Higgsfield `balance`).
+
+## Hosts this needs (already allowed)
+
+- `drive.usercontent.google.com`
+- `pdn.epidemicsound.com`
+- `d8j0ntlcm91z4.cloudfront.net`
+- `upload.higgsfield.ai`
