@@ -196,9 +196,9 @@ def apply_zoom(img, z):
 
 # ---------- B-cam (AI side angle) windows: (clip_file, clip_src_start, use_from, use_to) ----------
 BCAM_SPEC = [
-    ('cam/outA.mp4', 9.95, 10.0, 13.1),
-    ('cam/outB.mp4', 23.25, 23.3, 27.2),
-    ('cam/outC.mp4', 39.15, 39.2, 43.1),
+    # ('cam/outA.mp4', 9.95, 10.0, 13.1),
+    # ('cam/outB.mp4', 23.25, 23.3, 27.2),
+    # ('cam/outC.mp4', 39.15, 39.2, 43.1),
 ]
 BCAM = []
 import os
