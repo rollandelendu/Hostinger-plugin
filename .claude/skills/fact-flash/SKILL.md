@@ -124,6 +124,13 @@ All work happens in the scratchpad; deliverables go to `edits/` in the repo.
    - Pull frames at each block's solid moment and at a few blur moments. Check that text is clear of
      his face and that the blur shows only just before each word.
    - Check loudness with `ebur128` (about -14 LUFS).
+   - Check for static: the music must not turn to noise (median spectral flatness should match the
+     last approved mix, about 0.30-0.35; 0.6 means broken audio).
+   - **Check his voice is never buried.** Render with `FF_RAW=1 mix.py ... raw.wav` (un-normalized
+     WAV) and compare it with his voice alone in 0.25 s windows across every riser and big reveal. He
+     often drops his voice on the payoff ("3 loads for $30,000" got drowned on Kenya). Keep his voice
+     at least about 5 dB above everything else. Fix a buried line with the tension `gain` (riser dB),
+     no `boom` there, `word_gain` (`{"$30,000.": -7}`) and `voice_boost` (`[[start, end, dB]]`).
    - You can't listen to it: ask him to check the mix.
 9. **Deliver.**
    - Copy to `edits/<title> - edit.mp4` along with the spec, then commit and push.

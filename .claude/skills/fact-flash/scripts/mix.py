@@ -6,7 +6,9 @@ plus riser_short.mp3, riser_long.mp3, boom.mp3 when the spec has a "tension" lis
 The spec's "music" path is resolved relative to the spec file.
 
 "tension": [{"t": reveal_time, "type": "riser"|"filter"|"dropout", "riser": "short"|"long",
-             "from": setup start, "boom": bool}]
+             "from": setup start, "boom": bool, "gain": extra dB for this riser}]
+"word_gain": {word: dB} - turn one word's sound effect up or down.
+"voice_boost": [[start, end, dB]] - lift his voice where he speaks softly under the effects.
 Re-hooks before a fact, mixed so the viewer feels them rather than notices them:
   riser   - violin riser climbs to the word, then everything drops (max 2 per video, far apart)
   filter  - music is slowly muffled (low-pass) through the setup line and snaps open on the word
@@ -54,12 +56,13 @@ for b in spec['blocks']:
             kind = 'swish' if (first in SWISH or len(lines) == 1) else 'pop'
         else:
             continue
-        ev.append((kind, t0))
+        ev.append((kind, t0, spec.get('word_gain', {}).get(first, 0)))
 
 inputs = ['-i', VID]
 filt = []
-for i, (k, t) in enumerate(ev):
+for i, (k, t, wg) in enumerate(ev):
     f, off, g = SFX[k]
+    g += wg
     inputs += ['-i', f]
     ms = max(0, int(round((t - off) * 1000)))
     filt.append(f'[{i+1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={g}dB,adelay={ms}|{ms}[s{i}]')
@@ -111,6 +114,7 @@ for x in TENSION:
             filt.append(f'[{len(inputs)//2 - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-11dB,adelay={bms}|{bms}[boom{len(filt)}]')
         continue
     f, climax, gdb = RISERS[x['riser']]
+    gdb += x.get('gain', 0)
     t = x['t']
     a = max(x.get('from', t - climax), t - climax)  # climax always lands on t
     skip = a - (t - climax)                          # later "from" = start partway into the riser
@@ -124,7 +128,8 @@ for x in TENSION:
         bms = int(round((t - 0.02) * 1000))
         filt.append(f'[{len(inputs)//2 - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-11dB,adelay={bms}|{bms}[boom{len(filt)}]')
 extra = [re.search(r'\[(riser\d+|boom\d+)\]$', y).group(1) for y in filt if re.search(r'\[(riser\d+|boom\d+)\]$', y)]
-graph = '[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];' + ';'.join(filt) + ';'
+boost = ''.join(f",volume={db}dB:enable='between(t,{a},{b})'" for a, b, db in spec.get('voice_boost', []))
+graph = f'[0:a]aformat=sample_rates=48000:channel_layouts=stereo{boost},asplit=2[v][key];' + ';'.join(filt) + ';'
 mix_in = '[v]' + ''.join(f'[s{i}]' for i in range(len(ev))) + ''.join(f'[{e}]' for e in extra)
 n = len(ev) + 1 + len(extra)
 if music:
@@ -136,6 +141,9 @@ if music:
 else:
     graph += '[key]anullsink;'
 graph += mix_in + f'amix=inputs={n}:duration=first:normalize=0[a]'
+if os.environ.get('FF_RAW'):  # check mode: write the un-normalized mix as WAV (voice-vs-effects margins)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', graph, '-map', '[a]', OUT], check=True)
+    sys.exit()
 tmp = OUT + '.tmp.mp4'
 subprocess.run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', graph, '-map', '0:v', '-map', '[a]',
                 '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', tmp], check=True)
@@ -146,7 +154,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:v', 'copy', '-af',
                 f'volume={-14 - L:.2f}dB,alimiter=limit=0.89:level=false', '-c:a', 'aac', '-b:a', '192k',
                 '-movflags', '+faststart', OUT], check=True)
 os.remove(tmp)
-for k, t in ev:
+for k, t, _ in ev:
     print(f'{t:6.2f} {k}')
 for x in TENSION:
     kind = x.get('type', 'riser')
