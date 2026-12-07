@@ -23,11 +23,16 @@ style comes from @wafa_explains' reel DgXsS_MBrys. Four layers, all synced to hi
      italic accent; a swish on italic-only punchlines; a notification ding on the CTA keyword;
    - a custom instrumental music bed, sidechain-ducked under his voice (sound effects alone sounded
      "awkward");
-   - **re-hooks (rise and drop)**: before the facts where a viewer might scroll away (the setup line
-     right before a number), a violin riser climbs to the reveal word. Then everything drops: the riser
-     is cut, the music falls about 25 dB for 0.5 s and eases back over 1.2 s, and the biggest reveals
-     get a soft low boom. The fact lands in near-silence and sticks. He asked for this on the $100k
-     strategy reel;
+   - **re-hooks** before the facts where a viewer might scroll away (the setup line right before a
+     number). His rule: "cinema is best when the viewer is not paying attention to the sound." Mix
+     three devices so no single trick repeats:
+     - `riser`: a violin riser climbs to the reveal word, then everything drops (music falls about
+       25 dB for 0.5 s and eases back over 1.2 s). **At most 2 per video, far apart.** He said the
+       risers were overused when every re-hook had one;
+     - `filter`: the music is slowly muffled (low-pass) through the setup line and snaps back to
+       full clarity on the word;
+     - `dropout`: the music vanishes for 0.5 s on the word, then eases back; no riser;
+     - a soft low `boom` on the 2-3 biggest reveals only, on any device;
    - whole reel normalized to -14 LUFS.
 4. **Punch-in zooms**: snap in (0.07 s) to 1.10-1.27x on each BIG number, hardest on the emotional
    and payoff lines. Between punches, a slow 1.00-1.05 push-in. A slow push through the CTA to the end.
@@ -86,13 +91,16 @@ All work happens in the scratchpad; deliverables go to `edits/` in the repo.
 
    Most string risers in the library are horror-styled: avoid those.
 
-   Add a `"tension"` list to the spec: `{"t": reveal_word_time, "riser": "short"|"long", "boom": bool,
-   "from": optional start}`.
+   Add a `"tension"` list to the spec: `{"t": reveal_word_time, "type": "riser"|"filter"|"dropout",
+   "riser": "long"|"short", "from": setup start, "boom": bool}`.
    - Choose 5-7 re-hook points: the hook number, each setup line before a key number, the
      "here's the trick" line, the biggest payoff and the CTA keyword.
-   - Use `long` (with `from` set to the start of the setup line) for the big ones, `short` for the rest.
+   - Give `riser` (long, `from` = start of the setup line) to only the 2 biggest moments, spaced far
+     apart (e.g. the turn and the final payoff/CTA). Alternate `filter` (with `from`) and `dropout`
+     for the rest, never the same device twice in a row.
    - Put a boom on the 2-3 biggest only.
-   - The riser's climax always lands on `t`.
+   - The riser's climax and the filter's snap always land on `t`.
+   - The music's own build under the voice is good: he liked it "progressively getting louder".
 6. **Music.** Generate a new track per video with Higgsfield `generate_audio`:
    - model `elevenlabs_music_v2_5`, `force_instrumental: true`, `batch_size: 1`,
      `duration` = video length + 2 s. About 7.5 credits; quote first with `estimate_audio_cost`.

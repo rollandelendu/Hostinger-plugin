@@ -21,42 +21,40 @@
  "tension": [
   {
    "t": 3.909,
-   "riser": "long",
-   "from": 1.15,
+   "type": "dropout",
    "boom": true
   },
   {
    "t": 8.112,
-   "riser": "short"
+   "type": "filter",
+   "from": 5.63
   },
   {
    "t": 13.456,
-   "riser": "short"
+   "type": "dropout"
   },
   {
    "t": 18.84,
+   "type": "riser",
    "riser": "long",
    "from": 17.52,
    "boom": true
   },
   {
    "t": 28.867,
-   "riser": "short"
+   "type": "filter",
+   "from": 26.0
   },
   {
    "t": 38.258,
+   "type": "riser",
    "riser": "long",
    "from": 36.42,
    "boom": true
   },
   {
-   "t": 45.586,
-   "riser": "short"
-  },
-  {
    "t": 47.708,
-   "riser": "short",
-   "from": 47.03
+   "type": "dropout"
   }
  ],
  "blocks": [

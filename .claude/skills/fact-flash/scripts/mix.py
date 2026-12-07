@@ -5,9 +5,13 @@ sfx_dir holds whoosh.mp3, swish.mp3, pop.mp3, cash.mp3, ding.mp3 (fresh download
 plus riser_short.mp3, riser_long.mp3, boom.mp3 when the spec has a "tension" list.
 The spec's "music" path is resolved relative to the spec file.
 
-"tension": [{"t": reveal_time, "riser": "short"|"long", "boom": bool, "from": optional riser start}]
-re-hooks before a fact: a violin riser climbs to the reveal word, then everything drops: the riser
-is cut, the music falls to near-silence for 0.5 s and eases back over 1.2 s, so the fact lands alone.
+"tension": [{"t": reveal_time, "type": "riser"|"filter"|"dropout", "riser": "short"|"long",
+             "from": setup start, "boom": bool}]
+Re-hooks before a fact, mixed so the viewer feels them rather than notices them:
+  riser   - violin riser climbs to the word, then everything drops (max 2 per video, far apart)
+  filter  - music is slowly muffled (low-pass) through the setup line and snaps open on the word
+  dropout - music vanishes for 0.5 s on the word and eases back over 1.2 s
+  boom    - optional soft sub hit on the word (2-3 per video at most)
 """
 import json, os, re, subprocess, sys
 import numpy as np
@@ -66,8 +70,21 @@ if music and TENSION:
     m = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
     tt = np.arange(len(m)) / sr
     g = np.ones(len(m), np.float32)
+    w = np.zeros(len(m), np.float32)  # 0 = clear music, 1 = fully muffled
     for x in TENSION:
         t = x['t']
+        kind = x.get('type', 'riser')
+        if kind == 'filter':
+            a = x.get('from', t - 2.5)
+            ramp = np.clip((tt - a) / max(t - a, 0.01), 0, 1) ** 1.5 * 0.92
+            w = np.maximum(w, np.where((tt >= a) & (tt < t), ramp, 0))
+            continue
+        if kind == 'dropout':
+            drop = np.where((tt >= t) & (tt < t + 0.5), 0.08, 1)
+            rec = np.clip((tt - (t + 0.5)) / 1.2, 0, 1)
+            back = np.where((tt >= t + 0.5) & (tt < t + 1.7), 0.08 + 0.92 * (1 - (1 - rec) ** 2), 1)
+            g = np.minimum(g, np.minimum(drop, back))
+            continue
         lead = RISERS[x['riser']][1]
         a = x.get('from', t - lead)
         dip = np.where((tt >= a) & (tt < t), 1 - 0.55 * np.clip((tt - a) / max(t - a, 0.01), 0, 1), 1)
@@ -75,11 +92,23 @@ if music and TENSION:
         rec = np.clip((tt - (t + 0.5)) / 1.2, 0, 1)
         back = np.where((tt >= t + 0.5) & (tt < t + 1.7), 0.08 + 0.92 * (1 - (1 - rec) ** 2), 1)
         g = np.minimum(g, np.minimum(dip, np.minimum(drop, back)))
+    if w.any():
+        lp = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-',
+                             '-af', 'lowpass=f=420,lowpass=f=420,volume=2dB', '-f', 'f32le', '-'],
+                            input=m.tobytes(), capture_output=True, check=True).stdout
+        lp = np.frombuffer(lp, np.float32).reshape(-1, 2)[:len(m)]
+        m = m * (1 - w[:, None]) + lp * w[:, None]
     m *= g[:, None]
     music = OUT + '.music.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', music],
                    input=m.tobytes(), check=True)
 for x in TENSION:
+    if x.get('type', 'riser') != 'riser':
+        if x.get('boom'):
+            inputs += ['-i', os.path.join(SFXDIR, 'boom.mp3')]
+            bms = int(round((x['t'] - 0.02) * 1000))
+            filt.append(f'[{len(inputs)//2 - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-11dB,adelay={bms}|{bms}[boom{len(filt)}]')
+        continue
     f, climax, gdb = RISERS[x['riser']]
     t = x['t']
     a = max(x.get('from', t - climax), t - climax)  # climax always lands on t
@@ -119,6 +148,8 @@ os.remove(tmp)
 for k, t in ev:
     print(f'{t:6.2f} {k}')
 for x in TENSION:
-    print(f"{x['t']:6.2f} {x['riser']} riser -> drop{' + boom' if x.get('boom') else ''}")
+    kind = x.get('type', 'riser')
+    label = f"{x['riser']} riser -> drop" if kind == 'riser' else 'filter sweep opens' if kind == 'filter' else 'music drop-out'
+    print(f"{x['t']:6.2f} {label}{' + boom' if x.get('boom') else ''}")
 if music and TENSION:
     os.remove(music)
