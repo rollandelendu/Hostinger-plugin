@@ -179,7 +179,7 @@ def zoom_at(t):
     for s, e, a, b in ZOOM:
         if s <= t < e:
             z = a + (b - a) * (t - s) / (e - s)
-            if t - s < SNAP:  # quick snap from previous scale
+            if t - s < SNAP and z > prev:  # quick snap into a punch-in
                 k = ease((t - s) / SNAP)
                 z = prev + (z - prev) * k
             return z
@@ -194,6 +194,31 @@ def apply_zoom(img, z):
     y0 = min(max(ZC[1] - h * ZC[1] / H, 0), H - h)
     return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
 
+# ---------- B-cam (AI side angle) windows: (clip_file, clip_src_start, use_from, use_to) ----------
+BCAM_SPEC = [
+    ('cam/outA.mp4', 9.95, 10.0, 13.1),
+    ('cam/outB.mp4', 23.25, 23.3, 27.2),
+    ('cam/outC.mp4', 39.15, 39.2, 43.1),
+]
+BCAM = []
+import os
+for f, cs, a, b in BCAM_SPEC:
+    if not os.path.exists(f):
+        continue
+    d = f[:-4] + '_frames'
+    os.makedirs(d, exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf', f'fps={FPS},scale={W}:{H}:flags=lanczos',
+                    '-q:v', '2', f'{d}/%04d.jpg'], check=True)
+    frames = sorted(os.path.join(d, x) for x in os.listdir(d))
+    BCAM.append((cs, a, b, frames))
+
+def bcam_frame(t):
+    for cs, a, b, frames in BCAM:
+        if a <= t < b:
+            i = min(int(round((t - cs) * FPS)), len(frames) - 1)
+            return np.asarray(Image.open(frames[i]).convert('RGB'))
+    return None
+
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
@@ -207,7 +232,11 @@ while True:
     if len(raw) < W * H * 3:
         break
     t = n / FPS
-    img = apply_zoom(Image.frombuffer('RGB', (W, H), raw), zoom_at(t))
+    bf = bcam_frame(t)
+    if bf is not None:
+        img = Image.fromarray(bf)
+    else:
+        img = apply_zoom(Image.frombuffer('RGB', (W, H), raw), zoom_at(t))
     frame = np.asarray(img).astype(np.float32) / 255
     for b in blocks:
         if not (b['s'] <= t < b['e']):
