@@ -9,6 +9,15 @@
  "music": "music.mp3",
  "music_db": -17,
  "cash_words": ["$100,000", "$2,150", "$4,300"],
+ "tension": [
+  {"t": 1.403, "riser": "short", "boom": true},
+  {"t": 14.191, "riser": "short"},
+  {"t": 23.276, "riser": "short"},
+  {"t": 25.998, "riser": "long", "from": 24.5, "boom": true},
+  {"t": 34.286, "riser": "short"},
+  {"t": 38.228, "riser": "long", "from": 36.35, "boom": true},
+  {"t": 49.073, "riser": "long"}
+ ],
  "blocks": [
   {"start": 0.0, "end": 4.3, "lines": [
     ["eyebrow", [["you", 0.042], ["don't", 0.222], ["need", 0.422], ["money", 0.682], ["to", 0.983], ["make", 1.123]]],

@@ -23,6 +23,11 @@ style comes from @wafa_explains' reel DgXsS_MBrys. Four layers, all synced to hi
      italic accent; a swish on italic-only punchlines; a notification ding on the CTA keyword;
    - a custom instrumental music bed, sidechain-ducked under his voice (sound effects alone sounded
      "awkward");
+   - **re-hooks (rise and drop)**: before the facts where a viewer might scroll away (the setup line
+     right before a number), a violin riser climbs to the reveal word. Then everything drops: the riser
+     is cut, the music falls about 25 dB for 0.5 s and eases back over 1.2 s, and the biggest reveals
+     get a soft low boom. The fact lands in near-silence and sticks. He asked for this on the $100k
+     strategy reel;
    - whole reel normalized to -14 LUFS.
 4. **Punch-in zooms**: snap in (0.07 s) to 1.10-1.27x on each BIG number, hardest on the emotional
    and payoff lines. Between punches, a slow 1.00-1.05 push-in. A slow push through the CTA to the end.
@@ -71,12 +76,34 @@ All work happens in the scratchpad; deliverables go to `edits/` in the repo.
    | `ding.mp3` | `epidemic_sound:b671d57a-4e9e-4b0b-bef3-b8753b5b4f2b` |
 
    Fetch each from `pdn.epidemicsound.com`.
+   For re-hooks, also download:
+
+   | File | Epidemic ID |
+   |---|---|
+   | `riser_short.mp3` (1.3 s climb, "Orchestral String Riser 01") | `epidemic_sound:f61e58e4-dd5f-4c28-840d-28aee198e7c3` |
+   | `riser_long.mp3` (2.85 s swell, "Orchestral Strings Tension Riser Swell") | `epidemic_sound:c912245c-b29b-4964-b8e4-0fd247a0ad99` |
+   | `boom.mp3` ("Designed, Boom, Low Hit") | `epidemic_sound:6d82b75c-2d2f-40b3-9e1b-4d822c1173d5` |
+
+   Most string risers in the library are horror-styled: avoid those.
+
+   Add a `"tension"` list to the spec: `{"t": reveal_word_time, "riser": "short"|"long", "boom": bool,
+   "from": optional start}`.
+   - Choose 5-7 re-hook points: the hook number, each setup line before a key number, the
+     "here's the trick" line, the biggest payoff and the CTA keyword.
+   - Use `long` (with `from` set to the start of the setup line) for the big ones, `short` for the rest.
+   - Put a boom on the 2-3 biggest only.
+   - The riser's climax always lands on `t`.
 6. **Music.** Generate a new track per video with Higgsfield `generate_audio`:
    - model `elevenlabs_music_v2_5`, `force_instrumental: true`, `batch_size: 1`,
      `duration` = video length + 2 s. About 7.5 credits; quote first with `estimate_audio_cost`.
-   - Prompt: a "90-95 BPM modern hip hop beat, warm Rhodes keys, soft 808 bass, crisp hats, no
-     vocals, leaves space for a voiceover", with a time map that follows the story: hook, build,
-     reveal riser, triumphant payoff, resolving outro.
+   - Default (strategy, maths or "how it works" videos, his choice on $100k): a "cinematic
+     strategy/documentary underscore, 90 BPM, tight pizzicato violin ostinato, low cello pulse, soft
+     ticking percussion, subtle sub bass, sustained violins; intelligent, focused, like important
+     information is being revealed; no vocals, leaves room for a voiceover".
+   - Add a time map of builds before each reveal and releases on them. The AI follows the map only
+     loosely; the `tension` automation gives the exact timing.
+   - For a story-style reel (Load to Kenya), the 90-95 BPM hip-hop bed (warm Rhodes, soft 808) also
+     worked.
    - Download from `d8j0ntlcm91z4.cloudfront.net` and set `"music"` in the spec. `music_db` -17 sits
      about 10 dB under his voice.
 7. **Render and mix.**

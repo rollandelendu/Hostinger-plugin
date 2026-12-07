@@ -1,10 +1,16 @@
 """Fact Flash audio: SFX on every big/italic line, music bed ducked under the voice, -14 LUFS.
 
 usage: mix.py spec.json text_video.mp4 out.mp4 sfx_dir
-sfx_dir holds whoosh.mp3, swish.mp3, pop.mp3, cash.mp3, ding.mp3 (fresh downloads for THIS video)
-and the spec's "music" path is resolved relative to the spec file.
+sfx_dir holds whoosh.mp3, swish.mp3, pop.mp3, cash.mp3, ding.mp3 (fresh downloads for THIS video),
+plus riser_short.mp3, riser_long.mp3, boom.mp3 when the spec has a "tension" list.
+The spec's "music" path is resolved relative to the spec file.
+
+"tension": [{"t": reveal_time, "riser": "short"|"long", "boom": bool, "from": optional riser start}]
+re-hooks before a fact: a violin riser climbs to the reveal word, then everything drops: the riser
+is cut, the music falls to near-silence for 0.5 s and eases back over 1.2 s, so the fact lands alone.
 """
 import json, os, re, subprocess, sys
+import numpy as np
 
 spec_path, VID, OUT, SFXDIR = sys.argv[1:5]
 spec = json.load(open(spec_path))
@@ -27,6 +33,12 @@ CASH = set(spec.get('cash_words', []))
 CTA = set(spec.get('cta_words', ['ACCESS']))
 SWISH = set(spec.get('swish_words', []))
 
+RISERS = {  # file, seconds from file start to the climax, gain dB
+    'short': (os.path.join(SFXDIR, 'riser_short.mp3'), 1.30, -1),
+    'long': (os.path.join(SFXDIR, 'riser_long.mp3'), 2.85, -2),
+}
+TENSION = spec.get('tension', [])
+
 ev = []
 for b in spec['blocks']:
     lines = b['lines']
@@ -47,11 +59,46 @@ for i, (k, t) in enumerate(ev):
     inputs += ['-i', f]
     ms = max(0, int(round((t - off) * 1000)))
     filt.append(f'[{i+1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={g}dB,adelay={ms}|{ms}[s{i}]')
+if music and TENSION:
+    sr = 48000
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', music, '-ac', '2', '-ar', str(sr), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    tt = np.arange(len(m)) / sr
+    g = np.ones(len(m), np.float32)
+    for x in TENSION:
+        t = x['t']
+        lead = RISERS[x['riser']][1]
+        a = x.get('from', t - lead)
+        dip = np.where((tt >= a) & (tt < t), 1 - 0.55 * np.clip((tt - a) / max(t - a, 0.01), 0, 1), 1)
+        drop = np.where((tt >= t) & (tt < t + 0.5), 0.08, 1)
+        rec = np.clip((tt - (t + 0.5)) / 1.2, 0, 1)
+        back = np.where((tt >= t + 0.5) & (tt < t + 1.7), 0.08 + 0.92 * (1 - (1 - rec) ** 2), 1)
+        g = np.minimum(g, np.minimum(dip, np.minimum(drop, back)))
+    m *= g[:, None]
+    music = OUT + '.music.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', music],
+                   input=m.tobytes(), check=True)
+for x in TENSION:
+    f, climax, gdb = RISERS[x['riser']]
+    t = x['t']
+    a = max(x.get('from', t - climax), t - climax)  # climax always lands on t
+    skip = a - (t - climax)                          # later "from" = start partway into the riser
+    ms = int(round(a * 1000))
+    seg = t - a + 0.06
+    inputs += ['-i', f]
+    filt.append(f'[{len(inputs)//2 - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=start={skip:.3f}:end={skip + seg:.3f},'
+                f'asetpts=PTS-STARTPTS,afade=t=out:st={seg - 0.06:.3f}:d=0.06,volume={gdb}dB,adelay={ms}|{ms}[riser{len(filt)}]')
+    if x.get('boom'):
+        inputs += ['-i', os.path.join(SFXDIR, 'boom.mp3')]
+        bms = int(round((t - 0.02) * 1000))
+        filt.append(f'[{len(inputs)//2 - 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-11dB,adelay={bms}|{bms}[boom{len(filt)}]')
+extra = [re.search(r'\[(riser\d+|boom\d+)\]$', y).group(1) for y in filt if re.search(r'\[(riser\d+|boom\d+)\]$', y)]
 graph = '[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][key];' + ';'.join(filt) + ';'
-mix_in = '[v]' + ''.join(f'[s{i}]' for i in range(len(ev)))
-n = len(ev) + 1
+mix_in = '[v]' + ''.join(f'[s{i}]' for i in range(len(ev))) + ''.join(f'[{e}]' for e in extra)
+n = len(ev) + 1 + len(extra)
 if music:
-    mi = len(ev) + 1
+    mi = len(inputs) // 2
     inputs += ['-i', music]
     graph += (f'[{mi}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={spec.get("music_db", -17)}dB[mus];'
               '[mus][key]sidechaincompress=threshold=0.03:ratio=3:attack=30:release=400:makeup=1[duck];')
@@ -71,3 +118,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:v', 'copy', '-af',
 os.remove(tmp)
 for k, t in ev:
     print(f'{t:6.2f} {k}')
+for x in TENSION:
+    print(f"{x['t']:6.2f} {x['riser']} riser -> drop{' + boom' if x.get('boom') else ''}")
+if music and TENSION:
+    os.remove(music)
