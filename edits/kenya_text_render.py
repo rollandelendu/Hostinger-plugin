@@ -165,6 +165,7 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 n = 0
 FADE = 0.15
+GHOST_LEAD = 0.15
 while True:
     raw = dec.stdout.read(W * H * 3)
     if len(raw) < W * H * 3:
@@ -182,7 +183,7 @@ while True:
                 if L['style'] == 'eyebrow':
                     yoff = (1 - p) * 10
                 else:
-                    gin = ease((t - b['s']) / 0.25)
+                    gin = ease((t - (it['t'] - GHOST_LEAD)) / 0.06)
                     paste(frame, it['ghost'], it['x'], L['y'], gin * (1 - p) * out)
                     yoff = (1 - p) * 8
                 paste(frame, it['solid'], it['x'], L['y'] + yoff, p * out)
