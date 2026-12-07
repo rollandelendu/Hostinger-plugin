@@ -158,6 +158,42 @@ def paste(frame, spr, x, y, alpha):
     region = frame[ys:ye, xs:xe]
     frame[ys:ye, xs:xe] = region * (1 - a) + s[..., :3] * a
 
+
+# ---------- punch-in zooms: (start, end, scale_from, scale_to) ----------
+ZOOM = [
+    (0.0, 2.37, 1.00, 1.03), (2.37, 3.91, 1.14, 1.15), (3.91, 5.6, 1.24, 1.26),
+    (5.6, 10.91, 1.00, 1.05), (10.91, 13.1, 1.16, 1.17),
+    (13.1, 18.84, 1.00, 1.06), (18.84, 20.0, 1.20, 1.21),
+    (20.0, 22.2, 1.00, 1.02), (22.2, 23.3, 1.12, 1.13),
+    (23.3, 27.2, 1.00, 1.05), (27.2, 28.05, 1.18, 1.19),
+    (28.05, 28.87, 1.00, 1.01), (28.87, 30.0, 1.12, 1.13),
+    (30.0, 33.4, 1.00, 1.04), (33.4, 35.55, 1.04, 1.08), (35.55, 38.26, 1.13, 1.15),
+    (38.26, 39.2, 1.25, 1.27), (39.2, 45.59, 1.00, 1.05), (45.59, 47.0, 1.15, 1.16),
+    (47.0, 60, 1.08, 1.13),
+]
+ZC = (540, 600)  # zoom anchor: his face
+SNAP = 0.07     # seconds to snap into a punch
+
+def zoom_at(t):
+    prev = 1.0
+    for s, e, a, b in ZOOM:
+        if s <= t < e:
+            z = a + (b - a) * (t - s) / (e - s)
+            if t - s < SNAP:  # quick snap from previous scale
+                k = ease((t - s) / SNAP)
+                z = prev + (z - prev) * k
+            return z
+        prev = b
+    return 1.0
+
+def apply_zoom(img, z):
+    if z <= 1.0005:
+        return img
+    w, h = W / z, H / z
+    x0 = min(max(ZC[0] - w * ZC[0] / W, 0), W - w)
+    y0 = min(max(ZC[1] - h * ZC[1] / H, 0), H - h)
+    return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
@@ -171,7 +207,8 @@ while True:
     if len(raw) < W * H * 3:
         break
     t = n / FPS
-    frame = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32) / 255
+    img = apply_zoom(Image.frombuffer('RGB', (W, H), raw), zoom_at(t))
+    frame = np.asarray(img).astype(np.float32) / 255
     for b in blocks:
         if not (b['s'] <= t < b['e']):
             continue
