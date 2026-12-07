@@ -97,8 +97,9 @@ if music and TENSION:
                              '-af', 'lowpass=f=420,lowpass=f=420,volume=2dB', '-f', 'f32le', '-'],
                             input=m.tobytes(), capture_output=True, check=True).stdout
         lp = np.frombuffer(lp, np.float32).reshape(-1, 2)[:len(m)]
-        m = m * (1 - w[:, None]) + lp * w[:, None]
+        m = (m * (1 - w[:, None]) + lp * w[:, None]).astype(np.float32)
     m *= g[:, None]
+    m = np.ascontiguousarray(m, dtype=np.float32)
     music = OUT + '.music.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', music],
                    input=m.tobytes(), check=True)
