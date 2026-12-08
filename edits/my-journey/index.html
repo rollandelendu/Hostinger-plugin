@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(Inter-Medium.otf);font-weight:500}
+@font-face{font-family:Inter;src:url(Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Inter;src:url(Inter-Bold.otf);font-weight:700}
+@font-face{font-family:Inter;src:url(Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:Inter;src:url(Inter-Black.otf);font-weight:900}
+@font-face{font-family:Serif;src:url(InstrumentSerif-Regular.ttf)}
+@font-face{font-family:SerifI;src:url(InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Hand;src:url(ShadowsIntoLight.ttf)}
+:root{--y:#FFCC33;--r:#E8412C;--w:#F4EFE6;--m:#8C948E;--paper:#EFE8DA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B100E}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 42%,#1B241F 0%,#111814 55%,#080B0A 100%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:screen;pointer-events:none}
+.scene{position:absolute;inset:0;display:none}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+.eyebrow{position:absolute;left:0;right:0;text-align:center;font:600 30px Inter;letter-spacing:.34em;color:var(--y)}
+.eyebrow span{display:inline-block;width:70px;height:2px;background:var(--y);opacity:.6;vertical-align:middle;margin:0 26px 6px}
+.row{position:absolute;left:110px;width:860px;height:170px;display:flex;align-items:center}
+.icon{width:150px;height:150px;border-radius:28px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex:none}
+.icon svg{width:118px;height:118px}
+.rt{margin-left:40px}
+.title{font:600 58px Inter;color:var(--w);letter-spacing:-.01em}
+.sub{font:600 26px Inter;letter-spacing:.24em;margin-top:10px}
+.card{position:absolute;background:var(--paper);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.lbl{font:600 24px Inter;letter-spacing:.18em;color:#7a7468}
+.line{height:2px;background:#c6bead;margin-top:6px}
+.hand{font:58px Hand;color:#1f3a8a;white-space:nowrap;overflow:hidden;height:70px;line-height:70px}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.pill{position:absolute;font:800 34px Inter;letter-spacing:.2em;padding:18px 34px;border-radius:999px}
+</style></head>
+<body>
+<div id="bg"></div>
+
+<!-- S1: the situation -->
+<div class="scene" id="s1" data-a="1.20" data-b="7.30"><div class="cam">
+  <div class="eyebrow" id="s1e" style="top:300px"><span></span>FOUR YEARS AGO<span></span></div>
+  <div class="row" id="r1" style="top:420px"><div class="icon"><svg viewBox="0 0 130 130">
+      <line x1="10" y1="118" x2="122" y2="118" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+      <polyline id="r1c" points="12,28 36,44 56,36 80,74 100,66 118,104" fill="none" stroke="#E8412C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <polyline id="r1h" points="102,104 118,104 118,88" fill="none" stroke="#E8412C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg></div>
+    <div class="rt"><div class="title">Failing business</div><div class="sub" style="color:var(--r)">SALES ↓</div></div></div>
+  <div class="row" id="r2" style="top:640px"><div class="icon"><svg viewBox="0 0 130 130">
+      <rect x="12" y="30" width="106" height="72" rx="11" fill="none" stroke="#F4EFE6" stroke-width="6"/>
+      <rect x="12" y="46" width="106" height="13" fill="#F4EFE6"/>
+      <rect x="26" y="76" width="34" height="9" rx="4" fill="#E8412C"/></svg></div>
+    <div class="rt"><div class="title">Bank account</div><div class="sub" style="color:var(--r)" id="r2s">NEGATIVE</div></div></div>
+  <div class="row" id="r3" style="top:860px"><div class="icon"><svg viewBox="0 0 130 130">
+      <path d="M16 56 A44 44 0 0 1 60 12 L60 56 Z" fill="#FFCC33"/>
+      <path d="M16 56 Q16 94 58 94 L94 94 Q106 94 106 80 L106 56 Z" fill="none" stroke="#F4EFE6" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="106" y1="56" x2="122" y2="34" stroke="#F4EFE6" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="38" cy="108" r="11" fill="none" stroke="#F4EFE6" stroke-width="6"/>
+      <circle cx="88" cy="108" r="11" fill="none" stroke="#F4EFE6" stroke-width="6"/></svg></div>
+    <div class="rt"><div class="title">Baby on the way</div></div></div>
+  <div class="row" id="r4" style="top:1080px"><div class="icon"><svg viewBox="0 0 130 130" id="dots"></svg></div>
+    <div class="rt"><div class="title">Less than <span style="color:var(--y)">9 months</span></div><div class="sub" style="color:var(--y)" id="r4s">TO BECOME FINANCIALLY STABLE</div></div></div>
+</div></div>
+
+<!-- S2: loan -->
+<div class="scene" id="s2" data-a="11.55" data-b="15.40"><div class="cam" style="transform-origin:50% 62%">
+  <div class="glow" id="s2g" style="left:240px;top:860px;width:600px;height:400px;background:#E8412C;opacity:0"></div>
+  <div class="card" id="form" style="left:150px;top:300px;width:780px;height:1000px;padding:64px 64px">
+    <div style="font:800 46px Inter;letter-spacing:.06em;color:#1d1d1b">LOAN APPLICATION</div>
+    <div style="height:4px;background:#1d1d1b;margin:22px 0 50px"></div>
+    <div class="lbl">APPLICANT</div><div class="hand" id="h1">Rolland</div><div class="line"></div>
+    <div class="lbl" style="margin-top:44px">PURPOSE OF LOAN</div><div class="hand" id="h2">Keep me afloat</div><div class="line"></div>
+    <div class="lbl" style="margin-top:44px">BUSINESS STATUS</div><div class="hand" id="h3">Failing</div><div class="line"></div>
+    <div class="lbl" style="margin-top:44px">DECISION</div>
+    <div style="margin-top:14px;height:170px;border:2px dashed #c6bead;border-radius:12px"></div>
+  </div>
+  <div class="abs" id="stamp" style="left:250px;top:960px;width:580px;height:200px;border:10px solid #D7301F;border-radius:18px;color:#D7301F;font:900 124px/180px Inter;letter-spacing:.1em;text-align:center;opacity:0;mix-blend-mode:multiply">DENIED</div>
+</div></div>
+
+<!-- S3: 30 applications -->
+<div class="scene" id="s3" data-a="16.20" data-b="21.55"><div class="cam">
+  <div class="eyebrow" style="top:300px"><span></span>JOB APPLICATIONS<span></span></div>
+  <div class="abs" id="cnt" style="left:0;right:0;top:350px;text-align:center;font:300px/320px Serif;color:var(--w)">0</div>
+  <div id="grid"></div>
+</div></div>
+
+<!-- S4: three months -->
+<div class="scene" id="s4" data-a="26.70" data-b="29.25"><div class="cam">
+  <div class="card" style="left:280px;top:380px;width:520px;height:640px;overflow:hidden;perspective:1400px">
+    <div style="height:130px;background:var(--r);color:#fff;font:700 42px/130px Inter;letter-spacing:.34em;text-align:center">MONTH</div>
+    <div id="page" style="position:absolute;left:0;right:0;top:130px;bottom:0;transform-origin:50% 0%;background:var(--paper);text-align:center;font:400px/510px Serif;color:#1d1d1b">1</div>
+  </div>
+  <div class="abs" id="s4l" style="left:0;right:0;top:1100px;text-align:center;font:600 40px Inter;letter-spacing:.3em;color:var(--y)">90 DAYS LATER</div>
+</div></div>
+
+<!-- S5: truck -->
+<div class="scene" id="s5" data-a="33.40" data-b="37.85"><div class="cam">
+  <div class="eyebrow" style="top:300px"><span></span>THE ONE THING<span></span></div>
+  <div class="abs" id="s5u" style="left:0;right:0;top:395px;text-align:center;font:84px SerifI;color:var(--w)">used clothing, by the truckload</div>
+  <div class="abs" id="truck" style="left:60px;top:600px;width:900px;height:460px">
+    <svg viewBox="0 0 900 460" width="900" height="460">
+      <rect x="20" y="40" width="560" height="320" rx="16" fill="#18211C" stroke="#F4EFE6" stroke-width="8"/>
+      <g id="bales"></g>
+      <path d="M590 140 L760 140 Q790 140 808 170 L860 250 Q868 262 868 278 L868 360 L590 360 Z" fill="#F4EFE6"/>
+      <path d="M618 165 L752 165 Q768 165 778 182 L818 250 L618 250 Z" fill="#18211C"/>
+      <rect x="830" y="300" width="38" height="20" rx="4" fill="#FFCC33"/>
+      <rect x="10" y="356" width="870" height="16" rx="8" fill="#5c625e"/>
+      <g id="w1" transform="translate(150,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+      <g id="w2" transform="translate(450,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+      <g id="w3" transform="translate(745,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+    </svg></div>
+  <div class="pill" id="buy" style="left:110px;top:1110px;background:rgba(255,255,255,.08);color:var(--w);border:2px solid rgba(255,255,255,.2)">BUY</div>
+  <div class="abs" id="arrow" style="left:300px;top:1142px;height:6px;width:0;background:var(--w);opacity:.5"></div>
+  <div class="pill" id="sell" style="right:110px;top:1110px;background:rgba(255,255,255,.08);color:var(--w);border:2px solid rgba(255,255,255,.2)">SELL</div>
+  <div class="glow" id="s5g" style="left:740px;top:490px;width:330px;height:330px;background:#FFCC33;opacity:0"></div>
+  <div class="abs" id="zero" style="left:770px;top:520px;width:270px;height:270px;border-radius:50%;background:var(--y);color:#111;text-align:center;opacity:0">
+    <div style="font:900 112px/1 Inter;margin-top:52px;letter-spacing:-.04em">$0</div>
+    <div style="font:800 32px Inter;letter-spacing:.24em;margin-top:6px">DOWN</div></div>
+</div></div>
+
+<!-- S6: $12,900 -->
+<div class="scene" id="s6" data-a="40.50" data-b="43.20"><div class="cam">
+  <div class="glow" id="s6g" style="left:140px;top:560px;width:800px;height:420px;background:#FFCC33;opacity:0"></div>
+  <div class="eyebrow" style="top:560px"><span></span>FIRST LOAD SOLD<span></span></div>
+  <div class="abs" id="money" style="left:0;right:0;top:640px;text-align:center;font:800 200px/240px Inter;letter-spacing:-.04em;color:var(--w);font-variant-numeric:tabular-nums">$0</div>
+  <div class="abs" id="ul" style="left:540px;top:900px;height:8px;width:0;background:var(--y);border-radius:4px"></div>
+</div></div>
+
+<!-- S7: turnaround -->
+<div class="scene" id="s7" data-a="47.90" data-b="51.50"><div class="cam">
+  <div class="eyebrow" style="top:300px"><span></span>FINANCIAL SITUATION<span></span></div>
+  <svg class="abs" style="left:110px;top:400px" width="860" height="640" viewBox="0 0 860 640">
+    <defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCC33" stop-opacity=".35"/><stop offset="1" stop-color="#FFCC33" stop-opacity="0"/></linearGradient>
+    <clipPath id="clipx"><rect id="clipr" x="0" y="0" width="0" height="640"/></clipPath></defs>
+    <g stroke="rgba(255,255,255,.08)" stroke-width="2"><line x1="0" y1="160" x2="860" y2="160"/><line x1="0" y1="320" x2="860" y2="320"/><line x1="0" y1="480" x2="860" y2="480"/></g>
+    <line x1="0" y1="620" x2="860" y2="620" stroke="rgba(255,255,255,.3)" stroke-width="3"/>
+    <polyline points="20,120 180,230 300,200 470,420 600,380 760,560" fill="none" stroke="#E8412C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/>
+    <path id="area" clip-path="url(#clipx)" d="M20 560 L180 520 L320 470 L460 380 L600 300 L740 160 L840 70 L840 620 L20 620 Z" fill="url(#fillg)"/>
+    <polyline id="rise" points="20,560 180,520 320,470 460,380 600,300 740,160 840,70" fill="none" stroke="#FFCC33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle id="head" r="16" fill="#FFCC33"/>
+  </svg>
+  <div class="glow" id="s7g" style="left:760px;top:380px;width:260px;height:260px;background:#FFCC33;opacity:0"></div>
+  <div class="abs" style="left:0;right:0;top:1080px;text-align:center;height:220px">
+    <span id="neg" style="position:relative;display:inline-block;font:800 76px Inter;letter-spacing:.06em;color:var(--r)">NEGATIVE<span id="strike" style="position:absolute;left:-6px;top:44px;height:8px;width:0;background:var(--w)"></span></span>
+    <br><span id="chg" style="display:inline-block;font:800 76px Inter;letter-spacing:.06em;color:var(--y);opacity:0;margin-top:14px">CHANGED</span>
+  </div>
+</div></div>
+
+<!-- S8: lessons -->
+<div class="scene" id="s8" data-a="57.10" data-b="59.30"><div class="cam">
+  <div class="eyebrow" style="top:300px"><span></span>EVERYTHING I KNOW<span></span></div>
+  <div class="pill" id="bf" style="left:0;right:0;margin:auto;width:520px;text-align:center;top:390px;background:var(--y);color:#111;font-size:30px">BEGINNER-FRIENDLY</div>
+  <div id="lessons"></div>
+  <div class="abs" id="lw" style="left:0;right:0;top:1150px;text-align:center;font:150px SerifI;color:var(--w);opacity:0">lessons</div>
+</div></div>
+
+<canvas id="grain" width="540" height="960"></canvas>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(T,t0,d)=>cl((T-t0)/d);
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function enter(el,T,t0,o={}){const {dy=40,dx=0,dur=.45,s0=1}=o;const x=p(T,t0,dur),b=back(x);
+  el.style.opacity=cl(x*2.4);el.style.transform=`translate(${dx*(1-b)}px,${dy*(1-b)}px) scale(${s0+(1-s0)*b})`;}
+// dots
+const dots=$('dots');let dh='';for(let i=0;i<9;i++){const cx=35+(i%3)*30,cy=35+Math.floor(i/3)*30;dh+=`<circle id="d${i}" cx="${cx}" cy="${cy}" r="10" fill="#FFCC33" stroke="#FFCC33" stroke-width="3"/>`}dots.innerHTML=dh;
+// application grid 6x5
+let gh='';for(let i=0;i<30;i++){const c=i%6,r=Math.floor(i/6);gh+=`<div class="abs" id="g${i}" style="left:${101+c*150}px;top:${700+r*118}px;width:128px;height:96px;border-radius:10px;background:#EFE8DA;padding:14px 14px">
+<div style="width:22px;height:22px;border-radius:50%;background:#b9b1a2"></div>
+<div style="height:6px;width:86px;background:#c9c1b1;margin-top:10px;border-radius:3px"></div>
+<div style="height:6px;width:64px;background:#c9c1b1;margin-top:8px;border-radius:3px"></div></div>`}$('grid').innerHTML=gh;
+const HOPE=[7,16,23];
+// bales
+const cols=['#C9B79C','#8FA3B8','#B85C4B','#D9C27A','#7E8C6F','#A68A6D'];let bh='';
+for(let r=0;r<3;r++)for(let c=0;c<4;c++){const i=r*4+c;bh+=`<rect id="b${i}" x="${44+c*130}" y="${270-r*94}" width="118" height="82" rx="14" fill="${cols[(i*5)%6]}"/>`}$('bales').innerHTML=bh;
+// lessons
+let lh='';for(let i=0;i<4;i++){lh+=`<div class="abs" id="L${i}" style="left:170px;top:${520+i*150}px;width:740px;height:126px;border-radius:22px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;padding:0 34px">
+<div style="width:68px;height:68px;border-radius:50%;background:#FFCC33;flex:none;position:relative"><div style="position:absolute;left:27px;top:20px;border-left:22px solid #111;border-top:14px solid transparent;border-bottom:14px solid transparent"></div></div>
+<div style="margin-left:30px"><div style="font:700 36px Inter;color:#F4EFE6">Lesson ${i+1}</div><div style="height:8px;width:${300-i*40}px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:12px"></div></div></div>`}$('lessons').innerHTML=lh;
+// grain tiles
+const gc=$('grain'),gx=gc.getContext('2d');const tiles=[];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let k=0;k<6;k++){const im=gx.createImageData(540,960);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}tiles.push(im)}
+
+window.seek=function(T){
+  gx.putImageData(tiles[Math.floor(T*30)%6],0,0);
+  document.querySelectorAll('.scene').forEach(s=>{const a=+s.dataset.a,b=+s.dataset.b;const on=T>=a-1e-6&&T<b;s.style.display=on?'block':'none';
+    if(on){const k=eIO(cl((T-a)/(b-a)));s.querySelector('.cam').style.transform=`scale(${1+0.045*k})`}});
+  // S1
+  enter($('s1e'),T,1.15,{dy:0,dur:.3});
+  [[1,1.18],[2,2.28],[3,3.50],[4,4.50]].forEach(([n,t])=>enter($('r'+n),T,t,{dx:60,dy:0,dur:.5}));
+  $('r1c').style.strokeDashoffset=1-eOut(p(T,1.30,.7));$('r1h').style.opacity=p(T,1.95,.1);
+  for(let i=0;i<9;i++){const k=p(T,5.55+i*.17,.12);$('d'+i).setAttribute('fill',k>.5?'none':'#FFCC33');$('d'+i).setAttribute('opacity',1-.55*k)}
+  $('r4s').style.opacity=p(T,5.70,.3);
+  // S2
+  {const x=eOut(p(T,11.55,.5));$('form').style.transform=`translateY(${(1-x)*900}px) rotate(${-1.5+(1-x)*-6}deg)`;
+   [['h1',11.95,.45],['h2',12.80,.55],['h3',13.30,.35]].forEach(([id,t,d])=>{$(id).style.width=(eOut(p(T,t,d))*640)+'px'});
+   const s=p(T,14.01,.11),st=$('stamp');st.style.opacity=s>0?.92:0;st.style.transform=`rotate(-11deg) scale(${1.9-0.9*eIn(s)})`;
+   const sh=T>14.12?Math.exp(-(T-14.12)*14)*Math.sin((T-14.12)*90)*10:0;$('form').style.transform+=` translate(${sh}px,${sh*.6}px)`;st.style.transform+=` translate(${sh}px,0)`;
+   $('s2g').style.opacity=T>14.12?.45*Math.exp(-(T-14.12)*2.2):0;}
+  // S3
+  {const c=Math.round(30*eOut(p(T,16.29,1.1)));$('cnt').textContent=c;
+   for(let i=0;i<30;i++){const el=$('g'+i);enter(el,T,16.30+i*.034,{dy:30,s0:.6,dur:.35});
+     const dim=p(T,17.9+i*.02,.4);let op=parseFloat(el.style.opacity);
+     const hope=HOPE.includes(i)?p(T,19.65+HOPE.indexOf(i)*.12,.25):0;
+     el.style.opacity=op*(1-.55*dim*(1-hope));el.style.boxShadow=hope>0?`0 0 0 ${6*hope}px #FFCC33, 0 0 ${50*hope}px rgba(255,204,51,${.6*hope})`:'none';}}
+  // S4
+  {const flip=(t)=>p(T,t,.26);let n=1,ang=0;for(const [t,v] of [[27.18,2],[27.85,3]]){const f=flip(t);if(f>0&&f<1){ang=f<.5?-180*f:180*(1-f);if(f>=.5)n=v}else if(f>=1)n=v}
+   $('page').textContent=n;$('page').style.transform=`rotateX(${ang}deg)`;enter($('s4l'),T,28.38,{dy:24,dur:.4});}
+  // S5
+  {const x=eOut(p(T,33.40,.95));const dx=(1-x)*-1050;const settle=T>34.35?Math.exp(-(T-34.35)*9)*Math.sin((T-34.35)*40)*5:0;
+   $('truck').style.transform=`translate(${dx}px,${settle}px)`;const rot=dx/56*57.3;['w1','w2','w3'].forEach((w,i)=>{const tx=[150,450,745][i];$(w).setAttribute('transform',`translate(${tx},385) rotate(${rot})`)});
+   for(let i=0;i<12;i++){const b=$('b'+i),k=back(p(T,34.70+i*.07,.3));b.style.opacity=cl(p(T,34.70+i*.07,.3)*3);b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';b.style.transform=`translateY(${(1-k)*-60}px)`}
+   enter($('s5u'),T,35.70,{dy:24,dur:.45});enter($('buy'),T,33.44,{dy:30,dur:.4});enter($('sell'),T,34.22,{dy:30,dur:.4});
+   $('arrow').style.width=(eIO(p(T,33.8,.5))*460)+'px';
+   const z=p(T,36.74,.45);$('zero').style.opacity=cl(z*3);$('zero').style.transform=`rotate(${-8-10*(1-back(z))}deg) scale(${.4+.6*back(z)})`;
+   $('s5g').style.opacity=z>0?.55*Math.min(1,z*3)*(0.85+0.15*Math.sin(T*6)):0;}
+  // S6
+  {const k=eOut(p(T,40.75,1.1));$('money').textContent='$'+Math.round(12900*k).toLocaleString('en-US');
+   const land=p(T,41.85,.5);$('money').style.transform=`scale(${1+0.06*Math.sin(Math.PI*land)})`;$('money').style.color=land>0?'#FFCC33':'#F4EFE6';
+   $('s6g').style.opacity=land>0?.4*(1-0.5*land):0;const u=eOut(p(T,41.85,.5))*560;$('ul').style.width=u+'px';$('ul').style.left=(540-u/2)+'px';}
+  // S7
+  {const k=eIO(p(T,48.11,1.5));$('rise').style.strokeDashoffset=1-k;$('clipr').setAttribute('width',20+820*k);
+   const pts=[[20,560],[180,520],[320,470],[460,380],[600,300],[740,160],[840,70]];const L=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d}
+   let rem=k*tot,hx=pts[0][0],hy=pts[0][1];for(let i=1;i<pts.length;i++){if(rem<=L[i-1]){const f=rem/L[i-1];hx=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f;hy=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f;break}rem-=L[i-1];hx=pts[i][0];hy=pts[i][1]}
+   $('head').setAttribute('cx',hx);$('head').setAttribute('cy',hy);$('head').setAttribute('opacity',k>0?1:0);
+   $('s7g').style.opacity=p(T,49.5,.4)*.5;
+   $('strike').style.width=(eOut(p(T,50.30,.3))*(380))+'px';$('neg').style.opacity=1-.55*p(T,50.5,.3);
+   enter($('chg'),T,50.95,{dy:0,s0:.6,dur:.4});}
+  // S8
+  {enter($('bf'),T,57.18,{dy:0,s0:.7,dur:.4});for(let i=0;i<4;i++)enter($('L'+i),T,57.10+i*.1,{dy:70,dur:.45});
+   enter($('lw'),T,58.45,{dy:30,dur:.45});}
+};
+</script></body></html>
