@@ -27,6 +27,14 @@ and run it with a `maxTotalChargeUsd` cap (tell the user the cost).
 
 ### Rolland's Instagram (@rollandelendu)
 
+- **His own Instagram insights come from the Windsor.ai connector** (connector
+  `instagram`, one account: rollandelendu), connected Dec 2026. Use it first for
+  his own reels: views, reach, skip rate (first 3s), avg watch time, shares,
+  saves, comments, likes, follower/non-follower reach, comments text. Call
+  `get_fields` before `get_data`. Apify stays the tool for other accounts.
+  Never use Windsor's write actions (posting, commenting) without his explicit
+  OK for that specific change.
+
 - Apify plan: **Starter** (paid), so `includeSharesCount: true` works on
   `apify/instagram-reel-scraper`. Shares are a key metric: his breakout reels
   are the ones with high shares.
