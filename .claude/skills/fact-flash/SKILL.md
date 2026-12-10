@@ -184,3 +184,6 @@ file, word time, x, views label, platform) and mix `video.mp4` instead of `text.
 A difference key against a median clean plate of the room keeps his raised arm and hand
 in front of the cards. The key ignores bright pixels, so curtain shifts don't punch through.
 The reels play with no sound (`-an`).
+For a still cut-out (a product PNG, e.g. the bale on "like this"), use `scripts/image_overlay.py`
+(set `IMG, IT, IEND, IX, IY, IH` at the top) on the reels output. End any text block that sits where he
+points just before the image pops in.
