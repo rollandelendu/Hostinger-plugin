@@ -189,3 +189,13 @@ The reels play with no sound (`-an`).
 For a still cut-out (a product PNG, e.g. the bale on "like this"), use `scripts/image_overlay.py`
 (set `IMG, IT, IEND, IX, IY, IH` at the top) on the reels output. End any text block that sits where he
 points just before the image pops in.
+
+## Landscape videos (Checkout video, 1920x1080)
+
+`render.py` reads the frame size from the source. For a 16:9 talking head, keep the framing (don't
+crop to 9:16) and put the fact blocks in the empty side of the frame. On "Checkout video" that was the
+dark door on the right: `block_center_x` 1690, `block_center_y` 520, `max_width` 440, `font_scale`
+0.74, captions at `caption_x` 960, `caption_y` 850, `zoom_anchor` on his face [930, 330].
+Split long BIG lines into two BIG lines ("MINI COURSE" / "2"), then mute the second line's whoosh
+with `word_gain` -60 so one block gets one hit. For `image_overlay.py`, set `W, H` to 1920, 1080 and
+`KEY_H` to 1080.

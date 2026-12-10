@@ -8,15 +8,19 @@ SPEC = json.load(open(sys.argv[1]))
 SRC, TX, OUT = sys.argv[2], sys.argv[3], sys.argv[4]
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-W, H, FPS = 1080, 1920, 30
+_wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout.strip().split(',')
+W, H, FPS = int(_wh[0]), int(_wh[1]), 30   # 1080x1920 for reels; landscape works too (see block_center_x)
 DUR = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout)
+FS = SPEC.get('font_scale', 1.0)   # e.g. 0.75 on a 1080-high landscape frame
 FONTS = {
-    'eyebrow': ('/usr/share/fonts/opentype/inter/Inter-Regular.otf', 52, 0.0),
-    'caption': ('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 62, -0.01),
-    'big': ('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 230, -0.05),
-    'italic': (os.path.join(REPO, 'brand-kit/fonts/InstrumentSerif-Italic.ttf'), 175, -0.01),
+    'eyebrow': ('/usr/share/fonts/opentype/inter/Inter-Regular.otf', int(52 * FS), 0.0),
+    'caption': ('/usr/share/fonts/opentype/inter/Inter-Bold.otf', int(62 * FS), -0.01),
+    'big': ('/usr/share/fonts/opentype/inter/Inter-Bold.otf', int(230 * FS), -0.05),
+    'italic': (os.path.join(REPO, 'brand-kit/fonts/InstrumentSerif-Italic.ttf'), int(175 * FS), -0.01),
 }
-MAXW = 960
+MAXW = SPEC.get('max_width', 960)
+BCX = SPEC.get('block_center_x', W / 2)   # horizontal centre of the fact blocks
+CAPX = SPEC.get('caption_x', W / 2)
 CAP_Y = SPEC.get('caption_y', 1060)
 PAD = 40
 
@@ -24,7 +28,7 @@ def fit_font(style, text):
     path, size, track = FONTS[style]
     while True:
         f = ImageFont.truetype(path, size)
-        if line_width(f, text, track, style) <= MAXW or size < 40:
+        if line_width(f, text, track, style) <= MAXW or size < 30:
             return f, track
         size -= 6
 
@@ -82,7 +86,7 @@ def in_block(t):
     return any(s <= t < e for s, e, _ in B)
 
 # layout each block
-LINE_GAP = {'eyebrow': 10, 'big': -10, 'italic': -40}
+LINE_GAP = {'eyebrow': 10 * FS, 'big': -10 * FS, 'italic': -40 * FS}
 blocks = []
 for s, e, lines in B:
     laid = []
@@ -92,7 +96,7 @@ for s, e, lines in B:
         f, track = fit_font(style, text)
         asc, desc = f.getmetrics()
         lw = line_width(f, text, track, style)
-        x = (W - lw) / 2
+        x = BCX - lw / 2
         items = []
         for w, t in ws:
             items.append(dict(t=t, x=x, solid=sprite(f, w, track), ghost=None if style == 'eyebrow' else sprite(f, w, track, True)))
@@ -210,7 +214,7 @@ while True:
         if c['s'] <= t < c['e']:
             p = ease((t - c['s']) / 0.08)
             w = c['spr'].shape[1] - 2 * PAD
-            paste(frame, c['spr'], (W - w) / 2, CAP_Y + (1 - p) * 6, p)
+            paste(frame, c['spr'], CAPX - w / 2, CAP_Y + (1 - p) * 6, p)
     enc.stdin.write((np.clip(frame, 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
     n += 1
 enc.stdin.close()
