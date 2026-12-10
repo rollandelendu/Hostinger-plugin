@@ -156,3 +156,15 @@ words), full-screen illustrated cutaways on the drawable lines, his b-roll, punc
 score (struggle, silence at the turn, rise). When he says "Doc Story this" (or "same edit as My
 journey"), use the `doc-story` skill (`.claude/skills/doc-story/`). For strategy or numbers videos, use
 Fact Flash instead.
+
+## UI Hook Cover (his approved thumbnail look)
+
+His reel covers ("My journey", "Wasting years") are made with the `ui-hook-cover` skill
+(`.claude/skills/ui-hook-cover/`), inspired by @alessandro.marfella. Each one has:
+- him cut out of a real frame of the video;
+- a native phone UI card as the visual hook;
+- a hook line starting "I can't believe...", "If you..." or "Can I...?", in italic serif plus a lime
+  highlight, with his hair overlapping it for depth;
+- a 9:16 cover plus a 3:4 grid version.
+
+Use it when he asks for a thumbnail or cover ("same thumbnail look").

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Clock;src:url(InterDisplay-Bold.otf)}
+@font-face{font-family:UI;src:url(Inter-Regular.otf);font-weight:400}
+@font-face{font-family:UI;src:url(Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:UI;src:url(Inter-Bold.otf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:UI;color:#fff}
+.abs{position:absolute}
+#wall{left:0;top:0;width:1080px;height:1920px}
+#shade{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.25) 70%,rgba(0,0,0,.55) 100%)}
+#date{left:0;right:0;top:170px;text-align:center;font:600 46px UI;opacity:.92;letter-spacing:.01em}
+#clock{left:0;right:0;top:200px;text-align:center;font:300px/1 Clock;letter-spacing:-.02em;color:rgba(255,255,255,.96)}
+#cut{left:0;top:0;width:1080px;height:1920px}
+.n{position:absolute;left:52px;width:976px;border-radius:44px;padding:26px 30px;display:flex;align-items:center;
+  background:rgba(245,245,245,.22);backdrop-filter:blur(34px) saturate(1.6);-webkit-backdrop-filter:blur(34px) saturate(1.6)}
+.ic{width:86px;height:86px;border-radius:21px;flex:none;display:flex;align-items:center;justify-content:center;font:700 52px UI}
+.tx{margin-left:26px;flex:1;min-width:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.ti{font:700 36px UI}
+.tm{font:400 30px UI;opacity:.7}
+.bd{font:400 34px UI;margin-top:4px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{width:112px;height:112px;border-radius:50%;background:rgba(40,40,40,.45);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<img id="wall" class="abs" src="wall.png">
+<div id="shade" class="abs"></div>
+<!-- status bar -->
+<div class="abs" style="left:70px;top:44px;font:600 34px UI">No Service</div>
+<div class="abs" style="right:66px;top:42px;display:flex;align-items:center;gap:10px;font:600 32px UI">
+  <span>4%</span>
+  <div style="width:62px;height:30px;border:3px solid rgba(255,255,255,.55);border-radius:9px;padding:3px;position:relative">
+    <div style="width:5px;height:100%;background:#FF3B30;border-radius:3px"></div>
+    <div style="position:absolute;right:-9px;top:8px;width:4px;height:10px;background:rgba(255,255,255,.55);border-radius:2px"></div></div></div>
+<!-- lock -->
+<svg class="abs" style="left:519px;top:96px" width="42" height="56" viewBox="0 0 42 56"><path d="M9 24 V15 a12 12 0 0 1 24 0 V24" fill="none" stroke="#fff" stroke-width="5"/><rect x="2" y="23" width="38" height="31" rx="7" fill="#fff"/></svg>
+<div id="date" class="abs">Monday, 4 years ago</div>
+<div id="clock" class="abs">9:41</div>
+<img id="cut" class="abs" src="cut_s.png">
+
+<!-- notifications, newest on top -->
+<div class="n" style="top:1012px;box-shadow:0 0 0 3px rgba(255,214,90,.85),0 0 70px rgba(255,200,60,.55);background:rgba(255,236,170,.26)">
+  <div class="ic" style="background:#34C759;color:#fff">$</div>
+  <div class="tx"><div class="hd"><span class="ti">Deposit received</span><span class="tm">now</span></div>
+  <div class="bd">+$12,900.00 · First load sold</div></div></div>
+<div class="n" style="top:1192px">
+  <div class="ic" style="background:#1E88F5"><svg width="54" height="40" viewBox="0 0 54 40"><rect x="2" y="2" width="50" height="36" rx="6" fill="#fff"/><path d="M4 5 L27 23 L50 5" fill="none" stroke="#1E88F5" stroke-width="4"/></svg></div>
+  <div class="tx"><div class="hd"><span class="ti">30 applications sent</span><span class="tm">4y ago</span></div>
+  <div class="bd">0 replies. Not even a no.</div></div></div>
+<div class="n" style="top:1372px">
+  <div class="ic" style="background:#1E88F5"><svg width="54" height="40" viewBox="0 0 54 40"><rect x="2" y="2" width="50" height="36" rx="6" fill="#fff"/><path d="M4 5 L27 23 L50 5" fill="none" stroke="#1E88F5" stroke-width="4"/></svg></div>
+  <div class="tx"><div class="hd"><span class="ti">Loan application</span><span class="tm">4y ago</span></div>
+  <div class="bd">Unfortunately, you don't qualify.</div></div></div>
+<div class="n" style="top:1552px">
+  <div class="ic" style="background:#FF3B30;color:#fff">!</div>
+  <div class="tx"><div class="hd"><span class="ti">Account overdrawn</span><span class="tm">4y ago</span></div>
+  <div class="bd">Your balance is negative.</div></div></div>
+
+<div class="abs btn" style="left:96px;top:1748px"><svg width="40" height="56" viewBox="0 0 40 56"><path d="M6 2 H34 V12 L26 24 V54 H14 V24 L6 12 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div>
+<div class="abs btn" style="right:96px;top:1748px"><svg width="56" height="44" viewBox="0 0 56 44"><path d="M4 12 H16 L21 4 H35 L40 12 H52 V40 H4 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="25" r="9" fill="none" stroke="#fff" stroke-width="4"/></svg></div>
+<div class="abs" style="left:385px;top:1886px;width:310px;height:11px;border-radius:6px;background:#fff"></div>
+</body></html>
