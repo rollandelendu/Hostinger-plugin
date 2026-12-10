@@ -8,12 +8,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 TXT, SC, OUT = sys.argv[1:4]
 W, H, FPS = 1080, 1920, 30
-SCENES = [('s1', 7.45, 11.15), ('s2', 19.55, 22.50), ('s3', 25.30, 30.40), ('s4', 39.65, 46.40), ('s5', 52.10, 58.00), ('s6', 66.25, 71.40)]
+SCENES = [('s1', 13.45, 19.45), ('s2', 21.15, 26.25), ('s3', 38.40, 43.35), ('s4', 47.80, 55.90)]
 # meter: 4 segments fill as he reaches each number; drains on "get your time BACK"
-SEGS = [(7.887, 'BINS', (255, 45, 45)), (16.594, 'LISTING', (212, 255, 26)), (35.334, 'UPLOADING', (46, 184, 255)), (50.391, 'SHIPPING', (176, 90, 255))]
-SHOW, DRAIN, HIDE = 3.183, 59.38, 63.0
-Y0, BX, BW, BH, GAP = 1450, 170, 740, 40, 10
-SW = (BW - 3 * GAP) / 4
+SEGS = [(13.933, 'BUY A BALE', (255, 45, 45)), (20.698, 'SELL AS IS', (212, 255, 26)), (38.681, 'REPEAT', (46, 184, 255))]
+SHOW, DRAIN, HIDE = 11.811, 99, 47.3
+Y0, BX, BW, BH, GAP = 1480, 170, 740, 40, 10
+SW = (BW - (len(SEGS) - 1) * GAP) / len(SEGS)
 lab = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 26)
 
 def clamp(x): return min(max(x, 0.0), 1.0)
@@ -33,7 +33,7 @@ def meter(t):
         db.rounded_rectangle([x, y, x + SW, y + BH], 6, fill=(30, 30, 30, 150), outline=(255, 255, 255, 110), width=2)
         p = ease((t - tf) / 0.35)
         if t > DRAIN:  # empties right to left
-            p *= 1 - ease((t - DRAIN - (3 - i) * 0.12) / 0.3)
+            p *= 1 - ease((t - DRAIN - (len(SEGS) - 1 - i) * 0.12) / 0.3)
         if p > 0:
             df.rounded_rectangle([x, y, x + SW * p, y + BH], 6, fill=col + (255,))
         la = clamp((t - tf) / 0.2) * (1 - clamp((t - DRAIN) / 0.4))

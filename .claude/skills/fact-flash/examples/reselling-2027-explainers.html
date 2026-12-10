@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: AN; src: url(/home/user/Hostinger-plugin/brand-kit/fonts/ArchivoNarrow.ttf); font-weight: 400 700; }
+:root { --or: #DD5A1F; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; font-family: AN, sans-serif; }
+.scene { position: absolute; inset: 0; background: #fff; display: none; overflow: hidden; }
+.inner { position: absolute; inset: 0; transform-origin: 540px 900px; }
+.c { position: absolute; left: 0; right: 0; text-align: center; }
+.lead { font-weight: 700; font-size: 50px; letter-spacing: -0.5px; color: #111; text-transform: uppercase; }
+.lead span { display: inline-block; margin: 0 6px; }
+.big { font-weight: 700; font-size: 190px; line-height: 0.92; letter-spacing: -3px; color: var(--or); text-transform: uppercase; }
+.box { display: inline-block; background: #111; color: var(--or); font-weight: 700; font-size: 92px; line-height: 1; padding: 10px 22px 6px; text-transform: uppercase; letter-spacing: -1px; }
+.pill { display: inline-block; background: var(--or); color: #fff; font-weight: 700; font-size: 40px; padding: 10px 30px 8px; border-radius: 40px; text-transform: uppercase; }
+.card { position: absolute; background: #fff; border: 2px solid #e4e4e4; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.10); overflow: hidden; }
+.cap { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; font-weight: 700; font-size: 44px; color: #111; text-transform: uppercase; }
+.ui { font-family: Inter, sans-serif; color: #222; }
+svg { position: absolute; overflow: visible; }
+</style></head><body>
+
+<!-- S1: Number one, stop going to Goodwill Bins, take $100 and buy a 100 lb bale of used clothing -->
+<div class="scene" id="s1" data-a="13.45" data-b="19.45"><div class="inner">
+  <div class="c" style="top:200px"><span class="pill" data-t="13.513">Number one</span></div>
+  <div class="c big" style="top:300px" data-t="14.393">Stop</div>
+  <div class="c lead" style="top:490px"><span data-t="14.794" data-fx="fade">going</span><span data-t="15.034" data-fx="fade">to</span></div>
+  <div style="position:absolute;left:0;right:0;top:560px;text-align:center">
+    <span class="box" data-t="15.154" style="position:relative">Goodwill bins</span>
+  </div>
+  <svg width="1080" height="140" style="left:0;top:545px">
+    <path data-t="15.554" data-fx="draw" data-d="0.18" d="M250 125 L830 15" stroke="#DD5A1F" stroke-width="16" stroke-linecap="round"/>
+  </svg>
+  <div class="c lead" style="top:760px"><span data-t="15.954" data-fx="fade">take</span><span data-t="16.235" data-fx="fade">a</span></div>
+  <div class="card" style="left:90px;top:840px;width:400px;height:220px;background:#7FB069;border:6px solid #111;border-radius:14px" data-t="16.415">
+    <div style="position:absolute;inset:16px;border:3px solid rgba(0,0,0,.35);border-radius:8px"></div>
+    <div style="position:absolute;left:0;right:0;top:40px;text-align:center;font-weight:700;font-size:120px;color:#111;letter-spacing:-2px">$100</div>
+  </div>
+  <svg width="200" height="120" style="left:500px;top:890px">
+    <path data-t="17.476" data-fx="draw" data-d="0.3" d="M10 60 L170 60 M130 25 L172 60 L130 95" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <img src="bale.png" data-t="17.996" style="position:absolute;left:700px;top:740px;height:420px">
+  <div style="position:absolute;left:640px;top:1170px"><span class="pill" data-t="18.276">100 lb bale</span></div>
+  <div class="c lead" style="top:1290px"><span data-t="18.777" data-fx="fade">of</span><span data-t="18.957" data-fx="fade">used</span></div>
+  <div class="c" style="top:1360px"><span class="box" data-t="19.117">Clothing</span></div>
+  <div class="cap"></div>
+</div></div>
+
+<!-- S2: after you buy your first bale, don't open it and resell it piece by piece -->
+<div class="scene" id="s2" data-a="21.15" data-b="26.25"><div class="inner">
+  <div class="c lead" style="top:210px"><span data-t="21.199" data-fx="fade">after</span><span data-t="21.439" data-fx="fade">you</span><span data-t="21.619" data-fx="fade">buy</span><span data-t="21.819" data-fx="fade">your</span></div>
+  <div class="c big" style="top:270px;font-size:170px" data-t="21.999">First bale</div>
+  <img src="bale.png" data-t="22.10" data-fx="up" style="position:absolute;left:390px;top:470px;height:400px">
+  <div style="position:absolute;left:120px;top:560px"><span class="box" data-t="22.78">Don't</span></div>
+  <div style="position:absolute;left:700px;top:600px"><span class="pill" data-t="23.62">Open it</span></div>
+  <div class="c lead" style="top:930px"><span data-t="24.001" data-fx="fade">and</span><span data-t="24.141" data-fx="fade">resell</span><span data-t="24.581" data-fx="fade">it</span></div>
+  <svg width="1080" height="160" style="left:0;top:990px">
+    <path data-t="24.60" data-fx="draw" data-d="0.4" d="M540 10 C540 90 180 70 180 150" fill="none" stroke="#111" stroke-width="3"/>
+    <path data-t="24.65" data-fx="draw" data-d="0.4" d="M540 10 C540 90 420 70 420 150" fill="none" stroke="#111" stroke-width="3"/>
+    <path data-t="24.70" data-fx="draw" data-d="0.4" d="M540 10 C540 90 660 70 660 150" fill="none" stroke="#111" stroke-width="3"/>
+    <path data-t="24.75" data-fx="draw" data-d="0.4" d="M540 10 C540 90 900 70 900 150" fill="none" stroke="#111" stroke-width="3"/>
+    <circle data-t="24.60" cx="540" cy="10" r="9" fill="#DD5A1F"/>
+  </svg>
+  <div id="pieces" style="position:absolute;left:90px;top:1150px;width:900px;height:200px"></div>
+  <div class="c big" style="top:1370px;font-size:150px"><span data-t="24.721" data-fx="fade" style="display:inline-block">Piece</span> <span data-t="25.001" data-fx="fade" style="display:inline-block">by</span> <span data-t="25.202" data-fx="fade" style="display:inline-block">piece</span></div>
+  <svg width="1080" height="600" style="left:0;top:1120px">
+    <path data-t="25.55" data-fx="draw" data-d="0.18" d="M120 20 L960 420" stroke="#DD5A1F" stroke-width="16" stroke-linecap="round"/>
+  </svg>
+  <div class="cap" style="top:1620px"></div>
+</div></div>
+
+<!-- S3: rinse and repeat that process all of 2027 -->
+<div class="scene" id="s3" data-a="38.40" data-b="43.35"><div class="inner">
+  <div class="c lead" style="top:210px"><span data-t="38.421" data-fx="fade">now</span></div>
+  <div class="c big" style="top:280px;font-size:135px" data-t="38.681">Rinse &amp; repeat</div>
+  <svg width="900" height="720" style="left:90px;top:500px">
+    <path data-t="38.75" data-fx="draw" data-d="1.3" d="M450 60 A300 280 0 1 1 449 60" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="1 0"/>
+    <path data-t="40.0" d="M432 44 L462 60 L432 78" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div style="position:absolute;left:380px;top:500px;width:320px;text-align:center"><span class="box" data-t="38.75" style="font-size:64px">Buy bale</span></div>
+  <div style="position:absolute;left:470px;top:580px"><span class="pill" data-t="38.85" style="font-size:34px">$100</span></div>
+  <div style="position:absolute;left:640px;top:870px;width:420px;text-align:center"><span class="box" data-t="39.142" style="font-size:64px">Sell as is</span></div>
+  <div style="position:absolute;left:760px;top:950px"><span class="pill" data-t="39.25" style="font-size:34px">$200</span></div>
+  <div style="position:absolute;left:30px;top:870px;width:420px;text-align:center"><span class="box" data-t="39.683" style="font-size:64px">Repeat</span></div>
+  <div class="c lead" style="top:770px"><span data-t="40.464" data-fx="fade">all</span><span data-t="40.644" data-fx="fade">of</span></div>
+  <div class="c big" style="top:830px;font-size:150px" data-t="40.704">2027</div>
+  <div id="months" style="position:absolute;left:90px;top:1240px;width:900px;height:120px"></div>
+  <div class="c lead" style="top:1420px"><span data-t="42.455" data-fx="fade">do</span><span data-t="42.655" data-fx="fade">it</span><span data-t="42.755" data-fx="fade">the</span><span data-t="42.895" data-fx="fade">right</span><span data-t="43.135" data-fx="fade">way</span></div>
+  <div class="cap"></div>
+</div></div>
+
+<!-- S4: I've sold over 9 million pounds, filmed multiple lessons, step by step, so you never have to guess -->
+<div class="scene" id="s4" data-a="47.80" data-b="55.90"><div class="inner">
+  <div class="c lead" style="top:200px"><span data-t="47.860" data-fx="fade">I've</span><span data-t="48.040" data-fx="fade">sold</span><span data-t="48.261" data-fx="fade">over</span></div>
+  <div class="c big" style="top:260px;font-size:200px" data-t="48.501">9M lbs</div>
+  <div id="stack" style="position:absolute;left:0;right:0;top:470px;height:330px"></div>
+  <div class="c lead" style="top:830px"><span data-t="49.862" data-fx="fade">and</span><span data-t="49.982" data-fx="fade">I</span><span data-t="50.143" data-fx="fade">just</span><span data-t="50.323" data-fx="fade">filmed</span></div>
+  <div class="card ui" style="left:130px;top:910px;width:820px;height:500px" data-t="50.50" data-fx="up">
+    <div style="padding:24px 34px;font-weight:700;font-size:32px;border-bottom:2px solid #eee">Lessons</div>
+    <div id="lessons"></div>
+  </div>
+  <div style="position:absolute;left:590px;top:928px"><span class="pill" data-t="50.683" style="font-size:32px">Multiple lessons</span></div>
+  <div class="c" style="top:1440px"><span class="box" data-t="53.166">Step by step</span></div>
+  <div class="c lead" style="top:1560px"><span data-t="54.667" data-fx="fade">never</span><span data-t="54.948" data-fx="fade">have</span><span data-t="55.128" data-fx="fade">to</span><span data-t="55.248" data-fx="fade" style="color:#DD5A1F">guess</span></div>
+  <div class="cap" style="top:1680px"></div>
+</div></div>
+
+<script src="words.js"></script>
+<script>
+// shirt tiles for "piece by piece"
+const shirt = c => `<path d="M-60 -70 L-25 -85 Q0 -65 25 -85 L60 -70 L90 -30 L60 -10 L55 -20 L55 85 L-55 85 L-55 -20 L-60 -10 L-90 -30 Z" fill="${c}" stroke="#111" stroke-width="4" stroke-linejoin="round"/>`;
+(() => { const cols = ['#2c3e66','#7FB069','#d0d0d0','#111']; const ts = [24.721, 24.85, 25.001, 25.202];
+  document.getElementById('pieces').innerHTML = cols.map((c, i) => `<div data-t="${ts[i]}" style="position:absolute;left:${i * 240}px;top:0;width:180px;height:180px;background:#f2f2f2;border-radius:16px"><svg width="180" height="180" style="left:0;top:0"><g transform="translate(90 95) scale(.8)">${shirt(c)}</g></svg></div>`).join('');
+  const m = 'JFMAMJJASOND'.split('');
+  document.getElementById('months').innerHTML = m.map((x, i) => `<div data-t="${(40.75 + i * 0.09).toFixed(2)}" style="position:absolute;left:${i * 75}px;top:0;width:66px;height:110px;border-radius:12px;background:#DD5A1F;color:#fff;font-weight:700;font-size:44px;text-align:center;line-height:110px">${x}</div>`).join('');
+  document.getElementById('stack').innerHTML = [0,1,2,3,4,5,6].map(i => `<img src="bale.png" data-t="${(48.66 + i * 0.12).toFixed(2)}" style="position:absolute;left:${95 + i * 118}px;top:${i % 2 ? 50 : 20}px;height:250px">`).join('');
+  const L = document.getElementById('lessons'); let h = '';
+  for (let i = 0; i < 4; i++) { const t = (51.144 + i * 0.12).toFixed(2), ck = [53.166, 53.646, 53.927, 54.287][i];
+    h += `<div data-t="${t}" data-fx="up" style="position:absolute;left:34px;right:34px;top:${110 + i * 92}px;height:76px;display:flex;align-items:center;gap:22px;${i == 3 ? 'opacity:.5' : ''}">
+      <div style="width:110px;height:64px;border-radius:10px;background:#222;position:relative"><svg width="110" height="64" style="left:0;top:0"><path d="M46 20 L68 32 L46 44 Z" fill="#fff"/></svg></div>
+      <div style="font-size:32px;font-weight:700">Lesson ${i + 1}</div>
+      <div data-t="${ck}" style="margin-left:auto;width:46px;height:46px;border-radius:50%;background:#DD5A1F;display:grid;place-items:center"><svg width="46" height="46" style="left:0;top:0"><path d="M13 24 L20 31 L34 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`; }
+  L.innerHTML = h; })();
+
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const scenes = [...document.querySelectorAll('.scene')];
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="draw"]').forEach(p => { const L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = `${L} ${L}`; }));
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="type"]').forEach(e => { e.dataset.full = e.textContent; }));
+
+function seek(T) {
+  for (const sc of scenes) {
+    const a = +sc.dataset.a, b = +sc.dataset.b;
+    if (!(T >= a && T < b)) { sc.style.display = 'none'; continue; }
+    sc.style.display = 'block';
+    sc.querySelector('.inner').style.transform = `scale(${1 + 0.035 * (T - a) / (b - a)})`;
+    for (const e of sc.querySelectorAll('[data-t]')) {
+      const t = +e.dataset.t, fx = e.dataset.fx || 'pop', d = +(e.dataset.d || (fx === 'fade' ? 0.08 : 0.24));
+      const p = (T - t) / d;
+      if (fx === 'pop') { e.style.opacity = clamp(p * 3); e.style.scale = T < t ? 0.6 : 0.6 + 0.4 * back(p); }
+      else if (fx === 'fade') { e.style.opacity = clamp(p); e.style.translate = `0 ${(1 - ease(p)) * 10}px`; }
+      else if (fx === 'up') { e.style.opacity = clamp(p * 2); e.style.translate = `0 ${(1 - ease(p)) * 60}px`; }
+      else if (fx === 'draw') { e.style.strokeDashoffset = (+e.dataset.len) * (1 - ease(p)); e.style.opacity = T < t ? 0 : 1; }
+      else if (fx === 'wipe') { e.style.clipPath = `inset(0 ${(1 - ease(p)) * 100}% 0 0)`; }
+      else if (fx === 'wipedown') { e.style.clipPath = `inset(0 0 ${(1 - ease(p)) * 100}% 0)`; }
+      else if (fx === 'type') { const f = e.dataset.full; e.textContent = f.slice(0, Math.round(f.length * clamp(p))); }
+      else if (fx === 'slap') { const q = clamp((T - t) / 0.13); e.style.opacity = T < t ? 0 : 1; e.style.scale = 1.9 - 0.9 * q * q; }
+    }
+    const cap = sc.querySelector('.cap');
+    if (cap) { let w = ''; for (const [x, s] of WORDS) { if (s <= T && s >= a - 0.05) w = x; } cap.textContent = w.replace(/[.,!?]+$/, ''); }
+  }
+}
+seek(0);
+</script>
+</body></html>

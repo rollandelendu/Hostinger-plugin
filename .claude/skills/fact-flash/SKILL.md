@@ -157,15 +157,17 @@ First done on "Wasting years" (Dec 2026), styled on @longevitypenguin's reel Dgh
   - simple UI mock-ups (calendar, listing form, chart);
   - a small black running word caption at the bottom.
 - Every element appears on its word.
-- **Template:** `examples/wasting-years-explainers.html`.
+- **Templates:** `examples/wasting-years-explainers.html`; `examples/reselling-2027-explainers.html`
+  (uses a product PNG, a loop diagram and a lessons list).
   - Each scene is a `.scene` with `data-a`/`data-b`. Elements take `data-t` (the word time) and
     `data-fx`: pop, fade, up, draw, wipe, wipedown, type or slap.
   - It reads `WORDS` (a `words.js` built from the transcript) for the bottom caption.
   - Render it with `doc-story/scripts/render_illus.js page.html scenes/`.
-- **On his shots, a 4-segment glow meter** at chest height fills as he reaches each step and drains
+- **On his shots, a glow meter** (one segment per step: 4 on Wasting years, 3 on Reselling 2027) at chest height fills as he reaches each step and drains
   on the payoff.
 - **Compose** with `scripts/compose_explainers.py text.mp4 scenes/ video.mp4`, which hard-cuts the
-  scenes in. Then run `mix.py` on `video.mp4`.
+  scenes in (run it last, after any reel or image overlays). Drop the Fact Flash blocks that fall inside a
+  scene window so their sounds don't double up. Then run `mix.py` on `video.mp4`.
 - **Extra sounds:** add `"sfx": [[kind, t, dB]]` to the spec (whoosh, swish, pop, cash, ding, stamp).
   The stamp is `epidemic_sound:d530c5b9-3047-42fe-a06a-7c479d637b60`.
 - **If his face sits low in the frame,** put the blocks above his head (`block_center_y` about 390,
