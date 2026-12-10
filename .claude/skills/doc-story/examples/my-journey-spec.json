@@ -1,0 +1,417 @@
+{
+ "cam": "src/journey.mov",
+ "transcript": "out/a.json",
+ "zoom_anchor": [
+  530,
+  560
+ ],
+ "caption_y": 1440,
+ "cap_size": 50,
+ "cuts": [
+  {
+   "type": "cam",
+   "start": 0,
+   "end": 1.2
+  },
+  {
+   "type": "illus",
+   "start": 1.2,
+   "end": 7.3,
+   "src": "scenes/s1.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 7.3,
+   "end": 11.55
+  },
+  {
+   "type": "illus",
+   "start": 11.55,
+   "end": 15.4,
+   "src": "scenes/s2.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 15.4,
+   "end": 16.2
+  },
+  {
+   "type": "illus",
+   "start": 16.2,
+   "end": 21.55,
+   "src": "scenes/s3.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 21.55,
+   "end": 26.7
+  },
+  {
+   "type": "illus",
+   "start": 26.7,
+   "end": 29.25,
+   "src": "scenes/s4.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 29.25,
+   "end": 33.4
+  },
+  {
+   "type": "illus",
+   "start": 33.4,
+   "end": 37.85,
+   "src": "scenes/s5.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 37.85,
+   "end": 40.5
+  },
+  {
+   "type": "illus",
+   "start": 40.5,
+   "end": 43.2,
+   "src": "scenes/s6.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 43.2,
+   "end": 44.5
+  },
+  {
+   "type": "broll",
+   "start": 44.5,
+   "end": 47.9,
+   "src": "src/broll.mov",
+   "offset": 2.0,
+   "anchor": [
+    470,
+    850
+   ]
+  },
+  {
+   "type": "illus",
+   "start": 47.9,
+   "end": 51.5,
+   "src": "scenes/s7.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 51.5,
+   "end": 53.4
+  },
+  {
+   "type": "broll",
+   "start": 53.4,
+   "end": 57.1,
+   "src": "src/broll.mov",
+   "offset": 36.5,
+   "anchor": [
+    760,
+    420
+   ]
+  },
+  {
+   "type": "illus",
+   "start": 57.1,
+   "end": 59.3,
+   "src": "scenes/s8.mp4"
+  },
+  {
+   "type": "cam",
+   "start": 59.3,
+   "end": 99
+  }
+ ],
+ "zoom": [
+  [
+   0,
+   1.2,
+   1.08,
+   1.1
+  ],
+  [
+   7.3,
+   8.47,
+   1.0,
+   1.02
+  ],
+  [
+   8.47,
+   11.55,
+   1.12,
+   1.13
+  ],
+  [
+   15.4,
+   16.2,
+   1.03,
+   1.05
+  ],
+  [
+   21.55,
+   22.21,
+   1.0,
+   1.01
+  ],
+  [
+   22.21,
+   25.25,
+   1.14,
+   1.15
+  ],
+  [
+   25.25,
+   26.7,
+   1.22,
+   1.23
+  ],
+  [
+   29.25,
+   30.4,
+   1.0,
+   1.02
+  ],
+  [
+   30.4,
+   33.4,
+   1.14,
+   1.16
+  ],
+  [
+   37.85,
+   40.5,
+   1.02,
+   1.06
+  ],
+  [
+   43.2,
+   44.5,
+   1.04,
+   1.06
+  ],
+  [
+   51.5,
+   53.4,
+   1.0,
+   1.04
+  ],
+  [
+   59.3,
+   63.83,
+   1.0,
+   1.04
+  ],
+  [
+   63.83,
+   66.25,
+   1.06,
+   1.1
+  ],
+  [
+   66.25,
+   70,
+   1.18,
+   1.2
+  ]
+ ],
+ "captions": [
+  "Four years ago,",
+  "I had a ^failing ^business,",
+  "^negative ^bank ^account,",
+  "a baby on the way",
+  "and less than ~nine ~months",
+  "to become financially stable.",
+  "Because of this,",
+  "I could ^barely afford",
+  "to pay my rent",
+  "or even buy groceries.",
+  "I tried to get a loan",
+  "to keep me afloat,",
+  "but I ^couldn't ^qualify for one.",
+  "Then I filled out",
+  "~30 job applications,",
+  "including some that",
+  "I honestly thought",
+  "I was definitely going",
+  "to get hired for.",
+  "And ^not ^a ^single ^one of them",
+  "even dignified me",
+  "with a response,",
+  "not even to say ^no.",
+  "And finally,",
+  "after ~three ~months,",
+  "I figured out ~the ~one ~thing",
+  "that actually worked.",
+  "Buying and selling truckloads",
+  "of used clothing",
+  "with ~no ~money ~down.",
+  "I landed my first customer",
+  "and sold my first load",
+  "for ~$12,900.",
+  "And the buyer loved it so much",
+  "she started buying",
+  "a load for me",
+  "~every ~single ~week.",
+  "And just like that",
+  "my financial situation ~changed.",
+  "Because of this experience",
+  "I compiled everything I did,",
+  "everything I know",
+  "into beginner-friendly _ lessons.",
+  "So I can help people",
+  "just like me",
+  "become financially stable again.",
+  "So if that's you",
+  "and you're ready,",
+  "just comment ^ACCESS",
+  "and I'll send your link."
+ ],
+ "score": {
+  "acts": [
+   {
+    "file": "music/sad_pad.mp3",
+    "offset": 44,
+    "start": 0,
+    "end": 26.77,
+    "fade_in": 0.8,
+    "fade_out": 0.75
+   },
+   {
+    "file": "music/sentimental.mp3",
+    "offset": 70,
+    "start": 29.1,
+    "end": null,
+    "fade_in": 0.6,
+    "fade_out": 0.5,
+    "level_db": -1.5,
+    "ramp_db": 3.5,
+    "ramp_s": 28
+   }
+  ],
+  "under_voice_db": 15,
+  "duck_db": 7,
+  "cta_dip": [
+   63.6,
+   -2.5
+  ]
+ },
+ "sfx": [
+  [
+   "whoosh",
+   1.2,
+   -13
+  ],
+  [
+   "tick",
+   1.2,
+   -12
+  ],
+  [
+   "tick",
+   2.3,
+   -12
+  ],
+  [
+   "tick",
+   3.52,
+   -12
+  ],
+  [
+   "tick",
+   4.52,
+   -12
+  ],
+  [
+   "paper",
+   11.85,
+   -7
+  ],
+  [
+   "stamp",
+   14.02,
+   -1
+  ],
+  [
+   "tick",
+   16.35,
+   -16
+  ],
+  [
+   "tick",
+   16.75,
+   -16
+  ],
+  [
+   "tick",
+   17.15,
+   -16
+  ],
+  [
+   "tick",
+   19.66,
+   -13
+  ],
+  [
+   "tick",
+   19.78,
+   -13
+  ],
+  [
+   "tick",
+   19.9,
+   -13
+  ],
+  [
+   "flip",
+   27.2,
+   -6
+  ],
+  [
+   "flip",
+   27.87,
+   -6
+  ],
+  [
+   "whoosh",
+   33.75,
+   -11
+  ],
+  [
+   "pop",
+   36.76,
+   -5
+  ],
+  [
+   "whoosh",
+   40.5,
+   -19
+  ],
+  [
+   "cash",
+   41.85,
+   -6
+  ],
+  [
+   "whoosh",
+   48.3,
+   -15
+  ],
+  [
+   "pop",
+   50.97,
+   -7
+  ],
+  [
+   "pop",
+   57.2,
+   -10
+  ],
+  [
+   "ding",
+   66.25,
+   -17
+  ]
+ ]
+}

@@ -148,3 +148,11 @@ when an `/ig-*` skill is running. Run each step as the SKILL.md says.
 captions, numbers that flash in blurred and fill solid on the word, sound effects, a ducked music
 bed and punch-in zooms. When he says "Fact Flash this" (or "same edit as last time"), use the
 `fact-flash` skill (`.claude/skills/fact-flash/`). No AI camera angles: lip sync failed.
+
+## Doc Story (his approved story-reel edit)
+
+"Doc Story" is the edit done on "My journey": small yellow documentary captions (red and white accent
+words), full-screen illustrated cutaways on the drawable lines, his b-roll, punch-in zooms and a two-act
+score (struggle, silence at the turn, rise). When he says "Doc Story this" (or "same edit as My
+journey"), use the `doc-story` skill (`.claude/skills/doc-story/`). For strategy or numbers videos, use
+Fact Flash instead.
