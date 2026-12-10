@@ -169,6 +169,13 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
                         '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
+# optional "scrim": [y0, y1, strength] - darken a band (peak strength at the block centre) behind blocks
+SCRIM = SPEC.get('scrim')
+if SCRIM:
+    SCRIM_Y0, SCRIM_Y1, st = SCRIM
+    yy = np.arange(SCRIM_Y0, SCRIM_Y1, dtype=np.float32)
+    c = SPEC.get('block_center_y', 1180)
+    SCRIM_G = (st * np.clip(1 - np.abs(yy - c) / np.maximum(c - SCRIM_Y0, SCRIM_Y1 - c), 0, 1) ** 0.8)[:, None, None]
 n = 0
 FADE = 0.15
 GHOST_LEAD = 0.15
@@ -179,6 +186,11 @@ while True:
     t = n / FPS
     img = apply_zoom(Image.frombuffer('RGB', (W, H), raw), zoom_at(t))
     frame = np.asarray(img).astype(np.float32) / 255
+    if SCRIM:  # soft dark band behind the blocks on a bright background, only while a block is up
+        k = max([ease((t - b['s'] + 0.1) / 0.2) * (1 - ease((t - b['e'] + 0.1) / 0.2)) for b in blocks] + [0])
+        if k > 0.001:
+            frame = frame.copy()
+            frame[SCRIM_Y0:SCRIM_Y1] *= 1 - SCRIM_G * k
     for b in blocks:
         if not (b['s'] <= t < b['e']):
             continue

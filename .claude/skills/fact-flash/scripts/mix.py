@@ -9,6 +9,7 @@ The spec's "music" path is resolved relative to the spec file.
              "from": setup start, "boom": bool, "gain": extra dB for this riser}]
 "word_gain": {word: dB} - turn one word's sound effect up or down.
 "voice_boost": [[start, end, dB]] - lift his voice where he speaks softly under the effects.
+"sfx": [[kind, t, dB]] - extra hits (whoosh/swish/pop/cash/ding/stamp) for explainer cutaways.
 Re-hooks before a fact, mixed so the viewer feels them rather than notices them:
   riser   - violin riser climbs to the word, then everything drops (max 2 per video, far apart)
   filter  - music is slowly muffled (low-pass) through the setup line and snaps open on the word
@@ -34,6 +35,7 @@ SFX = {  # file, seconds from file start to the hit, gain dB
     'pop': (pop, 0.0, 0),
     'cash': (os.path.join(SFXDIR, 'cash.mp3'), 0.30, -3),
     'ding': (os.path.join(SFXDIR, 'ding.mp3'), 0.03, -10),
+    'stamp': (os.path.join(SFXDIR, 'stamp.mp3'), 0.0, -6),   # optional: explainer cutaways
 }
 CASH = set(spec.get('cash_words', []))
 CTA = set(spec.get('cta_words', ['ACCESS']))
@@ -57,6 +59,8 @@ for b in spec['blocks']:
         else:
             continue
         ev.append((kind, t0, spec.get('word_gain', {}).get(first, 0)))
+for kind, t0, gdb in spec.get('sfx', []):  # extra hits, e.g. elements popping in on explainer scenes
+    ev.append((kind, t0, gdb))
 
 inputs = ['-i', VID]
 filt = []

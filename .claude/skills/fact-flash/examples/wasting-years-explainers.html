@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: AN; src: url(../../../../brand-kit/fonts/ArchivoNarrow.ttf); font-weight: 400 700; }
+:root { --or: #DD5A1F; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; font-family: AN, sans-serif; }
+.scene { position: absolute; inset: 0; background: #fff; display: none; overflow: hidden; }
+.inner { position: absolute; inset: 0; transform-origin: 540px 900px; }
+.c { position: absolute; left: 0; right: 0; text-align: center; }
+.lead { font-weight: 700; font-size: 50px; letter-spacing: -0.5px; color: #111; text-transform: uppercase; }
+.lead span { display: inline-block; margin: 0 6px; }
+.big { font-weight: 700; font-size: 190px; line-height: 0.92; letter-spacing: -3px; color: var(--or); text-transform: uppercase; }
+.box { display: inline-block; background: #111; color: var(--or); font-weight: 700; font-size: 92px; line-height: 1; padding: 10px 22px 6px; text-transform: uppercase; letter-spacing: -1px; }
+.pill { display: inline-block; background: var(--or); color: #fff; font-weight: 700; font-size: 40px; padding: 10px 30px 8px; border-radius: 40px; text-transform: uppercase; }
+.card { position: absolute; background: #fff; border: 2px solid #e4e4e4; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.10); overflow: hidden; }
+.cap { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; font-weight: 700; font-size: 44px; color: #111; text-transform: uppercase; }
+.ui { font-family: Inter, sans-serif; color: #222; }
+svg { position: absolute; overflow: visible; }
+</style></head><body>
+
+<!-- S1: Number one, spending 5+ hours a day at Goodwill bins -->
+<div class="scene" id="s1" data-a="7.45" data-b="11.15"><div class="inner">
+  <div class="c" style="top:230px"><span class="pill" data-t="7.45">Number one</span></div>
+  <div class="c lead" style="top:330px"><span data-t="8.107" data-fx="fade">Spending</span></div>
+  <div class="c big" style="top:395px" data-t="8.628">5+ hours</div>
+  <div class="c lead" style="top:590px"><span data-t="9.588" data-fx="fade">a</span><span data-t="9.688" data-fx="fade">day</span><span data-t="10.029" data-fx="fade">at</span></div>
+  <div class="card ui" style="left:190px;top:670px;width:700px;height:600px" data-t="8.30" data-fx="up">
+    <div style="padding:26px 32px;font-weight:700;font-size:30px;border-bottom:2px solid #eee">Today</div>
+    <div id="cal"></div>
+    <div data-t="8.70" data-fx="wipedown" data-d="1.1" style="position:absolute;left:150px;right:30px;top:150px;height:470px;background:linear-gradient(#DD5A1F 78%, rgba(221,90,31,0));border-radius:12px">
+      <div data-t="9.288" style="position:absolute;left:28px;top:20px;color:#fff;font-family:AN;font-weight:700;font-size:56px">5+ HRS</div>
+    </div>
+  </div>
+  <div class="c" style="top:1320px"><span class="box" data-t="10.149">Goodwill bins</span></div>
+  <div class="cap"></div>
+</div></div>
+
+<!-- S2: instead of rest / quality time with family -->
+<div class="scene" id="s2" data-a="19.55" data-b="22.50"><div class="inner">
+  <div class="c lead" style="top:330px"><span data-t="19.55" data-fx="fade">Instead</span><span data-t="19.55" data-fx="fade">of</span></div>
+  <svg width="1080" height="400" style="left:0;top:400px">
+    <path data-t="19.60" data-fx="draw" d="M540 10 C540 120 300 90 300 220" fill="none" stroke="#111" stroke-width="3"/>
+    <path data-t="20.90" data-fx="draw" d="M540 10 C540 120 780 90 780 220" fill="none" stroke="#111" stroke-width="3"/>
+    <circle data-t="19.60" cx="540" cy="10" r="9" fill="#DD5A1F"/>
+    <circle data-t="19.90" cx="300" cy="220" r="9" fill="#DD5A1F"/>
+    <circle data-t="21.20" cx="780" cy="220" r="9" fill="#DD5A1F"/>
+  </svg>
+  <div class="card" style="left:90px;top:640px;width:420px;height:600px" data-t="19.737">
+    <svg width="420" height="360" style="left:0;top:0">
+      <path d="M250 90 A110 110 0 1 0 330 250 A90 90 0 1 1 250 90 Z" fill="#111"/>
+      <text x="300" y="120" font-family="AN" font-weight="700" font-size="54" fill="#DD5A1F">z</text>
+      <text x="335" y="80" font-family="AN" font-weight="700" font-size="40" fill="#DD5A1F">z</text>
+    </svg>
+    <div class="c big" style="top:370px;font-size:120px">Rest</div>
+  </div>
+  <div class="card" style="left:570px;top:640px;width:420px;height:600px" data-t="21.098">
+    <svg width="420" height="360" style="left:0;top:0">
+      <g fill="#111"><circle cx="130" cy="120" r="40"/><path d="M70 310 Q70 180 130 180 Q190 180 190 310 Z"/>
+      <circle cx="290" cy="120" r="40"/><path d="M230 310 Q230 180 290 180 Q350 180 350 310 Z"/></g>
+      <g fill="#DD5A1F"><circle cx="210" cy="200" r="28"/><path d="M168 310 Q168 240 210 240 Q252 240 252 310 Z"/></g>
+    </svg>
+    <div class="c big" style="top:350px;font-size:92px;line-height:1.0">Family<br>time</div>
+  </div>
+  <svg width="1080" height="600" style="left:0;top:620px">
+    <path data-t="22.05" data-fx="draw" data-d="0.18" d="M110 40 L490 600" stroke="#DD5A1F" stroke-width="16" stroke-linecap="round"/>
+    <path data-t="22.12" data-fx="draw" data-d="0.18" d="M590 40 L970 600" stroke="#DD5A1F" stroke-width="16" stroke-linecap="round"/>
+  </svg>
+  <div class="cap"></div>
+</div></div>
+
+<!-- S3: multiple pictures from multiple angles, measuring like building a cabinet -->
+<div class="scene" id="s3" data-a="25.30" data-b="30.40"><div class="inner">
+  <div class="c lead" style="top:215px"><span data-t="25.386" data-fx="fade">Taking</span><span data-t="25.766" data-fx="fade">multiple</span></div>
+  <div class="c big" style="top:275px;font-size:170px" data-t="26.287">Pictures</div>
+  <div id="grid" style="position:absolute;left:105px;top:470px;width:870px;height:560px"></div>
+  <div class="c" style="top:1060px"><span class="pill" data-t="27.388">Multiple angles</span></div>
+  <svg width="900" height="80" style="left:90px;top:710px" data-t="27.60" data-fx="wipe" data-d="0.45">
+    <rect x="0" y="0" width="900" height="70" rx="8" fill="#F6C343" stroke="#111" stroke-width="3"/>
+    <g id="ticks" stroke="#111" stroke-width="3"></g>
+  </svg>
+  <div class="c" style="top:1150px"><span class="box" data-t="27.688">Measuring</span></div>
+  <div class="c lead" style="top:1290px"><span data-t="28.869" data-fx="fade">like</span><span data-t="29.029" data-fx="fade">you're</span><span data-t="29.169" data-fx="fade">building</span><span data-t="29.71" data-fx="fade">a</span></div>
+  <div class="c big" style="top:1350px;font-size:170px" data-t="29.81">Cabinet</div>
+  <div class="cap" style="top:1620px"></div>
+</div></div>
+
+<!-- S4: upload form, title, description, keywords, SEO specialist -->
+<div class="scene" id="s4" data-a="39.65" data-b="46.40"><div class="inner">
+  <div class="c lead" style="top:240px"><span data-t="39.718" data-fx="fade">Then</span><span data-t="40.058" data-fx="fade">adding</span></div>
+  <div class="card ui" style="left:110px;top:330px;width:860px;height:800px" data-t="39.70" data-fx="up">
+    <div style="padding:28px 40px;font-weight:700;font-size:34px;border-bottom:2px solid #eee">List an item</div>
+    <div style="position:absolute;left:40px;top:120px;font-size:26px;color:#777;font-weight:600">Title</div>
+    <div style="position:absolute;left:40px;top:160px;width:780px;height:84px;border:2px solid #ddd;border-radius:12px"></div>
+    <div data-t="40.398" data-fx="type" data-d="0.45" style="position:absolute;left:64px;top:182px;font-size:34px;font-weight:600;white-space:nowrap;overflow:hidden">Vintage Graphic Tee</div>
+    <div style="position:absolute;left:40px;top:280px;font-size:26px;color:#777;font-weight:600">Description</div>
+    <div style="position:absolute;left:40px;top:320px;width:780px;height:220px;border:2px solid #ddd;border-radius:12px"></div>
+    <div data-t="40.879" data-fx="wipe" data-d="0.5" style="position:absolute;left:64px;top:350px;width:700px">
+      <div style="height:22px;background:#d6d6d6;border-radius:11px;margin-bottom:22px"></div>
+      <div style="height:22px;background:#d6d6d6;border-radius:11px;margin-bottom:22px;width:88%"></div>
+      <div style="height:22px;background:#d6d6d6;border-radius:11px;margin-bottom:22px;width:94%"></div>
+      <div style="height:22px;background:#d6d6d6;border-radius:11px;width:60%"></div>
+    </div>
+    <div style="position:absolute;left:40px;top:580px;font-size:26px;color:#777;font-weight:600">Keywords</div>
+    <div style="position:absolute;left:40px;top:625px;display:flex;gap:16px;font-size:30px;font-weight:600">
+      <span data-t="42.80" style="background:#f1f1f1;border-radius:30px;padding:12px 26px">vintage</span>
+      <span data-t="42.95" style="background:#f1f1f1;border-radius:30px;padding:12px 26px">graphic tee</span>
+      <span data-t="43.10" style="background:#f1f1f1;border-radius:30px;padding:12px 26px">90s</span>
+      <span data-t="43.25" style="background:#f1f1f1;border-radius:30px;padding:12px 26px">streetwear</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:770px;top:470px"><span class="pill" data-t="40.398">Title</span></div>
+  <div style="position:absolute;left:650px;top:625px"><span class="pill" data-t="40.879">Description</span></div>
+  <div style="position:absolute;left:720px;top:875px"><span class="pill" data-t="42.80">Keyword</span></div>
+  <div class="c lead" style="top:1185px"><span data-t="43.341" data-fx="fade">like</span><span data-t="43.701" data-fx="fade">a</span><span data-t="43.881" data-fx="fade">search</span><span data-t="44.242" data-fx="fade">engine</span></div>
+  <div class="c big" style="top:1245px;font-size:150px" data-t="44.762">Optimization</div>
+  <div class="c" style="top:1400px"><span class="box" data-t="45.583">Specialist</span></div>
+  <div class="cap"></div>
+</div></div>
+
+<!-- S5: pack, slap a shipping label, post office -->
+<div class="scene" id="s5" data-a="52.10" data-b="58.00"><div class="inner">
+  <div class="c lead" style="top:230px"><span data-t="52.172" data-fx="fade">go</span><span data-t="52.393" data-fx="fade">find</span><span data-t="52.633" data-fx="fade">those</span><span data-t="52.933" data-fx="fade">items</span></div>
+  <svg width="520" height="470" style="left:280px;top:340px" data-t="53.334">
+    <path d="M40 140 L260 60 L480 140 L480 400 L260 470 L40 400 Z" fill="#E7B98A" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 140 L260 220 L480 140 M260 220 L260 470" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M150 100 L370 180" stroke="#C98F5A" stroke-width="26"/>
+  </svg>
+  <div style="position:absolute;left:150px;top:470px"><span class="pill" data-t="53.334">Pack</span></div>
+  <div class="card ui" data-t="54.174" data-fx="slap" style="left:560px;top:560px;width:220px;height:170px;border-radius:6px;border:2px solid #ccc;rotate:-14deg;padding:14px">
+    <div style="font-size:15px;font-weight:800">SHIP TO</div>
+    <div style="height:9px;background:#ccc;margin:8px 0 6px;width:80%"></div><div style="height:9px;background:#ccc;width:60%"></div>
+    <div style="margin-top:14px;height:50px;background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px,#111 6px 7px,#fff 7px 11px)"></div>
+  </div>
+  <div style="position:absolute;left:600px;top:780px"><span class="pill" data-t="54.975">Shipping label</span></div>
+  <svg width="1080" height="320" style="left:0;top:840px">
+    <path data-t="55.776" data-fx="draw" data-d="1.0" d="M540 20 C540 120 380 150 470 290" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="1 0"/>
+  </svg>
+  <svg width="360" height="300" style="left:360px;top:1110px" data-t="56.637">
+    <path d="M20 110 L180 20 L340 110 Z" fill="#DD5A1F"/>
+    <rect x="45" y="110" width="270" height="170" fill="#fff" stroke="#111" stroke-width="5"/>
+    <rect x="140" y="170" width="80" height="110" fill="#111"/>
+    <rect x="70" y="140" width="50" height="40" fill="none" stroke="#111" stroke-width="4"/>
+    <rect x="240" y="140" width="50" height="40" fill="none" stroke="#111" stroke-width="4"/>
+  </svg>
+  <div class="c" style="top:1440px"><span class="box" data-t="56.937">Post office</span></div>
+  <div class="cap" style="top:1630px"></div>
+</div></div>
+
+<!-- S6: from completely broke to $500,000 in a single year -->
+<div class="scene" id="s6" data-a="66.25" data-b="71.40"><div class="inner">
+  <div class="c lead" style="top:230px"><span data-t="68.489" data-fx="fade">to</span><span data-t="68.629" data-fx="fade">generating</span></div>
+  <div class="c big" style="top:295px;font-size:200px" data-t="69.349">$500,000</div>
+  <div class="card" style="left:110px;top:540px;width:860px;height:700px" data-t="66.30" data-fx="up">
+    <svg width="860" height="700" style="left:0;top:0">
+      <g stroke="#eee" stroke-width="2"><line x1="90" y1="160" x2="800" y2="160"/><line x1="90" y1="300" x2="800" y2="300"/><line x1="90" y1="440" x2="800" y2="440"/></g>
+      <path d="M90 60 L90 590 L810 590" fill="none" stroke="#111" stroke-width="4"/>
+      <path data-t="68.45" data-fx="draw" data-d="0.95" d="M100 575 C380 570 560 520 650 360 C710 250 750 160 790 90" fill="none" stroke="#DD5A1F" stroke-width="10" stroke-linecap="round"/>
+      <circle data-t="68.168" cx="100" cy="575" r="16" fill="#111"/>
+      <circle data-t="69.349" cx="790" cy="90" r="20" fill="#DD5A1F"/>
+    </svg>
+    <div style="position:absolute;left:130px;top:400px" class="lead"><span data-t="67.307" data-fx="fade">from</span><span data-t="67.548" data-fx="fade">completely</span></div>
+    <div style="position:absolute;left:130px;top:465px"><span class="box" data-t="68.168" style="font-size:80px">Broke</span></div>
+  </div>
+  <div class="c lead" style="top:1300px"><span data-t="70.39" data-fx="fade">in</span><span data-t="70.511" data-fx="fade">a</span><span data-t="70.711" data-fx="fade">single</span></div>
+  <div class="c" style="top:1370px"><span class="box" data-t="71.111">Year</span></div>
+  <div class="cap"></div>
+</div></div>
+
+<script src="words.js"></script>
+<script>
+// calendar rows
+(() => { const cal = document.getElementById('cal'); const hrs = ['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM'];
+  cal.innerHTML = hrs.map((h, i) => `<div style="position:absolute;left:0;right:0;top:${100 + i * 64}px;height:64px;border-top:1px solid #eee"><span style="position:absolute;left:30px;top:10px;font-size:22px;color:#999">${h}</span></div>`).join(''); })();
+// photo grid: one shirt drawing at six angles
+(() => { const g = document.getElementById('grid'); const shirt = '<path d="M-60 -70 L-25 -85 Q0 -65 25 -85 L60 -70 L90 -30 L60 -10 L55 -20 L55 85 L-55 85 L-55 -20 L-60 -10 L-90 -30 Z" fill="#2c3e66" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="5" r="22" fill="#DD5A1F"/>';
+  const v = [[0,1,1],[-12,0.9,1],[0,1,-1],[14,0.8,1],[0,1.25,1],[-6,0.7,1]];
+  g.innerHTML = v.map((x, i) => `<div data-t="${(26.30 + i * 0.15).toFixed(2)}" style="position:absolute;left:${(i % 3) * 295}px;top:${Math.floor(i / 3) * 290}px;width:275px;height:270px;background:#f2f2f2;border-radius:16px;overflow:hidden"><svg width="275" height="270" style="left:0;top:0"><g transform="translate(137 135) rotate(${x[0]}) scale(${x[1] * x[2]} ${x[1]})">${shirt}</g></svg></div>`).join('');
+  const tk = document.getElementById('ticks'); let s = ''; for (let x = 20; x < 900; x += 22) s += `<line x1="${x}" y1="0" x2="${x}" y2="${(x - 20) % 110 ? 22 : 40}"/>`; tk.innerHTML = s; })();
+
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const scenes = [...document.querySelectorAll('.scene')];
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="draw"]').forEach(p => { const L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = `${L} ${L}`; }));
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="type"]').forEach(e => { e.dataset.full = e.textContent; }));
+
+function seek(T) {
+  for (const sc of scenes) {
+    const a = +sc.dataset.a, b = +sc.dataset.b;
+    if (!(T >= a && T < b)) { sc.style.display = 'none'; continue; }
+    sc.style.display = 'block';
+    sc.querySelector('.inner').style.transform = `scale(${1 + 0.035 * (T - a) / (b - a)})`;
+    for (const e of sc.querySelectorAll('[data-t]')) {
+      const t = +e.dataset.t, fx = e.dataset.fx || 'pop', d = +(e.dataset.d || (fx === 'fade' ? 0.08 : 0.24));
+      const p = (T - t) / d;
+      if (fx === 'pop') { e.style.opacity = clamp(p * 3); e.style.scale = T < t ? 0.6 : 0.6 + 0.4 * back(p); }
+      else if (fx === 'fade') { e.style.opacity = clamp(p); e.style.translate = `0 ${(1 - ease(p)) * 10}px`; }
+      else if (fx === 'up') { e.style.opacity = clamp(p * 2); e.style.translate = `0 ${(1 - ease(p)) * 60}px`; }
+      else if (fx === 'draw') { e.style.strokeDashoffset = (+e.dataset.len) * (1 - ease(p)); e.style.opacity = T < t ? 0 : 1; }
+      else if (fx === 'wipe') { e.style.clipPath = `inset(0 ${(1 - ease(p)) * 100}% 0 0)`; }
+      else if (fx === 'wipedown') { e.style.clipPath = `inset(0 0 ${(1 - ease(p)) * 100}% 0)`; }
+      else if (fx === 'type') { const f = e.dataset.full; e.textContent = f.slice(0, Math.round(f.length * clamp(p))); }
+      else if (fx === 'slap') { const q = clamp((T - t) / 0.13); e.style.opacity = T < t ? 0 : 1; e.style.scale = 1.9 - 0.9 * q * q; }
+    }
+    const cap = sc.querySelector('.cap');
+    if (cap) { let w = ''; for (const [x, s] of WORDS) { if (s <= T && s >= a - 0.05) w = x; } cap.textContent = w.replace(/[.,!?]+$/, ''); }
+  }
+}
+seek(0);
+</script>
+</body></html>
