@@ -174,3 +174,13 @@ First done on "Wasting years" (Dec 2026), styled on @longevitypenguin's reel Dgh
   block is up.
 - **Music:** with no Higgsfield credits, Epidemic musical loops work: "Pizzicato Strings, Finding Out
   01/02" alternated, fade in over 1.8 s, `music_db` about -6 (the loops are about -25 LUFS).
+
+## Showing other reels on screen (Reselling 2027)
+
+When he points up at "content like this", pop in muted phone-style cards of example reels with
+their view counts. Get the reels via the Apify routes in CLAUDE.md, then run
+`scripts/reels_overlay.py spec.json src.mov text.mp4 video.mp4` (edit its `REELS` list:
+file, word time, x, views label, platform) and mix `video.mp4` instead of `text.mp4`.
+A difference key against a median clean plate of the room keeps his raised arm and hand
+in front of the cards. The key ignores bright pixels, so curtain shifts don't punch through.
+The reels play with no sound (`-an`).
