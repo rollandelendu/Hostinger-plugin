@@ -205,7 +205,8 @@ him instead of retrying.
   **Not yet tested: a real SEND INVITE** (its success check is a guess:
   confirmation text or the email field clearing). Watch the first live run.
 - **Scheduled task** (Dec 11 2026): "Skool bot: add new coaching buyers",
-  `trig_01GWQKtFYHHH1ChycSd7mQp6`, hourly at :56 UTC, a fresh session each
+  `trig_01GWQKtFYHHH1ChycSd7mQp6`, twice a day at 11:54 and 23:54 UTC
+  (hourly was too expensive for Rolland, Dec 11 2026), a fresh session each
   run, phone push on. It checks out claude/happy-edison-8g6yyg, runs the
   script with `--live` once, commits and pushes `processed.json` when a buyer
   is handled, and pings Rolland per buyer added or on any ALERT. With no new
@@ -214,7 +215,7 @@ him instead of retrying.
   Fired sessions start with **no repository**: the prompt has them call
   `add_repo` and clone first (first test failed without it; second test
   Dec 11 16:04 UTC worked, "No new buyers", ~21 s). Each run costs about
-  $0.18 of model usage even when idle (~$4/day, ~$130/month at hourly).
+  $0.18 of model usage even when idle (~$0.36/day, ~$11/month at twice a day).
 - Hosts still blocked but not needed: groups-ps.skool.com, image.video.skool.com,
   giphy media hosts.
 - First buyer Braddock M Krahn (order 26885243, Nov 27 2026) is **already a
