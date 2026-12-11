@@ -185,8 +185,16 @@ him instead of retrying.
   assets.skool.com, 017ae153ccc5.edge.sdk.awswaf.com (AWS WAF bot check). Plain
   curl gets 403 from Skool; headless Chromium loads /login fine. Stripe, Sentry
   and ct.skool.com stay blocked (not needed so far).
-- **Status:** network done and login page loads. Next: test login, screenshot
-  the Members / Invite screens to see what Hobby offers (invite by email vs
-  approve requests), then write the script, a processed-buyers log in the
-  repo, and a scheduled task with a phone ping per buyer added.
-- First buyer to add: Braddock M Krahn (order 26885243, Nov 27 2026).
+- **Status (Dec 11 2026):** login tested and works (headless Chromium, typed
+  at human pace; after login Skool opens the last-visited group, not his).
+  His group: **Used Clothing Income Mastery**, `skool.com/tr-mavericks-4803`.
+  Members page: `/-/members` (tabs Active / Cancelling / Churned / Banned,
+  INVITE button). Hobby **does** offer invite by email: INVITE → "Invite
+  people via email or CSV" → one "Email address" field + SEND INVITE, which
+  grants instant free access. That is the bot's target. Next: the script
+  (check the Members list for the buyer first, then invite), a processed-
+  buyers log in the repo, and the scheduled task with a phone ping.
+- Hosts still blocked but not needed: groups-ps.skool.com, image.video.skool.com,
+  giphy media hosts.
+- First buyer Braddock M Krahn (order 26885243, Nov 27 2026) is **already a
+  member**: joined Nov 28 from an email invite. Seed him into the processed log.
