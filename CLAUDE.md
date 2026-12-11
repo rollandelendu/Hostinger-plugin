@@ -204,8 +204,13 @@ him instead of retrying.
   detection (Braddock), invite form filled (`--form-test`), failure alert.
   **Not yet tested: a real SEND INVITE** (its success check is a guess:
   confirmation text or the email field clearing). Watch the first live run.
-- **Next:** scheduled task that runs `--live`, commits `processed.json`, and
-  sends Rolland a phone ping per buyer added and on any ALERT.
+- **Scheduled task** (Dec 11 2026): "Skool bot: add new coaching buyers",
+  `trig_01GWQKtFYHHH1ChycSd7mQp6`, hourly at :56 UTC, a fresh session each
+  run, phone push on. It checks out claude/happy-edison-8g6yyg, runs the
+  script with `--live` once, commits and pushes `processed.json` when a buyer
+  is handled, and pings Rolland per buyer added or on any ALERT. With no new
+  buyer it does nothing. The script lives only on that branch until merged
+  to main; if it is merged, update the task's prompt.
 - Hosts still blocked but not needed: groups-ps.skool.com, image.video.skool.com,
   giphy media hosts.
 - First buyer Braddock M Krahn (order 26885243, Nov 27 2026) is **already a
