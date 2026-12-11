@@ -191,9 +191,21 @@ him instead of retrying.
   Members page: `/-/members` (tabs Active / Cancelling / Churned / Banned,
   INVITE button). Hobby **does** offer invite by email: INVITE → "Invite
   people via email or CSV" → one "Email address" field + SEND INVITE, which
-  grants instant free access. That is the bot's target. Next: the script
-  (check the Members list for the buyer first, then invite), a processed-
-  buyers log in the repo, and the scheduled task with a phone ping.
+  grants instant free access. That is the bot's target.
+- **Script:** `skool-bot/add-buyers.mjs` (written and tested Dec 11 2026).
+  Default is a dry run (fills the form, never presses SEND INVITE); `--live`
+  sends. Reads live, charged orders of product 1145421 from SamCart, skips
+  orders in `skool-bot/processed.json` (no emails stored there), and opens
+  Skool only when a buyer is new. Per buyer: Members list/search by first +
+  last name, skip if already a member, else invite by email. Max 3 per run,
+  human-paced typing and pauses, no retries: on failure it prints
+  `ALERT: ...`, saves `.skool-bot-shots/failure.png` (gitignored) and exits 2.
+  Last output line is a JSON summary. Tested: no-new-buyers path, member
+  detection (Braddock), invite form filled (`--form-test`), failure alert.
+  **Not yet tested: a real SEND INVITE** (its success check is a guess:
+  confirmation text or the email field clearing). Watch the first live run.
+- **Next:** scheduled task that runs `--live`, commits `processed.json`, and
+  sends Rolland a phone ping per buyer added and on any ALERT.
 - Hosts still blocked but not needed: groups-ps.skool.com, image.video.skool.com,
   giphy media hosts.
 - First buyer Braddock M Krahn (order 26885243, Nov 27 2026) is **already a

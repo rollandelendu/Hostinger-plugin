@@ -1,0 +1,12 @@
+{
+  "orders": {
+    "26885243": {
+      "customer": 24416963,
+      "name": "Braddock M Krahn",
+      "order_date": "2026-11-27 06:37:38",
+      "at": "2026-11-28",
+      "outcome": "already_member",
+      "note": "Invited by hand before the bot existed; joined Nov 28 2026 from an email invite."
+    }
+  }
+}
