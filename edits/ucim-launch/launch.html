@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: AN; src: url(/home/user/Hostinger-plugin/brand-kit/fonts/ArchivoNarrow.ttf); font-weight: 400 700; }
+:root { --or: #DD5A1F; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; font-family: AN, sans-serif; }
+.scene { position: absolute; inset: 0; background: #fff; display: none; overflow: hidden; }
+.inner { position: absolute; inset: 0; transform-origin: 540px 900px; }
+.c { position: absolute; left: 0; right: 0; text-align: center; }
+.lead { font-weight: 700; font-size: 54px; letter-spacing: -0.5px; color: #111; text-transform: uppercase; }
+.lead span { display: inline-block; margin: 0 6px; }
+.big { font-weight: 700; font-size: 190px; line-height: 0.92; letter-spacing: -3px; color: var(--or); text-transform: uppercase; }
+.box { display: inline-block; background: #111; color: var(--or); font-weight: 700; font-size: 92px; line-height: 1; padding: 10px 22px 6px; text-transform: uppercase; letter-spacing: -1px; }
+.pill { display: inline-block; background: var(--or); color: #fff; font-weight: 700; font-size: 40px; padding: 10px 30px 8px; border-radius: 40px; text-transform: uppercase; }
+.card { position: absolute; background: #fff; border: 2px solid #e4e4e4; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.10); overflow: hidden; }
+.ui { font-family: Inter, sans-serif; color: #222; }
+svg { position: absolute; overflow: visible; }
+.row { position:absolute; left:70px; right:70px; height:150px; display:flex; align-items:center; gap:28px; background:#fff; border:2px solid #e8e8e8; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.07); padding:0 30px; }
+.row .n { flex:none; width:84px; height:84px; border-radius:50%; background:var(--or); color:#fff; font-weight:700; font-size:52px; display:grid; place-items:center; }
+.row .t { font-family: Inter, sans-serif; font-weight:700; font-size:31px; line-height:1.22; color:#111; }
+.row .t b { display:block; font-family:AN; font-size:26px; color:var(--or); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+</style></head><body>
+
+<!-- S1: everyone and their mom is jumping into reselling in 2027 -->
+<div class="scene" id="s1" data-a="0" data-b="4.2"><div class="inner">
+  <div class="c big" style="top:250px;font-size:150px" data-t="0.05">Everyone and</div>
+  <div class="c big" style="top:390px;font-size:150px" data-t="0.45">their mom</div>
+  <div class="c lead" style="top:560px"><span data-t="1.0" data-fx="fade">is</span><span data-t="1.12" data-fx="fade">jumping</span><span data-t="1.25" data-fx="fade">into</span><span data-t="1.38" data-fx="fade">reselling</span><span data-t="1.5" data-fx="fade">in</span></div>
+  <div class="c" style="top:630px"><span class="box" data-t="1.75" style="font-size:120px">2027</span></div>
+  <div id="crowd" style="position:absolute;left:0;top:820px;width:1080px;height:1100px;overflow:hidden"></div>
+  <svg width="700" height="420" style="left:190px;top:1180px">
+    <path d="M20 40 L680 40 L630 400 L70 400 Z" fill="#2c3e66" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="150" y="170" width="400" height="80" rx="10" fill="#fff"/>
+    <text x="350" y="226" text-anchor="middle" font-family="AN" font-weight="700" font-size="50" fill="#111">GOODWILL BINS</text>
+  </svg>
+</div></div>
+
+<!-- S2: same inventory -->
+<div class="scene" id="s2" data-a="4.2" data-b="8.2"><div class="inner">
+  <div class="c lead" style="top:300px"><span data-t="4.25" data-fx="fade">Same</span></div>
+  <div class="c big" style="top:370px" data-t="4.5">Inventory</div>
+  <svg width="1080" height="900" style="left:0;top:620px">
+    <g data-t="4.3" data-fx="up"><path d="M140 420 L940 420 L880 820 L200 820 Z" fill="#2c3e66" stroke="#111" stroke-width="6" stroke-linejoin="round"/></g>
+    <g data-t="4.9"><g transform="translate(540 400) scale(1.6)"><path d="M-60 -70 L-25 -85 Q0 -65 25 -85 L60 -70 L90 -30 L60 -10 L55 -20 L55 85 L-55 85 L-55 -20 L-60 -10 L-90 -30 Z" fill="#7FB069" stroke="#111" stroke-width="4" stroke-linejoin="round"/></g></g>
+    <path data-t="5.5" data-fx="draw" data-d="0.35" d="M-40 150 C150 160 260 260 400 330" fill="none" stroke="#111" stroke-width="18" stroke-linecap="round"/>
+    <path data-t="5.75" data-fx="draw" data-d="0.35" d="M1120 150 C930 160 820 260 680 330" fill="none" stroke="#111" stroke-width="18" stroke-linecap="round"/>
+    <path data-t="6.0" data-fx="draw" data-d="0.35" d="M-40 600 C150 560 280 520 400 470" fill="none" stroke="#111" stroke-width="18" stroke-linecap="round"/>
+    <path data-t="6.25" data-fx="draw" data-d="0.35" d="M1120 600 C930 560 800 520 680 470" fill="none" stroke="#111" stroke-width="18" stroke-linecap="round"/>
+    <circle data-t="5.8" cx="400" cy="330" r="16" fill="#DD5A1F"/><circle data-t="6.05" cx="680" cy="330" r="16" fill="#DD5A1F"/>
+    <circle data-t="6.3" cx="400" cy="470" r="16" fill="#DD5A1F"/><circle data-t="6.55" cx="680" cy="470" r="16" fill="#DD5A1F"/>
+  </svg>
+  <div class="c" style="top:1520px"><span class="pill" data-t="6.9">Everyone wants the same piece</span></div>
+</div></div>
+
+<!-- S3: same keywords on eBay, Depop, Vinted, Poshmark -->
+<div class="scene" id="s3" data-a="8.2" data-b="12.2"><div class="inner">
+  <div class="c lead" style="top:300px"><span data-t="8.25" data-fx="fade">Same</span></div>
+  <div class="c big" style="top:370px" data-t="8.5">Keywords</div>
+  <div class="card ui" style="left:90px;top:660px;width:900px;height:130px;border-radius:65px" data-t="8.4" data-fx="up">
+    <svg width="60" height="60" style="left:40px;top:35px"><circle cx="24" cy="24" r="17" fill="none" stroke="#999" stroke-width="5"/><path d="M37 37 L52 52" stroke="#999" stroke-width="6" stroke-linecap="round"/></svg>
+    <div data-t="8.9" data-fx="type" data-d="0.9" style="position:absolute;left:120px;top:38px;font-size:46px;font-weight:600;white-space:nowrap;overflow:hidden">vintage graphic tee</div>
+  </div>
+  <div style="position:absolute;left:110px;top:880px"><span class="box" data-t="9.9" style="font-size:84px">eBay</span></div>
+  <div style="position:absolute;left:560px;top:880px"><span class="box" data-t="10.2" style="font-size:84px">Depop</span></div>
+  <div style="position:absolute;left:110px;top:1030px"><span class="box" data-t="10.5" style="font-size:84px">Vinted</span></div>
+  <div style="position:absolute;left:560px;top:1030px"><span class="box" data-t="10.8" style="font-size:84px">Poshmark</span></div>
+  <div class="c lead" style="top:1260px"><span data-t="11.2" data-fx="fade" style="color:#DD5A1F">all</span><span data-t="11.3" data-fx="fade">typing</span><span data-t="11.4" data-fx="fade">the</span><span data-t="11.5" data-fx="fade">same</span><span data-t="11.6" data-fx="fade">search</span></div>
+</div></div>
+
+<!-- S4: ranking even harder -->
+<div class="scene" id="s4" data-a="12.2" data-b="15.6"><div class="inner">
+  <div class="c lead" style="top:260px"><span data-t="12.25" data-fx="fade">Ranking?</span></div>
+  <div class="c big" style="top:330px;font-size:170px" data-t="12.6">Even harder</div>
+  <div id="results" style="position:absolute;left:150px;top:560px;width:780px;height:1100px;overflow:hidden"></div>
+</div></div>
+
+<!-- S5: your listings won't be the problem. reselling will. -->
+<div class="scene" id="s5" data-a="15.6" data-b="19.6"><div class="inner">
+  <div class="c lead" style="top:620px"><span data-t="15.65" data-fx="fade">Your</span><span data-t="15.8" data-fx="fade">listings</span><span data-t="15.95" data-fx="fade">won't</span><span data-t="16.1" data-fx="fade">be</span><span data-t="16.2" data-fx="fade">the</span></div>
+  <div class="c big" style="top:700px;font-size:170px" data-t="16.4">Problem.</div>
+  <div class="c" style="top:930px"><span class="box" data-t="17.4" data-fx="slap" style="font-size:150px">Reselling will.</span></div>
+</div></div>
+
+<!-- S6: while most people fight over a saturated space... quietly make more, doing less -->
+<div class="scene" id="s6" data-a="19.6" data-b="25.6"><div class="inner">
+  <div class="c lead" style="top:220px"><span data-t="19.65" data-fx="fade">While</span><span data-t="19.8" data-fx="fade">most</span><span data-t="19.95" data-fx="fade">people</span><span data-t="20.1" data-fx="fade">fight</span><span data-t="20.25" data-fx="fade">over</span></div>
+  <div class="c" style="top:300px"><span class="box" data-t="20.5" style="font-size:96px">A saturated space</span></div>
+  <div class="c lead" style="top:440px;font-size:42px;color:#777"><span data-t="21.2" data-fx="fade">that</span><span data-t="21.3" data-fx="fade">already</span><span data-t="21.4" data-fx="fade">didn't</span><span data-t="21.5" data-fx="fade">pay</span><span data-t="21.6" data-fx="fade">most</span><span data-t="21.7" data-fx="fade">of</span><span data-t="21.8" data-fx="fade">them</span></div>
+  <div id="grey" style="position:absolute;left:40px;top:560px;width:560px;height:560px"></div>
+  <svg width="440" height="600" style="left:600px;top:520px">
+    <path data-t="22.9" data-fx="draw" data-d="1.1" d="M40 560 C150 540 230 470 270 340 C300 240 330 140 370 70" fill="none" stroke="#DD5A1F" stroke-width="12" stroke-linecap="round"/>
+    <g data-t="22.6"><circle cx="90" cy="420" r="36" fill="#DD5A1F"/><path d="M40 560 Q40 470 90 470 Q140 470 140 560 Z" fill="#DD5A1F"/></g>
+  </svg>
+  <div class="c lead" style="top:1180px"><span data-t="22.6" data-fx="fade">you</span><span data-t="22.75" data-fx="fade">can</span><span data-t="22.9" data-fx="fade" style="color:#DD5A1F">quietly</span></div>
+  <div class="c big" style="top:1250px;font-size:170px" data-t="23.4">Make more,</div>
+  <div class="c" style="top:1430px"><span class="box" data-t="24.2" style="font-size:120px">Doing less</span></div>
+</div></div>
+
+<!-- S7: Used Clothing Income Mastery is LIVE again -->
+<div class="scene" id="s7" data-a="25.6" data-b="29.0"><div class="inner">
+  <div class="c lead" style="top:560px"><span data-t="25.65" data-fx="fade">Used</span><span data-t="25.75" data-fx="fade">Clothing</span></div>
+  <div class="c big" style="top:630px;font-size:200px" data-t="25.9">Income</div>
+  <div class="c big" style="top:810px;font-size:200px;color:#111" data-t="26.2">Mastery</div>
+  <div class="c lead" style="top:1040px"><span data-t="26.9" data-fx="fade">is</span></div>
+  <div class="c" style="top:1110px"><span class="pill live" data-t="27.1" data-fx="slap" style="font-size:110px;padding:18px 60px 14px;border-radius:90px"><span style="display:inline-block;width:46px;height:46px;border-radius:50%;background:#fff;margin-right:24px;vertical-align:middle;position:relative;top:-8px"></span>Live again</span></div>
+</div></div>
+
+<!-- S8: you don't have to choose: 7 mini courses -->
+<div class="scene" id="s8" data-a="29.0" data-b="42.0"><div class="inner">
+  <div class="c lead" style="top:120px"><span data-t="29.05" data-fx="fade">You</span><span data-t="29.2" data-fx="fade">don't</span><span data-t="29.35" data-fx="fade">have</span><span data-t="29.5" data-fx="fade">to</span></div>
+  <div class="c big" style="top:185px;font-size:150px" data-t="29.7">Choose</div>
+  <div id="courses"></div>
+</div></div>
+
+<!-- S9: all 7 are yours, for the price of 1 -->
+<div class="scene" id="s9" data-a="42.0" data-b="45.6"><div class="inner">
+  <div class="c lead" style="top:430px"><span data-t="42.05" data-fx="fade">All</span></div>
+  <div class="c big" style="top:500px;font-size:260px" data-t="42.2">7</div>
+  <div class="c lead" style="top:760px"><span data-t="42.6" data-fx="fade">are</span><span data-t="42.75" data-fx="fade" style="color:#DD5A1F">yours</span></div>
+  <div class="c" style="top:880px"><span class="box" data-t="43.4" data-fx="slap" style="font-size:110px">For the price of 1</span></div>
+  <div id="stack7" style="position:absolute;left:0;right:0;top:1120px;height:420px"></div>
+</div></div>
+
+<!-- S10: costs less than a night out, worth more than a semester of college -->
+<div class="scene" id="s10" data-a="45.6" data-b="50.4"><div class="inner">
+  <div class="c lead" style="top:250px"><span data-t="45.65" data-fx="fade">Costs</span><span data-t="45.8" data-fx="fade">less</span><span data-t="45.95" data-fx="fade">than</span></div>
+  <div class="c big" style="top:320px;font-size:170px" data-t="46.2">A night out</div>
+  <svg width="900" height="620" style="left:90px;top:560px">
+    <g id="beam" style="transform-origin:450px 250px">
+      <path d="M90 250 L810 250" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M90 250 L30 380 M90 250 L150 380 M810 250 L750 380 M810 250 L870 380" stroke="#111" stroke-width="4"/>
+      <path d="M10 380 L170 380 Q90 430 10 380 Z" fill="#111"/>
+      <path d="M730 380 L890 380 Q810 430 730 380 Z" fill="#111"/>
+      <g data-t="46.4"><rect x="55" y="260" width="70" height="110" fill="#fff" stroke="#111" stroke-width="4"/><path d="M68 285 H112 M68 305 H112 M68 325 H100" stroke="#111" stroke-width="4"/></g>
+      <g data-t="48.4"><path d="M720 320 L810 280 L900 320 L810 360 Z" fill="#DD5A1F" stroke="#111" stroke-width="4"/><path d="M760 338 L760 372 Q810 395 860 372 L860 338" fill="#DD5A1F" stroke="#111" stroke-width="4"/><path d="M890 325 L890 365" stroke="#111" stroke-width="4"/></g>
+    </g>
+    <path d="M450 250 L410 600 L490 600 Z" fill="#111"/>
+  </svg>
+  <div class="c lead" style="top:1230px"><span data-t="47.6" data-fx="fade">Worth</span><span data-t="47.75" data-fx="fade">more</span><span data-t="47.9" data-fx="fade">than</span></div>
+  <div class="c" style="top:1300px"><span class="box" data-t="48.3" style="font-size:96px">A semester of college</span></div>
+</div></div>
+
+<!-- S11: cart open to early-access waitlist members only -->
+<div class="scene" id="s11" data-a="50.4" data-b="54.6"><div class="inner">
+  <div class="c lead" style="top:230px"><span data-t="50.45" data-fx="fade">Right</span><span data-t="50.6" data-fx="fade">now</span><span data-t="50.75" data-fx="fade">the</span><span data-t="50.9" data-fx="fade">cart</span><span data-t="51.05" data-fx="fade">is</span><span data-t="51.2" data-fx="fade">open</span><span data-t="51.35" data-fx="fade">to</span></div>
+  <div class="c big" style="top:300px;font-size:150px" data-t="51.6">Early-access</div>
+  <div class="c" style="top:450px"><span class="box" data-t="52.1" style="font-size:96px">Waitlist members</span></div>
+  <div class="c" style="top:590px"><span class="pill" data-t="52.6">Only</span></div>
+  <div class="card ui" style="left:190px;top:730px;width:700px;height:760px" data-t="50.6" data-fx="up">
+    <div style="padding:28px 36px;font-weight:700;font-size:32px;border-bottom:2px solid #eee">Checkout</div>
+    <div style="position:absolute;left:36px;top:120px;font-size:30px;font-weight:700">Used Clothing Income Mastery</div>
+    <div style="position:absolute;left:36px;top:170px;font-size:24px;color:#888">7 mini courses</div>
+    <div style="position:absolute;left:36px;right:36px;top:240px;height:70px;border:2px solid #ddd;border-radius:12px"></div>
+    <div style="position:absolute;left:36px;right:36px;top:330px;height:70px;border:2px solid #ddd;border-radius:12px"></div>
+    <div style="position:absolute;left:36px;right:36px;top:430px;height:84px;border-radius:14px;background:#111;color:#fff;font-weight:700;font-size:32px;display:grid;place-items:center">Complete order</div>
+    <div data-t="52.9" data-fx="fade" style="position:absolute;inset:0;background:rgba(255,255,255,.78)"></div>
+    <svg data-t="53.0" width="200" height="240" style="left:250px;top:250px"><path d="M50 110 L50 70 Q50 10 100 10 Q150 10 150 70 L150 110" fill="none" stroke="#111" stroke-width="18"/><rect x="20" y="105" width="160" height="125" rx="18" fill="#DD5A1F" stroke="#111" stroke-width="6"/><circle cx="100" cy="160" r="14" fill="#111"/><path d="M100 165 L100 195" stroke="#111" stroke-width="10"/></svg>
+  </div>
+</div></div>
+
+<!-- S12: DM me ACCESS -->
+<div class="scene" id="s12" data-a="54.6" data-b="61.0"><div class="inner">
+  <div class="c lead" style="top:200px"><span data-t="54.65" data-fx="fade">Not</span><span data-t="54.8" data-fx="fade">on</span><span data-t="54.95" data-fx="fade">the</span><span data-t="55.1" data-fx="fade">list?</span></div>
+  <div class="c big" style="top:270px;font-size:150px" data-t="55.4">DM me</div>
+  <div class="c" style="top:420px"><span class="box" data-t="55.8" data-fx="slap" style="font-size:130px">"ACCESS"</span></div>
+  <div class="card ui" style="left:150px;top:640px;width:780px;height:760px;border-radius:40px" data-t="55.0" data-fx="up">
+    <div style="display:flex;align-items:center;gap:18px;padding:26px 32px;border-bottom:2px solid #eee"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#DD5A1F,#f2a65a)"></div><div style="font-weight:700;font-size:30px">rollandelendu</div></div>
+    <div data-t="56.2" data-fx="up" style="position:absolute;right:32px;top:150px;background:#3797F0;color:#fff;font-weight:700;font-size:40px;padding:18px 34px;border-radius:40px">ACCESS</div>
+    <div data-t="57.3" data-fx="up" style="position:absolute;left:32px;top:270px;background:#efefef;font-size:30px;padding:18px 28px;border-radius:32px;max-width:560px;line-height:1.3">Here's your pass</div>
+    <div data-t="57.9" data-fx="up" style="position:absolute;left:32px;top:380px;width:600px;height:250px;border-radius:24px;background:#111;color:#fff;overflow:hidden">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:#DD5A1F"></div>
+      <div style="position:absolute;left:56px;top:36px;font-family:AN;font-weight:700;font-size:34px;color:#DD5A1F;letter-spacing:2px">EARLY ACCESS PASS</div>
+      <div style="position:absolute;left:56px;top:92px;font-weight:800;font-size:44px;line-height:1.1">Private checkout link</div>
+      <div style="position:absolute;left:56px;top:190px;font-size:24px;color:#aaa">Used Clothing Income Mastery</div>
+    </div>
+  </div>
+  <div class="c lead" style="top:1470px;font-size:46px"><span data-t="57.5" data-fx="fade">I</span><span data-t="57.6" data-fx="fade">might</span><span data-t="57.7" data-fx="fade" style="color:#DD5A1F">slip</span><span data-t="57.8" data-fx="fade">you</span><span data-t="57.9" data-fx="fade">a</span><span data-t="58.0" data-fx="fade">pass</span></div>
+  <div class="c lead" style="top:1540px;font-size:46px"><span data-t="58.3" data-fx="fade">to</span><span data-t="58.4" data-fx="fade">the</span><span data-t="58.5" data-fx="fade">private</span><span data-t="58.6" data-fx="fade">checkout</span><span data-t="58.7" data-fx="fade">link</span></div>
+</div></div>
+
+<script>
+const fig = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-60" r="26" fill="${c}"/><path d="M-36 40 Q-36 -28 0 -28 Q36 -28 36 40 Z" fill="${c}"/></g>`;
+(() => {
+  // S1 crowd dropping into the bin
+  let h = ''; const cols = ['#111', '#DD5A1F', '#2c3e66', '#7FB069', '#999'];
+  for (let i = 0; i < 26; i++) { const x = 90 + (i * 137) % 900, y = 80 + Math.floor(i / 7) * 110, t = (1.9 + i * 0.07).toFixed(2);
+    h += `<svg data-t="${t}" data-fx="drop" width="120" height="140" style="left:${x - 60}px;top:${y}px"><g>${fig(60, 90, 1, cols[i % 5])}</g></svg>`; }
+  document.getElementById('crowd').innerHTML = h;
+  // S4 results list; your listing slides down
+  const R = document.getElementById('results'); let r = '';
+  for (let i = 0; i < 7; i++) r += `<div data-t="${(12.3 + i * 0.08).toFixed(2)}" data-fx="up" style="position:absolute;left:0;right:0;top:${i * 150}px;height:130px;border:2px solid #eee;border-radius:18px;background:#fafafa;display:flex;align-items:center;gap:20px;padding:0 20px"><div style="width:90px;height:90px;border-radius:12px;background:#ddd"></div><div style="flex:1"><div style="height:18px;background:#d6d6d6;border-radius:9px;width:80%"></div><div style="height:14px;background:#e6e6e6;border-radius:7px;width:40%;margin-top:14px"></div></div></div>`;
+  r += `<div id="mine" style="position:absolute;left:0;right:0;top:0;height:130px;border:4px solid #DD5A1F;border-radius:18px;background:#fff;display:flex;align-items:center;gap:20px;padding:0 20px;box-shadow:0 14px 40px rgba(0,0,0,.15)"><div style="width:90px;height:90px;border-radius:12px;background:#7FB069"></div><div style="font-family:AN;font-weight:700;font-size:44px;color:#111">YOUR LISTING</div></div>`;
+  R.innerHTML = r;
+  // S6 grey crowd
+  let g = ''; for (let i = 0; i < 20; i++) { const x = 60 + (i % 5) * 110, y = 120 + Math.floor(i / 5) * 120;
+    g += `<svg data-t="${(21.0 + i * 0.04).toFixed(2)}" width="120" height="140" style="left:${x - 60}px;top:${y}px"><g>${fig(60, 90, 0.9, '#b8b8b8')}</g></svg>`; }
+  document.getElementById('grey').innerHTML = g;
+  // S8 course rows
+  const C = ['How to Collect Free Clothes and Sell Full Truckloads of Used Clothing for Thousands of Dollars',
+    'How to Buy and Sell Truckloads of Used Clothing for $0 Upfront',
+    'How to Turn Mixed Loads of Used Clothing Into Smaller Bales That Sell Like Crazy',
+    'How to Go From Reseller to Wholesaler in 90 Days',
+    'How to Skip 5+ Hours at the Goodwill Bins and Still Make Money Reselling Used Clothes',
+    "How to Make Money in Used Clothing Using Other People's Money, Equipment, and Resources",
+    'How to Start Your Own Clothing Bins Store Even as a Complete Beginner'];
+  document.getElementById('courses').innerHTML = C.map((t, i) => `<div class="row" data-t="${(30.2 + i * 1.55).toFixed(2)}" data-fx="up" style="top:${400 + i * 172}px"><div class="n">${i + 1}</div><div class="t"><b>Mini course ${i + 1}</b>${t}</div></div>`).join('') +
+    `<div class="c" style="top:1640px"><span class="pill" data-t="41.2" data-fx="slap" style="font-size:52px">All 7 included</span></div>`;
+  // S9 seven cards fold into one ticket
+  let s = ''; for (let i = 0; i < 7; i++) s += `<div data-t="42.3" data-fx="fold" data-i="${i}" style="position:absolute;left:${120 + i * 120}px;top:60px;width:120px;height:170px;border-radius:14px;background:${i % 2 ? '#111' : '#DD5A1F'};color:#fff;font-family:AN;font-weight:700;font-size:64px;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.2)">${i + 1}</div>`;
+  s += `<div data-t="44.3" data-fx="slap" style="position:absolute;left:290px;top:20px;width:500px;height:250px;border-radius:24px;background:#111;color:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)"><div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:#DD5A1F"></div><div style="position:absolute;left:56px;top:40px;font-family:AN;font-weight:700;font-size:36px;color:#DD5A1F;letter-spacing:2px">ADMIT ONE</div><div style="position:absolute;left:56px;top:96px;font-family:AN;font-weight:700;font-size:60px;white-space:nowrap">ALL 7 COURSES</div></div>`;
+  document.getElementById('stack7').innerHTML = s;
+})();
+
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const scenes = [...document.querySelectorAll('.scene')];
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="draw"]').forEach(p => { const L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = `${L} ${L}`; }));
+scenes.forEach(sc => sc.querySelectorAll('[data-fx="type"]').forEach(e => { e.dataset.full = e.textContent; }));
+
+function seek(T) {
+  for (const sc of scenes) {
+    const a = +sc.dataset.a, b = +sc.dataset.b;
+    if (!(T >= a && T < b)) { sc.style.display = 'none'; continue; }
+    sc.style.display = 'block';
+    sc.querySelector('.inner').style.transform = `scale(${1 + 0.035 * (T - a) / (b - a)})`;
+    for (const e of sc.querySelectorAll('[data-t]')) {
+      const t = +e.dataset.t, fx = e.dataset.fx || 'pop', d = +(e.dataset.d || (fx === 'fade' ? 0.08 : 0.24));
+      const p = (T - t) / d;
+      if (fx === 'pop') { e.style.opacity = clamp(p * 3); e.style.scale = T < t ? 0.6 : 0.6 + 0.4 * back(p); }
+      else if (fx === 'fade') { e.style.opacity = clamp(p); e.style.translate = `0 ${(1 - ease(p)) * 10}px`; }
+      else if (fx === 'up') { e.style.opacity = clamp(p * 2); e.style.translate = `0 ${(1 - ease(p)) * 60}px`; }
+      else if (fx === 'draw') { e.style.strokeDashoffset = (+e.dataset.len) * (1 - ease(p)); e.style.opacity = T < t ? 0 : 1; }
+      else if (fx === 'type') { const f = e.dataset.full; e.textContent = f.slice(0, Math.round(f.length * clamp(p))); }
+      else if (fx === 'slap') { const q = clamp((T - t) / 0.13); e.style.opacity = T < t ? 0 : 1; e.style.scale = 1.9 - 0.9 * q * q; }
+      else if (fx === 'drop') { const q = clamp((T - t) / 0.45); e.style.opacity = T < t ? 0 : 1; e.style.translate = `0 ${-500 * (1 - q * q) + 380 * q * q * clamp((T - t - 0.45) / 0.6)}px`; }
+      else if (fx === 'fold') { const i = +e.dataset.i, q = ease((T - 43.6) / 0.6), pin = ease((T - t - i * 0.08) / 0.25);
+        e.style.opacity = clamp((T - t - i * 0.08) * 6) * (1 - clamp((T - 44.2) / 0.15)); e.style.translate = `${(420 - (120 + i * 120) ) * q}px ${(1 - pin) * 60}px`; e.style.rotate = `${(i - 3) * 5 * (1 - q)}deg`; }
+    }
+  }
+  // S4: your listing slides down past everyone
+  const m = document.getElementById('mine'); if (m) { const q = ease((T - 13.3) / 1.6); m.style.translate = `0 ${q * 1000}px`; m.style.opacity = T < 12.9 ? 0 : 1; }
+  // S6: the right figure rises; S7: live pulse; S10: scale tips toward the cap
+  const live = document.querySelector('.live'); if (live && T > 27.4) live.style.boxShadow = `0 0 0 ${18 * ((T - 27.4) % 1)}px rgba(221,90,31,${0.5 * (1 - (T - 27.4) % 1)})`;
+  const beam = document.getElementById('beam'); if (beam) beam.style.transform = `rotate(${-10 * ease((T - 46.4) / 0.5) + 22 * ease((T - 48.5) / 0.6)}deg)`;
+}
+seek(0);
+</script>
+</body></html>
