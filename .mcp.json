@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "samcart": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/mcp/samcart/server.mjs"],
+      "env": {
+        "SAMCART_API_KEY": "${SAMCART_API_KEY:-}",
+        "NODE_USE_ENV_PROXY": "1"
+      }
+    }
+  }
+}

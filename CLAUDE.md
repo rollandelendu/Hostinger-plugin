@@ -149,3 +149,22 @@ when an `/ig-*` skill is running. Run each step as the SKILL.md says.
 - `/ig-viral` step 2 says to read with a browser the user drives, or have him
   paste, and explicitly says not to use a scraping service. Follow that, not
   the Apify routine above, when running `/ig-viral`.
+
+## SamCart (`samcart` MCP server, built Dec 2026)
+
+SamCart has no official MCP, so `mcp/samcart/server.mjs` (zero-dependency Node,
+registered in `.mcp.json`) wraps its Public API (developer.samcart.com).
+
+- **Key:** Rolland's personal environment variable `SAMCART_API_KEY` (the iPad app
+  shows no Network secrets section). It's sent in the `sc-api` header.
+  `api.samcart.com` is in the allowed hosts. A 401 "No API key" means the
+  variable is missing; a new session picks up changes.
+- **Tools:** `samcart_get` (orders, customers, products, subscriptions, charges,
+  failed charges, refunds, funnel/upsell orders), `samcart_sales_summary`, and
+  write tools: refund, cancel/schedule-cancel/update subscription, order custom
+  field, add product to order (single and batch).
+- **Always confirm the exact change with Rolland before any write tool**: they
+  move real money (refunds, charging saved cards) or cancel customers' billing.
+- The API cannot create or edit products, prices, coupons, checkout pages,
+  funnels or customers; those stay in the SamCart dashboard. Rate limit
+  120 req/min (Core) or 240 (Pro/Enterprise); money values are in cents.
