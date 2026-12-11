@@ -168,3 +168,25 @@ registered in `.mcp.json`) wraps its Public API (developer.samcart.com).
 - The API cannot create or edit products, prices, coupons, checkout pages,
   funnels or customers; those stay in the SamCart dashboard. Rate limit
   120 req/min (Core) or 240 (Pro/Enterprise); money values are in cents.
+
+## Skool bot (SamCart coaching buyers → Skool members), started Dec 2026
+
+Rolland's Skool is on the **Hobby** plan, so there is no Zapier plugin, API key
+or webhook. He chose a Playwright bot that logs into Skool as him and adds each
+new buyer of **"12 Months of Group Coaching with Rolland"** (SamCart product
+1145421) as a member. Risks he accepted: Skool's terms may not allow bots, a
+redesign can break it, and the worst case is his account getting flagged. Keep
+it human-paced, run it only when there's a new buyer, and on any failure alert
+him instead of retrying.
+
+- **Login:** personal env vars `SKOOL_EMAIL` / `SKOOL_PASSWORD` (never print or
+  log them). Skool asks for no login code, so a fresh login each run is fine.
+- **Network allowed:** skool.com, www.skool.com, api2.skool.com,
+  assets.skool.com, 017ae153ccc5.edge.sdk.awswaf.com (AWS WAF bot check). Plain
+  curl gets 403 from Skool; headless Chromium loads /login fine. Stripe, Sentry
+  and ct.skool.com stay blocked (not needed so far).
+- **Status:** network done and login page loads. Next: test login, screenshot
+  the Members / Invite screens to see what Hobby offers (invite by email vs
+  approve requests), then write the script, a processed-buyers log in the
+  repo, and a scheduled task with a phone ping per buyer added.
+- First buyer to add: Braddock M Krahn (order 26885243, Nov 27 2026).
