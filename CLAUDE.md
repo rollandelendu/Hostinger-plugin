@@ -211,6 +211,10 @@ him instead of retrying.
   is handled, and pings Rolland per buyer added or on any ALERT. With no new
   buyer it does nothing. The script lives only on that branch until merged
   to main; if it is merged, update the task's prompt.
+  Fired sessions start with **no repository**: the prompt has them call
+  `add_repo` and clone first (first test failed without it; second test
+  Dec 11 16:04 UTC worked, "No new buyers", ~21 s). Each run costs about
+  $0.18 of model usage even when idle (~$4/day, ~$130/month at hourly).
 - Hosts still blocked but not needed: groups-ps.skool.com, image.video.skool.com,
   giphy media hosts.
 - First buyer Braddock M Krahn (order 26885243, Nov 27 2026) is **already a
