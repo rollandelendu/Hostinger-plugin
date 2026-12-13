@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(/usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:Inter;src:url(/usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Inter;src:url(/usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:Inter;src:url(/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:Inter;src:url(/usr/share/fonts/opentype/inter/Inter-Black.otf);font-weight:900}
+@font-face{font-family:Serif;src:url(/home/user/Hostinger-plugin/brand-kit/fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:SerifI;src:url(/home/user/Hostinger-plugin/brand-kit/fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Hand;src:url(/home/user/Hostinger-plugin/brand-kit/fonts/ShadowsIntoLight.ttf)}
+:root{--y:#FFCC33;--r:#E8412C;--w:#F4EFE6;--m:#8C948E;--paper:#EFE8DA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B100E}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 42%,#1B241F 0%,#111814 55%,#080B0A 100%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:screen;pointer-events:none}
+.scene{position:absolute;inset:0;display:none}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+.eyebrow{position:absolute;left:0;right:0;text-align:center;font:600 30px Inter;letter-spacing:.34em;color:var(--y)}
+.eyebrow span{display:inline-block;width:70px;height:2px;background:var(--y);opacity:.6;vertical-align:middle;margin:0 26px 6px}
+.row{position:absolute;left:110px;width:860px;height:170px;display:flex;align-items:center}
+.icon{width:150px;height:150px;border-radius:28px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex:none}
+.icon svg{width:118px;height:118px}
+.rt{margin-left:40px}
+.title{font:600 58px Inter;color:var(--w);letter-spacing:-.01em}
+.sub{font:600 26px Inter;letter-spacing:.24em;margin-top:10px}
+.card{position:absolute;background:var(--paper);border-radius:18px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.lbl{font:600 24px Inter;letter-spacing:.18em;color:#7a7468}
+.line{height:2px;background:#c6bead;margin-top:6px}
+.hand{font:58px Hand;color:#1f3a8a;white-space:nowrap;overflow:hidden;height:70px;line-height:70px}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.pill{position:absolute;font:800 34px Inter;letter-spacing:.2em;padding:18px 34px;border-radius:999px}
+.strike{position:absolute;left:180px;top:82px;height:8px;width:0;background:var(--r);border-radius:4px}
+.big{position:absolute;left:0;right:0;text-align:center;color:var(--w);font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div id="bg"></div>
+
+<!-- S1: platforms, not anymore -->
+<div class="scene" id="s1" data-a="0.90" data-b="3.70"><div class="cam">
+  <div class="eyebrow" id="s1e" style="top:300px"><span></span>I DO NOT USE<span></span></div>
+  <div class="row" id="p1" style="top:420px"><div class="icon"><svg viewBox="0 0 130 130"><path d="M20 62 L62 20 L112 20 L112 70 L70 112 Z" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linejoin="round"/><circle cx="90" cy="42" r="9" fill="#FFCC33"/></svg></div>
+    <div class="rt"><div class="title" style="font-size:72px">eBay</div></div><div class="strike" id="k1"></div></div>
+  <div class="row" id="p2" style="top:640px"><div class="icon"><svg viewBox="0 0 130 130"><path d="M28 44 L102 44 L94 112 L36 112 Z" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linejoin="round"/><path d="M48 44 Q48 18 65 18 Q82 18 82 44" fill="none" stroke="#FFCC33" stroke-width="7"/></svg></div>
+    <div class="rt"><div class="title" style="font-size:72px">Depop</div></div><div class="strike" id="k2"></div></div>
+  <div class="row" id="p3" style="top:860px"><div class="icon"><svg viewBox="0 0 130 130"><path d="M65 22 Q65 12 74 14 Q84 18 76 30 L65 40 L14 92 Q8 100 18 100 L112 100 Q122 100 116 92 L65 40" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div class="rt"><div class="title" style="font-size:72px">Vinted</div></div><div class="strike" id="k3"></div></div>
+  <div class="abs" id="s1u" style="left:0;right:0;top:1100px;text-align:center;font:84px SerifI;color:var(--w)">to sell used clothing</div>
+  <div class="abs" id="s1x" style="left:0;right:0;top:1210px;text-align:center;font:800 46px Inter;letter-spacing:.3em;color:var(--r)">ANYMORE</div>
+</div></div>
+
+<!-- S2: 9M lbs, $500k in a year -->
+<div class="scene" id="s2" data-a="3.70" data-b="8.85"><div class="cam">
+  <div class="eyebrow" id="s2e" style="top:300px"><span></span>SOLD<span></span></div>
+  <div class="big" id="lbs" style="top:350px;font:230px/260px Serif">0</div>
+  <div class="abs" id="s2l" style="left:0;right:0;top:625px;text-align:center;font:600 34px Inter;letter-spacing:.3em;color:var(--y)">POUNDS OF USED CLOTHING</div>
+  <div class="abs" id="s2d" style="left:290px;top:735px;width:500px;height:2px;background:rgba(255,255,255,.15)"></div>
+  <div class="eyebrow" id="s2e2" style="top:790px"><span></span>GENERATED<span></span></div>
+  <div class="glow" id="s2g" style="left:140px;top:820px;width:800px;height:300px;background:#FFCC33;opacity:0"></div>
+  <div class="big" id="m1" style="top:840px;font:800 170px/200px Inter;letter-spacing:-.04em">$0</div>
+  <div class="pill" id="s2p" style="left:0;right:0;margin:auto;width:520px;text-align:center;top:1100px;background:var(--y);color:#111;font-size:32px">IN A SINGLE YEAR</div>
+</div></div>
+
+<!-- S3: no more spending hours -->
+<div class="scene" id="s3" data-a="13.35" data-b="19.35"><div class="cam">
+  <div class="eyebrow" id="s3e" style="top:300px;color:var(--r)"><span style="background:var(--r)"></span>NO MORE<span style="background:var(--r)"></span></div>
+  <div class="abs" id="s3h" style="left:0;right:0;top:350px;text-align:center;font:92px SerifI;color:var(--w)">spending hours</div>
+  <div class="row" id="t1" style="top:520px"><div class="icon"><svg viewBox="0 0 130 130"><rect x="14" y="36" width="102" height="72" rx="12" fill="none" stroke="#F4EFE6" stroke-width="7"/><path d="M42 36 L50 22 L80 22 L88 36" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linejoin="round"/><circle cx="65" cy="72" r="20" fill="none" stroke="#FFCC33" stroke-width="7"/></svg></div>
+    <div class="rt"><div class="title">Taking pictures</div></div><div class="strike" id="u1"></div></div>
+  <div class="row" id="t2" style="top:740px"><div class="icon"><svg viewBox="0 0 130 130"><g stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"><line x1="20" y1="34" x2="110" y2="34" stroke="#FFCC33"/><line x1="20" y1="60" x2="110" y2="60"/><line x1="20" y1="82" x2="96" y2="82"/><line x1="20" y1="104" x2="78" y2="104"/></g></svg></div>
+    <div class="rt"><div class="title">Titles &amp; descriptions</div></div><div class="strike" id="u2"></div></div>
+  <div class="row" id="t3" style="top:960px"><div class="icon"><svg viewBox="0 0 130 130"><circle cx="54" cy="54" r="32" fill="none" stroke="#F4EFE6" stroke-width="8"/><line x1="78" y1="78" x2="112" y2="112" stroke="#FFCC33" stroke-width="10" stroke-linecap="round"/></svg></div>
+    <div class="rt"><div class="title">The right keywords</div></div><div class="strike" id="u3"></div></div>
+</div></div>
+
+<!-- S4: $500k, $0 down -->
+<div class="scene" id="s4" data-a="22.40" data-b="26.55"><div class="cam">
+  <div class="eyebrow" id="s4e" style="top:300px"><span></span>GENERATED<span></span></div>
+  <div class="glow" id="s4g" style="left:140px;top:330px;width:800px;height:340px;background:#FFCC33;opacity:0"></div>
+  <div class="big" id="m2" style="top:370px;font:800 200px/240px Inter;letter-spacing:-.04em">$0</div>
+  <div class="abs" id="ul2" style="left:540px;top:630px;height:8px;width:0;background:var(--y);border-radius:4px"></div>
+  <div class="abs" id="s4w" style="left:0;right:0;top:720px;text-align:center;font:84px SerifI;color:var(--w)">with absolutely</div>
+  <div class="glow" id="s4g2" style="left:375px;top:850px;width:330px;height:330px;background:#FFCC33;opacity:0"></div>
+  <div class="abs" id="zero" style="left:405px;top:880px;width:270px;height:270px;border-radius:50%;background:var(--y);color:#111;text-align:center;opacity:0">
+    <div style="font:900 112px/1 Inter;margin-top:52px;letter-spacing:-.04em">$0</div>
+    <div style="font:800 32px Inter;letter-spacing:.24em;margin-top:6px">DOWN</div></div>
+</div></div>
+
+<!-- S5: all I do -->
+<div class="scene" id="s5" data-a="28.45" data-b="32.85"><div class="cam">
+  <div class="eyebrow" id="s5e" style="top:300px"><span></span>ALL I DO<span></span></div>
+  <div class="row" id="a1" style="top:440px"><div class="icon"><svg viewBox="0 0 130 130"><rect x="14" y="30" width="102" height="72" rx="10" fill="none" stroke="#F4EFE6" stroke-width="7"/><path d="M18 36 L65 72 L112 36" fill="none" stroke="#FFCC33" stroke-width="7" stroke-linejoin="round"/></svg></div>
+    <div class="rt"><div class="title">Send emails</div></div></div>
+  <div class="row" id="a2" style="top:660px"><div class="icon"><svg viewBox="0 0 130 130"><path d="M34 18 L52 18 L60 44 L48 54 Q58 76 76 84 L86 72 L112 80 L112 98 Q112 112 96 112 Q22 104 18 34 Q18 18 34 18 Z" fill="none" stroke="#F4EFE6" stroke-width="7" stroke-linejoin="round"/><path d="M80 24 Q104 28 108 52" fill="none" stroke="#FFCC33" stroke-width="7" stroke-linecap="round"/></svg></div>
+    <div class="rt"><div class="title">Make phone calls</div></div></div>
+  <div class="glow" id="s5g" style="left:110px;top:860px;width:860px;height:220px;background:#FFCC33;opacity:0"></div>
+  <div class="row" id="a3" style="top:880px"><div class="icon" style="background:rgba(255,204,51,.12);border-color:rgba(255,204,51,.5)"><svg viewBox="0 0 130 130"><text x="65" y="98" text-anchor="middle" font-family="Inter" font-weight="900" font-size="92" fill="#FFCC33">$</text></svg></div>
+    <div class="rt"><div class="title">Thousands of dollars</div><div class="sub" style="color:var(--y)">IN PROFIT</div></div></div>
+</div></div>
+
+<!-- S6: truckloads I never touch -->
+<div class="scene" id="s6" data-a="32.85" data-b="35.70"><div class="cam">
+  <div class="eyebrow" id="s6e" style="top:300px"><span></span>SELLING TRUCKLOADS<span></span></div>
+  <div class="abs" id="s6u" style="left:0;right:0;top:395px;text-align:center;font:84px SerifI;color:var(--w)">of used clothing</div>
+  <div class="abs" id="truck" style="left:90px;top:580px;width:900px;height:460px">
+    <svg viewBox="0 0 900 460" width="900" height="460">
+      <rect x="20" y="40" width="560" height="320" rx="16" fill="#18211C" stroke="#F4EFE6" stroke-width="8"/>
+      <g id="bales"></g>
+      <path d="M590 140 L760 140 Q790 140 808 170 L860 250 Q868 262 868 278 L868 360 L590 360 Z" fill="#F4EFE6"/>
+      <path d="M618 165 L752 165 Q768 165 778 182 L818 250 L618 250 Z" fill="#18211C"/>
+      <rect x="830" y="300" width="38" height="20" rx="4" fill="#FFCC33"/>
+      <rect x="10" y="356" width="870" height="16" rx="8" fill="#5c625e"/>
+      <g id="w1" transform="translate(150,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+      <g id="w2" transform="translate(450,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+      <g id="w3" transform="translate(745,385)"><circle r="56" fill="#0B100E" stroke="#F4EFE6" stroke-width="10"/><g stroke="#F4EFE6" stroke-width="7"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/></g></g>
+    </svg></div>
+  <div class="pill" id="nt" style="left:0;right:0;margin:auto;width:600px;text-align:center;top:1110px;background:rgba(255,255,255,.06);color:var(--w);border:3px solid var(--y)">I NEVER TOUCH IT</div>
+</div></div>
+
+<canvas id="grain" width="540" height="960"></canvas>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(T,t0,d)=>cl((T-t0)/d);
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function enter(el,T,t0,o={}){const {dy=40,dx=0,dur=.45,s0=1}=o;const x=p(T,t0,dur),b=back(x);
+  el.style.opacity=cl(x*2.4);el.style.transform=`translate(${dx*(1-b)}px,${dy*(1-b)}px) scale(${s0+(1-s0)*b})`;}
+const cols=['#C9B79C','#8FA3B8','#B85C4B','#D9C27A','#7E8C6F','#A68A6D'];let bh='';
+for(let r=0;r<3;r++)for(let c=0;c<4;c++){const i=r*4+c;bh+=`<rect id="b${i}" x="${44+c*130}" y="${270-r*94}" width="118" height="82" rx="14" fill="${cols[(i*5)%6]}"/>`}$('bales').innerHTML=bh;
+const gc=$('grain'),gx=gc.getContext('2d');const tiles=[];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let k=0;k<6;k++){const im=gx.createImageData(540,960);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}tiles.push(im)}
+const fmt=n=>n.toLocaleString('en-US');
+function strikeRow(row,bar,T,t0,w){$(bar).style.width=(eOut(p(T,t0,.3))*w)+'px';const d=p(T,t0+.1,.3);$(row).querySelector('.rt').style.opacity=1-.5*d;$(row).querySelector('.icon').style.opacity=1-.5*d;}
+
+window.seek=function(T){
+  gx.putImageData(tiles[Math.floor(T*30)%6],0,0);
+  document.querySelectorAll('.scene').forEach(s=>{const a=+s.dataset.a,b=+s.dataset.b;const on=T>=a-1e-6&&T<b;s.style.display=on?'block':'none';
+    if(on){const k=eIO(cl((T-a)/(b-a)));s.querySelector('.cam').style.transform=`scale(${1+0.045*k})`}});
+  // S1
+  enter($('s1e'),T,0.90,{dy:0,dur:.3});
+  [[1,0.95],[2,1.35],[3,1.89]].forEach(([n,t])=>enter($('p'+n),T,t-.02,{dx:60,dy:0,dur:.45}));
+  enter($('s1u'),T,2.42,{dy:24,dur:.4});
+  [[1,3.24],[2,3.32],[3,3.40]].forEach(([n,t])=>strikeRow('p'+n,'k'+n,T,t,[260,300,310][n-1]));
+  enter($('s1x'),T,3.27,{dy:0,s0:.6,dur:.3});
+  // S2
+  enter($('s2e'),T,3.72,{dy:0,dur:.3});
+  {const k=eOut(p(T,4.50,.85));$('lbs').textContent=fmt(Math.round(9000000*k));$('lbs').style.color=k>=1?'#F4EFE6':'#F4EFE6';}
+  enter($('lbs'),T,4.45,{dy:30,dur:.35});
+  enter($('s2l'),T,5.30,{dy:20,dur:.4});
+  $('s2d').style.opacity=p(T,6.2,.3);
+  enter($('s2e2'),T,6.40,{dy:0,dur:.3});
+  {const k=eOut(p(T,7.10,.8));$('m1').textContent='$'+fmt(Math.round(500000*k));enter($('m1'),T,6.95,{dy:30,dur:.35});
+   const land=p(T,7.90,.5);$('m1').style.color=land>0?'#FFCC33':'#F4EFE6';$('s2g').style.opacity=land>0?.35*(1-.5*land):0;
+   if(land>0)$('m1').style.transform+=` scale(${1+0.06*Math.sin(Math.PI*land)})`;}
+  enter($('s2p'),T,8.38,{dy:0,s0:.7,dur:.35});
+  // S3
+  enter($('s3e'),T,13.38,{dy:0,dur:.3});
+  enter($('s3h'),T,13.80,{dy:24,dur:.45});
+  [[1,14.86],[2,15.78],[3,18.20]].forEach(([n,t])=>enter($('t'+n),T,t,{dx:60,dy:0,dur:.45}));
+  [[1,18.80],[2,18.92],[3,19.04]].forEach(([n,t])=>strikeRow('t'+n,'u'+n,T,t,[560,700,640][n-1]));
+  // S4
+  enter($('s4e'),T,22.42,{dy:0,dur:.3});
+  {enter($('m2'),T,22.62,{dy:30,dur:.35});const k=eOut(p(T,22.62,.9));$('m2').textContent='$'+fmt(Math.round(500000*k));
+   const land=p(T,23.55,.5);$('m2').style.color=land>0?'#FFCC33':'#F4EFE6';$('s4g').style.opacity=land>0?.4*(1-.5*land):0;
+   $('m2').style.transform+=` scale(${1+0.06*Math.sin(Math.PI*land)})`;const u=eOut(land)*620;$('ul2').style.width=u+'px';$('ul2').style.left=(540-u/2)+'px';}
+  enter($('s4w'),T,24.85,{dy:24,dur:.4});
+  {const z=p(T,25.62,.45);$('zero').style.opacity=cl(z*3);$('zero').style.transform=`rotate(${-8-10*(1-back(z))}deg) scale(${.4+.6*back(z)})`;
+   $('s4g2').style.opacity=z>0?.55*Math.min(1,z*3)*(0.85+0.15*Math.sin(T*6)):0;}
+  // S5
+  enter($('s5e'),T,28.48,{dy:0,dur:.3});
+  [[1,29.38],[2,30.04],[3,31.14]].forEach(([n,t])=>enter($('a'+n),T,t,{dx:60,dy:0,dur:.45}));
+  $('s5g').style.opacity=p(T,31.5,.4)*.22*(0.85+0.15*Math.sin(T*5));
+  // S6
+  enter($('s6e'),T,32.88,{dy:0,dur:.3});
+  {const x=eOut(p(T,32.90,.9));const dx=(1-x)*-1100;const settle=T>33.8?Math.exp(-(T-33.8)*9)*Math.sin((T-33.8)*40)*5:0;
+   $('truck').style.transform=`translate(${dx}px,${settle}px)`;const rot=dx/56*57.3;['w1','w2','w3'].forEach((w,i)=>{const tx=[150,450,745][i];$(w).setAttribute('transform',`translate(${tx},385) rotate(${rot})`)});
+   for(let i=0;i<12;i++){const b=$('b'+i),k=back(p(T,33.95+i*.06,.3));b.style.opacity=cl(p(T,33.95+i*.06,.3)*3);b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';b.style.transform=`translateY(${(1-k)*-60}px)`}}
+  enter($('s6u'),T,33.88,{dy:24,dur:.4});
+  enter($('nt'),T,35.02,{dy:0,s0:.7,dur:.35});
+};
+</script></body></html>

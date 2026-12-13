@@ -1,0 +1,55 @@
+{
+ "cam": "src/src.mov",
+ "transcript": "out/a.json",
+ "zoom_anchor": [540, 530],
+ "caption_y": 1440,
+ "cap_size": 50,
+ "cuts": [
+  {"type": "cam", "start": 0, "end": 0.9},
+  {"type": "illus", "start": 0.9, "end": 3.7, "src": "scenes/s1.mp4"},
+  {"type": "illus", "start": 3.7, "end": 8.85, "src": "scenes/s2.mp4"},
+  {"type": "cam", "start": 8.85, "end": 13.35},
+  {"type": "illus", "start": 13.35, "end": 19.35, "src": "scenes/s3.mp4"},
+  {"type": "cam", "start": 19.35, "end": 22.4},
+  {"type": "illus", "start": 22.4, "end": 26.55, "src": "scenes/s4.mp4"},
+  {"type": "cam", "start": 26.55, "end": 28.45},
+  {"type": "illus", "start": 28.45, "end": 32.85, "src": "scenes/s5.mp4"},
+  {"type": "illus", "start": 32.85, "end": 35.7, "src": "scenes/s6.mp4"},
+  {"type": "cam", "start": 35.7, "end": 99}
+ ],
+ "zoom": [
+  [0, 0.9, 1.08, 1.1],
+  [8.85, 11.68, 1.0, 1.03],
+  [11.68, 13.35, 1.15, 1.16],
+  [19.35, 20.43, 1.0, 1.02],
+  [20.43, 22.4, 1.16, 1.17],
+  [26.55, 28.45, 1.04, 1.07],
+  [35.7, 41.07, 1.0, 1.06],
+  [41.07, 43, 1.14, 1.15]
+ ],
+ "captions": [
+  "I do not use", "^eBay, ^Depop or ^Vinted", "to sell used clothing", "^anymore.",
+  "I have sold over", "~9 ~million pounds", "of used clothing", "and generated", "~half ~a ~million ~dollars", "in a single year.",
+  "And when I learned", "how to do this,", "it felt like", "the ~world opened up to me.",
+  "^No ^more spending hours", "taking pictures,", "adding titles", "and descriptions", "or figuring out", "what keywords to use.",
+  "It completely ~changed", "the game for me", "and the craziest part is", "I generated all ~$500,000", "with absolutely", "~no ~money ~down", "thanks to this", "~one ~strategy.",
+  "All I do is", "send emails", "and make phone calls", "and I make", "~thousands of dollars", "in profits", "selling truckloads", "of used clothing", "that I ~never ~touch.",
+  "I broke it down", "step by step", "and I put it in", "the ~free ~guide", "for you so", "If you want it,", "just comment ^GUIDE", "and I'll send it to you."
+ ],
+ "score": {
+  "acts": [
+   {"file": "music/act1.mp3", "offset": 44, "start": 0, "end": 19.0, "fade_in": 0.6, "fade_out": 0.9, "level_db": 0, "ramp_db": 0},
+   {"file": "music/act2.mp3", "offset": 70, "start": 19.42, "end": null, "fade_in": 0.6, "fade_out": 0.6, "level_db": -1.5, "ramp_db": 3.5, "ramp_s": 16}
+  ],
+  "under_voice_db": 15, "duck_db": 7, "cta_dip": [35.7, -2.5]
+ },
+ "sfx": [
+  ["whoosh", 0.92, -9], ["tick", 0.95, -12], ["tick", 1.35, -12], ["tick", 1.89, -12], ["stamp", 3.27, -8],
+  ["whoosh", 3.72, -11], ["cash", 7.9, -9], ["pop", 8.38, -10],
+  ["whoosh", 13.37, -9], ["tick", 14.88, -12], ["tick", 15.8, -12], ["tick", 18.22, -12], ["stamp", 18.82, -8],
+  ["whoosh", 22.42, -9], ["cash", 23.55, -8], ["pop", 25.63, -8],
+  ["whoosh", 28.47, -10], ["tick", 29.4, -12], ["tick", 30.06, -12], ["pop", 31.16, -10],
+  ["whoosh", 33.3, -9], ["pop", 35.03, -10],
+  ["ding", 41.1, -18]
+ ]
+}
