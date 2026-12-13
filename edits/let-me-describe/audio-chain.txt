@@ -1,0 +1,2 @@
+Audio chain (podcast style), then two-pass loudnorm to -14 LUFS, TP -1:
+highpass=f=80,lowpass=f=16000,afftdn=nr=16:nf=-58:tn=1,volume=14dB,equalizer=f=220:width_type=o:width=1.2:g=-3,equalizer=f=3300:width_type=o:width=1.3:g=3,treble=g=2.5:f=9500,deesser=i=0.35,acompressor=threshold=-22dB:ratio=3.2:attack=6:release=140:makeup=2dB,alimiter=limit=0.89
