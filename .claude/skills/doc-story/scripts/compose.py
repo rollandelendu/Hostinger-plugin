@@ -10,9 +10,9 @@ DUR = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=d
                            capture_output=True, text=True).stdout)
 N = int(DUR * FPS)
 
-def reader(path, ss=0.0):
+def reader(path, ss=0.0, cm=''):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                          '-vf', f'fps={FPS},scale={W}:{H}', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
+                          '-vf', f'fps={FPS},scale={W}:{H}{cm}', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
     def nxt():
         b = p.stdout.read(W * H * 3)
         return None if len(b) < W * H * 3 else np.frombuffer(b, np.uint8).reshape(H, W, 3)
@@ -80,9 +80,12 @@ CAP_Y = spec.get('caption_y', 1440)
 
 # ---- main loop ------------------------------------------------------------
 cuts = spec['cuts']
-cam_p, cam_next = reader(spec['cam'])
+CM = ':in_color_matrix=bt709:in_range=tv:out_range=pc'  # his footage is BT.709; keep it untouched
+cam_p, cam_next = reader(spec['cam'], cm=CM)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', OUT],
+                        '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
+                        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                        '-color_range', 'tv', OUT],
                        stdin=subprocess.PIPE)
 cur, cur_next, cur_proc = None, None, None
 for i in range(N):
@@ -97,7 +100,7 @@ for i in range(N):
     else:
         if cur is not cut:
             if cur_proc: cur_proc.kill()
-            cur = cut; cur_proc, cur_next = reader(cut['src'], cut.get('offset', 0.0))
+            cur = cut; cur_proc, cur_next = reader(cut['src'], cut.get('offset', 0.0), CM if cut['type'] == 'broll' else '')
         f = cur_next()
         if f is None: f = last
         last = f
