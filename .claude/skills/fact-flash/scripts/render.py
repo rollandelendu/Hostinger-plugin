@@ -9,7 +9,10 @@ SRC, TX, OUT = sys.argv[2], sys.argv[3], sys.argv[4]
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 _wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout.strip().split(',')
-W, H, FPS = int(_wh[0]), int(_wh[1]), 30   # 1080x1920 for reels; landscape works too (see block_center_x)
+W, H = int(_wh[0]), int(_wh[1])   # 1080x1920 for reels; landscape works too (see block_center_x)
+# keep his frame rate (a fixed 30 played 60 fps footage in slow motion)
+_r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout.strip()
+FPS_S = str(SPEC.get('fps', _r or '30')); _n, _, _d = FPS_S.partition('/'); FPS = float(_n) / float(_d or 1)
 DUR = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout)
 FS = SPEC.get('font_scale', 1.0)   # e.g. 0.75 on a 1080-high landscape frame
 FONTS = {
@@ -168,10 +171,12 @@ def apply_zoom(img, z):
     y0 = min(max(ZC[1] - h * ZC[1] / H, 0), H - h)
     return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
 
-dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-i', SRC, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
-                        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+# decode and encode as BT.709 so his grade comes out exactly as he made it
+dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf', f'fps={FPS_S},scale=in_color_matrix=bt709:in_range=tv:out_range=pc',
+                        '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', FPS_S, '-i', '-',
+                        '-i', SRC, '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+                        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 # optional "scrim": [y0, y1, strength] - darken a band (peak strength at the block centre) behind blocks
 SCRIM = SPEC.get('scrim')
