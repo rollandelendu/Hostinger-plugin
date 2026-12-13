@@ -12,8 +12,8 @@
   "God": "GUIDE",
   "Vintage": "Vinted"
  },
- "music": "music.wav",
- "music_db": -6,
+ "music": "score.wav",
+ "music_db": -2,
  "cash_words": [
   "$500,000"
  ],
