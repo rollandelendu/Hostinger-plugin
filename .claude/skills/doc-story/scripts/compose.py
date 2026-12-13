@@ -12,7 +12,7 @@ N = int(DUR * FPS)
 
 def reader(path, ss=0.0):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                          '-vf', f'scale={W}:{H}', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
+                          '-vf', f'fps={FPS},scale={W}:{H}', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
     def nxt():
         b = p.stdout.read(W * H * 3)
         return None if len(b) < W * H * 3 else np.frombuffer(b, np.uint8).reshape(H, W, 3)
