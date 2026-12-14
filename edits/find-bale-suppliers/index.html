@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IS;src:url(/home/user/Hostinger-plugin/brand-kit/fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:HW;src:url(/home/user/Hostinger-plugin/brand-kit/fonts/ShadowsIntoLight.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#scrim{position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(20,16,12,.55),rgba(20,16,12,.32) 55%,rgba(20,16,12,0));opacity:0}
+#save{position:absolute;left:0;right:0;top:120px;text-align:center}
+#save .t{font-family:IS;font-size:178px;line-height:.92;color:#F2ECE2;letter-spacing:-5px;-webkit-text-stroke:2.5px #F2ECE2;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+#save .t span{display:inline-block;opacity:0}
+#save .h{font-family:HW;font-size:76px;color:#fff;margin-top:14px;letter-spacing:1px;opacity:0;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+#bm{display:inline-block;margin-top:22px;opacity:0}
+#g{position:absolute;left:60px;top:100px;width:960px;background:#fff;border-radius:46px;padding:30px 34px 34px;box-shadow:0 24px 70px rgba(0,0,0,.4);opacity:0;transform-origin:50% 0}
+#logo{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:116px;letter-spacing:-4px;font-weight:400;line-height:1.1}
+#bar{margin-top:22px;background:#fff;border:2px solid #dfe1e5;border-radius:48px;box-shadow:0 4px 14px rgba(32,33,36,.18);overflow:hidden}
+#row{min-height:110px;padding-top:18px!important;padding-bottom:18px!important;display:flex;align-items:center;padding:0 34px;gap:22px}
+#txt{flex:1;font-size:50px;line-height:1.25;color:#202124;font-family:Arial,Helvetica,sans-serif}
+#txt .ph{color:#9aa0a6}
+#caret{display:inline-block;width:3px;height:48px;background:#1a73e8;vertical-align:-8px;margin-left:2px}
+#res{height:0;border-top:2px solid #eee;padding:0 34px}
+.sk{height:22px;border-radius:11px;background:#e8eaed;margin:26px 0}
+</style></head><body>
+<div id="scrim"></div>
+<div id="save"><div class="t"><span data-t="9.877">Save</span> <span data-t="10.157">this</span> <span data-t="10.397">video</span></div>
+<div class="h" data-t="11.297">so you don&rsquo;t forget it</div>
+<div id="bm"><svg width="130" height="150" viewBox="0 0 26 30"><path id="bmp" d="M4 3h18v24l-9-7-9 7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+<div id="g"><div id="logo"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>
+<div id="bar"><div id="row"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#9aa0a6" stroke-width="2.2"/><path d="M15 15l6 6" stroke="#9aa0a6" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div id="txt"></div>
+<svg width="40" height="40" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="13" rx="3.5" fill="#4285F4"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#34A853" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+<div id="res"><div class="sk" style="width:80%"></div><div class="sk" style="width:62%"></div><div class="sk" style="width:72%"></div></div></div></div>
+<script>
+const C=(x)=>Math.max(0,Math.min(1,x));
+const ease=t=>1-Math.pow(1-t,3);
+const back=t=>{t=C(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+// typing plan: [text, start, end]
+const P1=[["textile ",17.339,17.959],["recyclers ",18.039,18.799],["in ",19.239,19.399]];
+const PH=["[your city]",19.799,20.44];
+const LA=[["Los\u00a0",25.241,25.441],["Angeles, ",25.521,25.881],["California",25.901,26.461]];
+function typed(list,t){let s='';for(const[w,a,b]of list){if(t<a)break;const n=Math.ceil(w.length*C((t-a)/(b-a-0.02)));s+=w.slice(0,n);}return s}
+window.seek=function(t){
+ // SAVE
+ const sOn=t>=9.82&&t<12.75, sIn=C((t-9.82)/.2), sOut=C((t-12.5)/.25);
+ document.getElementById('scrim').style.opacity=t<14?(sIn*(1-sOut)):0;
+ const sv=document.getElementById('save'); sv.style.display=sOn?'block':'none'; sv.style.opacity=1-sOut;
+ for(const e of sv.querySelectorAll('[data-t]')){const k=C((t-(+e.dataset.t-0.04))/.16);e.style.opacity=k;e.style.transform=`translateY(${(1-ease(k))*24}px)`;}
+ const bm=document.getElementById('bm'); const bk=C((t-10.397)/.25); bm.style.opacity=C(bk*2); bm.style.transform=`scale(${.6+.4*back(bk)})`;
+ const fill=t>=11.057; const fk=C((t-11.057)/.18);
+ document.getElementById('bmp').setAttribute('fill',fill?'#fff':'none');
+ if(fill) bm.style.transform=`scale(${1+0.18*Math.sin(Math.PI*fk)})`;
+ // GOOGLE
+ const g=document.getElementById('g'); const gk=C((t-15.62)/.28), gOut=C((t-27.45)/.25);
+ g.style.display=(t>=15.6&&t<27.75)?'block':'none'; g.style.opacity=C(gk*1.6)*(1-gOut);
+ g.style.transform=`translateY(${-30*(1-ease(gk))-20*gOut}px) scale(${.85+.15*back(gk)})`;
+ let s=typed(P1,t), ph='';
+ if(t>=PH[1]) ph=PH[0].slice(0,Math.ceil(PH[0].length*C((t-PH[1])/(PH[2]-PH[1]))));
+ if(t>=24.70){ const del=C((t-24.70)/.32); ph=PH[0].slice(0,Math.round(PH[0].length*(1-del))); s+=typed(LA,t); }
+ const caretOn=(t<26.5)&&(Math.floor(t*2.2)%2==0||(t>17.3&&t<20.5)||(t>24.6&&t<26.5));
+ document.getElementById('txt').innerHTML=s+(ph?`<span class="ph">${ph}</span>`:'')+(caretOn?'<span id="caret"></span>':'');
+ // enter -> results skeleton
+ const rk=ease(C((t-26.55)/.35)); document.getElementById('res').style.height=(rk*170)+'px';
+ const pulse=C((t-26.55)/.25); document.getElementById('bar').style.transform=`scale(${1-0.03*Math.sin(Math.PI*pulse)})`;
+};
+seek(0);
+</script></body></html>
