@@ -32,8 +32,15 @@ Only change vs DgBSC: the DgI9 save beat (~+6s, so ~76s total).
 Left out on purpose (data): the broke / baby-on-the-way story (only in Dg5mb, which flopped at 6.5s avg
 watch), hooks that call out resellers, word-by-word kinetic captions, and a comment-word CTA.
 
-Notes: $12,900 replaces the original "$12,000" so it matches 43,000 lb × 30¢. "Every week" is the
-original's line; say it only if true.
+Note: $12,900 replaces the original "$12,000" so it matches 43,000 lb × 30¢.
+
+## Caption (copied from the Df24 + DgBSC caption format: no hashtags)
+
+I've sold 9M+ lbs of used clothing and done $500K in a single year. And I did all of that without spending a dime of my own money upfront. This is the exact playbook.
+
+If you comment "ACCESS" you'll get access to a more in-depth version of this.
+
+Save this so you have it when you're ready to make the move.
 
 ## What counts as holding (vs DgBSC)
 - 3-second skip: ≤ ~37%
