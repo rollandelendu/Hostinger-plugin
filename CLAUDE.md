@@ -122,6 +122,12 @@ HF_HUB_DISABLE_XET=1 ~/.cache/watch/whisperx-venv/bin/whisperx audio.wav \
   --vad_method silero --output_format json --output_dir out
 ```
 
+**Cutting talking heads (learned Dec 2026):** WhisperX word end times can land
+early (it marked "profit" 1.6 s before he finished saying it), so never cut on word
+timestamps alone. Snap each boundary to where the audio actually goes silent, then
+transcribe every kept segment on its own and check it word by word against the
+script before showing a cut.
+
 The user's editing style lives in the `rolland-edit-style` skill. Brand fonts are
 in `brand-kit/fonts/`.
 
