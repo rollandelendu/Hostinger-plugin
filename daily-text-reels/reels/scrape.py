@@ -3,7 +3,7 @@
 Auth to api.apify.com is injected by the cloud environment's proxy, so no key
 lives in this repo. Every run carries a spending cap (maxTotalChargeUsd).
 
-Data is kept in data/<platform>.json (committed), so the weekly refresh only
+Data is kept in data/<platform>.json (gitignored: public repo; persist via Drive), so the weekly refresh only
 asks Apify for posts newer than the newest one already stored.
 """
 from __future__ import annotations

@@ -53,6 +53,9 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - **This repo is public.** Never commit Rolland's insights, scraped posts or
   catalog data: keep them in Drive (Outliers doc) or local `work/`. Don't create
   `data/` here.
+- `data/` is now gitignored; `scrape.py` still says it commits there. Store the
+  scrape cache in Drive (a JSON file in Daily Text Reels) so the weekly
+  incremental refresh survives fresh containers.
 - Windsor 30-day reel pull done (75 reels); the summary is in Rolland's prompt
   for the next session, not in git.
 
