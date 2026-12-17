@@ -24,5 +24,13 @@
   },
   "enabledMcpjsonServers": [
     "samcart"
-  ]
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(python -m reels.run:*)",
+      "Bash(python -m reels.gapi whoami)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)"
+    ]
+  }
 }
