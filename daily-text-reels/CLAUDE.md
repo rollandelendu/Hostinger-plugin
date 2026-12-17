@@ -21,8 +21,9 @@ to his Google Drive. The daily procedure is in `RUN.md`.
   Exact Words are read only.
 - No TikTok drafts, no Upload-Post (ignore those lines in Settings). No
   Higgsfield or any cloud video service: all editing is local ffmpeg.
-- Windsor write actions only in AUTO-POST mode, never anything else
-  (no comments, no deletes).
+- Publishing goes through Meta's Graph API (`reels/meta.py`, token in
+  META_ACCESS_TOKEN), only in AUTO-POST mode. Nothing else is ever written to
+  Instagram: no comments, no deletes, no edits. Windsor is read-only here.
 
 ## Say it the way he says it now (beats every other doc)
 - "Textile recyclers", "sorters", "collectors", "exporters" -> **used clothing
@@ -61,7 +62,10 @@ to his Google Drive. The daily procedure is in `RUN.md`.
 ## Sound
 - SAVE mode: silent audio track; the doc names a sound trending *now* (with the
   date checked) + two backups; Rolland adds it in the app.
-- AUTO-POST mode: mix a track he has rights to, from Daily Text Reels > Reel
-  Music (record source + license, rotate). Empty folder -> save, tell him, never
-  post silent.
+- AUTO-POST mode (Rolland's decision, 2026-12-17): attach a trending sound
+  from Instagram's own library through Meta's Audio API (`python -m reels.run
+  audio` lists what's trending and authorized for third-party use). The MP4
+  stays silent; Instagram attaches the licensed sound. Pick one that fits the
+  reel's mood, not one used in the last 3 Log lines. No sound picked ->
+  don't post, save and tell him. Never post silent.
 - Never download a trending/commercial song and burn it in.

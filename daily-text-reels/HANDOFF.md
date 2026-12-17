@@ -92,3 +92,16 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 2. After the Apify reset (Dec 26): TikTok study, trial vs regular split, check
    the remaining on-screen hooks listed in the Outliers doc's TO DO.
 3. Public host for AUTO-POST still needs his approval.
+
+## Session 3b: real auto-post with trending audio (Rolland chose option 2)
+- Windsor's create_video_post has no audio option (re-checked 2026-12-17).
+- Built `reels/meta.py` on Meta's Instagram Audio API + resumable upload:
+  trending library music, `audio_configuration` on the REELS container, MP4
+  bytes to rupload.facebook.com (no public host needed), publish. Commands:
+  `python -m reels.run audio [query]`, `post PLAN` (gated: live Settings must
+  say AUTO-POST, not test, not silent, already delivered). See POSTING.md.
+- Allowed hosts added: graph.facebook.com, rupload.facebook.com,
+  developers.facebook.com.
+- Waiting on Rolland: Meta app + system-user token saved as META_ACCESS_TOKEN
+  (steps in POSTING.md). Then: audio list, one approved real post, then the
+  scheduled task.

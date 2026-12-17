@@ -8,6 +8,8 @@ between them (see RUN.md).
   python -m reels.run render PLAN     render the MP4 + check frames
   python -m reels.run deliver PLAN [--test]   upload (size-verified), reel doc, Log line
   python -m reels.run post-preview PLAN       show exactly what AUTO-POST would send (sends nothing)
+  python -m reels.run audio [QUERY]           trending Instagram library music (Meta Audio API)
+  python -m reels.run post PLAN               AUTO-POST only: publish the delivered reel with its sound
 """
 from __future__ import annotations
 
@@ -314,6 +316,10 @@ def reel_doc_text(plan, video, status) -> str:
              f"Size: {video['verified_bytes']:,} bytes (matches the local file)", "",
              f"SOUND TO ADD (trending check done {s.get('checked')}): {snd(s)}",
              ]
+    ia = plan.get("ig_audio")
+    if ia and status and status.get("post_mode") == "AUTO-POST":
+        lines[-1] = (f"SOUND (attached by auto-post from Instagram's trending library, checked {ia.get('checked')}): "
+                     f"{ia.get('title')} - {ia.get('artist')} (audio id {ia.get('audio_id')})")
     if s.get("note"):
         lines.append(f"Note: {s['note']}")
     for i, x in enumerate(b[:2], 1):
@@ -382,19 +388,92 @@ def cmd_deliver(a):
     print(json.dumps(report, indent=1, ensure_ascii=False))
 
 
+def _post_audio(plan) -> dict | None:
+    a = plan.get("ig_audio")
+    if not a or not a.get("audio_id"):
+        return None
+    return {"audio_id": str(a["audio_id"]), "audio_volume": int(a.get("audio_volume", 100)),
+            "video_volume": int(a.get("video_volume", 1))}
+
+
+def _post_payload(plan) -> dict:
+    return {"api": "Meta Graph API (Facebook Login), not Windsor",
+            "ig_user": "17841445679824324",
+            "1_create_container": {"media_type": "REELS", "upload_type": "resumable",
+                                   "caption": plan["caption"], "share_to_feed": True, "thumb_offset": 500,
+                                   "audio_configuration": _post_audio(plan),
+                                   "trial_params": {"graduation_strategy": plan["trial"]} if plan.get("trial") else None},
+            "2_upload": "the MP4 bytes straight to rupload.facebook.com (no public copy anywhere)",
+            "3_wait": "container status_code FINISHED",
+            "4_publish": "media_publish creation_id=<container>",
+            "sound": plan.get("ig_audio")}
+
+
 def cmd_post_preview(a):
-    """What AUTO-POST would send to Windsor's instagram create_video_post. Sends nothing."""
+    """What AUTO-POST would send. Sends nothing."""
     plan = load_plan(a.plan)
-    payload = {"connector": "instagram", "action": "create_video_post",
-               "account": "17841445679824324",
-               "params": {"video_url": "<temporary public copy of the MP4 (approved host), deleted after posting>",
-                          "caption": plan["caption"], "share_to_feed": True,
-                          "thumb_offset": 500}}
-    if plan.get("trial"):
-        payload["params"]["trial_params"] = {"graduation_strategy": "MANUAL"}
-    print(json.dumps(payload, indent=1, ensure_ascii=False))
-    print("\nNOT SENT. Audio in AUTO-POST mode comes from a licensed track in Daily Text Reels > Reel Music, "
-          "mixed in at render time; Windsor cannot attach an Instagram library sound.")
+    print(json.dumps(_post_payload(plan), indent=1, ensure_ascii=False))
+    if not _post_audio(plan):
+        print("\nWARNING: no ig_audio in the plan; AUTO-POST refuses to post a silent reel.")
+    print("\nNOT SENT.")
+
+
+def cmd_post(a):
+    """Publish today's delivered reel to Instagram with its library sound. Only in AUTO-POST mode."""
+    from . import meta
+    plan = load_plan(a.plan)
+    if plan.get("test"):
+        raise SystemExit("test reel: never published")
+    g = google()
+    live = settings_from(g.doc_text(DOCS["settings"]))      # re-read right before posting
+    if not live["auto_post"]:
+        raise SystemExit(f"POST MODE is '{live['POST MODE']}', not AUTO-POST: not posting (saved only)")
+    if live["paused"]:
+        raise SystemExit("paused in Settings: not posting")
+    audio = _post_audio(plan)
+    if not audio:
+        raise SystemExit("no ig_audio in the plan: never post silent")
+    d = WORK / plan.get("date", today())
+    rep_path = d / "report.json"
+    report = json.loads(rep_path.read_text()) if rep_path.exists() else {}
+    if not report.get("saved"):
+        raise SystemExit("deliver first: the reel must be saved and size-verified in Drive before posting")
+    if report.get("posted"):
+        raise SystemExit(f"already posted: {report.get('post_link')}")
+    mp4 = d / (out_name(plan) + ".mp4")
+    errs = lint(plan, None)
+    if errs:
+        raise SystemExit("lint failed:\n" + "\n".join(errs))
+    try:
+        m = meta.post_reel(mp4, plan["caption"], audio, trial=plan.get("trial"))
+    except Exception as e:
+        runlog("post_failed", error=str(e))
+        report.setdefault("errors", []).append(f"post failed: {e}")
+        rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+        raise SystemExit(f"post failed (reel stays saved in Drive): {e}")
+    link = m.get("permalink") or f"media {m.get('id')}"
+    report.update(posted=True, post_link=link, media_id=m.get("id"))
+    runlog("posted", media=m.get("id"), link=link, audio=plan.get("ig_audio"))
+    line = report.get("log_line")
+    if line:
+        prefix = line.rsplit(" | ", 1)[0]
+        try:
+            if not g.doc_replace_line(DOCS["log"], prefix, prefix + f" | posted {link}"):
+                report.setdefault("errors", []).append("log line not found to mark posted")
+        except Exception as e:
+            report.setdefault("errors", []).append(f"log update failed: {e}")
+    rep_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    print(json.dumps(report, indent=1, ensure_ascii=False))
+
+
+def cmd_audio(a):
+    """Trending (or searched) Instagram library music this account can attach."""
+    from . import meta
+    rows = meta.trending_audio("music", a.query or None)
+    for r in rows[:a.n]:
+        print(json.dumps({k: r.get(k) for k in ("audio_id", "title", "display_artist", "duration_in_ms",
+                                                 "is_ads_eligible", "on_platform_audio_preview_link")},
+                         ensure_ascii=False))
 
 
 def main():
@@ -408,10 +487,13 @@ def main():
     p = sub.add_parser("deliver"); p.add_argument("plan"); p.add_argument("--test", action="store_true")
     p.add_argument("--force", action="store_true"); p.add_argument("--allow-lint", action="store_true")
     p = sub.add_parser("post-preview"); p.add_argument("plan")
+    p = sub.add_parser("post"); p.add_argument("plan")
+    p = sub.add_parser("audio"); p.add_argument("query", nargs="?"); p.add_argument("-n", type=int, default=15)
     a = ap.parse_args()
     try:
         {"prep": cmd_prep, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
-         "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview}[a.cmd](a)
+         "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview,
+         "post": cmd_post, "audio": cmd_audio}[a.cmd](a)
     except SystemExit:
         raise
     except Exception as e:

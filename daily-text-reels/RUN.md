@@ -35,7 +35,11 @@ to the plan and `--test` to deliver: no Log line, no posting.
      talking: avoid for B-roll reels.
 5. **Find the moment.** `python -m reels.run frames CODE`; read the contact sheet;
    choose a steady, on-topic stretch; set `start`.
-6. **Sound.** SAVE mode: search what's trending on Instagram Reels this week
+6. **Sound.** AUTO-POST mode: `python -m reels.run audio` (trending, no query)
+   or `python -m reels.run audio "keyword"`; pick one that fits and add it to the
+   plan as `"ig_audio": {"audio_id": "...", "title": "...", "artist": "...",
+   "checked": "YYYY-MM-DD", "audio_volume": 100}`. Also fill `sound` with the same
+   track for the reel doc. SAVE mode: search what's trending on Instagram Reels this week
    (web search; note the date checked), favor sounds like the outliers' sounds,
    give one pick + two backups (business accounts can't use every song). If you
    can't confirm it's trending now, say so in `note`.
@@ -56,5 +60,10 @@ to the plan and `--test` to deliver: no Log line, no posting.
    footage, blur, or footage that doesn't match. Re-render until clean.
 9. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
    (size-verified), creates the reel doc, appends the Log line.
-10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md). Otherwise skip.
+10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md):
+   `python -m reels.run post work/<date>/plan.json`. It re-reads Settings,
+   refuses test reels, silent reels and reels not yet saved to Drive, uploads
+   the MP4 straight to Meta with the sound attached, publishes, and marks the
+   Log line "posted <link>". If it fails, the reel stays saved: say so first in
+   the notification. Otherwise skip.
 11. **Notify** Rolland: hook, sound to add, saved or posted, links. Failures first.
