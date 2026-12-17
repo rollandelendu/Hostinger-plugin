@@ -115,3 +115,10 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   (Don Toliver "VOGUE" isn't; "MSG (feat. SZA)" is).
 - Nothing posted. POST MODE still SAVE. Waiting on Rolland: OK for the first
   post, and trial (SS_PERFORMANCE) vs regular for auto-posts.
+- 2026-12-17 22:32 UTC: FIRST REAL POST, one-time exception approved by
+  Rolland in chat while POST MODE stayed SAVE: today's BAGS-02 reel as a trial
+  (SS_PERFORMANCE) with "MSG (feat. SZA)" - Don Toliver, via resumable upload
+  + audio_configuration. Meta accepted it: https://www.instagram.com/reel/DhEQg8BhwF2/
+  Log line marked posted. The API can't read back trial_params or the audio,
+  so Rolland checks both in the app. Still open: trial vs regular for
+  auto-posts, and POST MODE (his call).
