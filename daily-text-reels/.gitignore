@@ -1,0 +1,5 @@
+.env
+work/
+logs/
+__pycache__/
+*.part

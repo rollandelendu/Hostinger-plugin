@@ -1,0 +1,67 @@
+# Daily Text Reels: Rolland's rules (never change)
+
+Rolland Elendu (@rollandelendu) teaches people how to wholesale used clothing.
+This project makes one B-roll + on-screen-text reel every morning and saves it
+to his Google Drive. The daily procedure is in `RUN.md`.
+
+## Hard rules
+- Never rename, move, edit or delete his original footage. Work on local copies.
+- Never publish unless the Settings doc says exactly `POST MODE (SAVE / AUTO-POST): AUTO-POST`.
+  Missing, blank or unclear = save only. Never publish a test reel.
+- Never put a password, token or API key in a doc, log, script, commit or message.
+  Google credentials live in environment variables (GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN) or a local `.env` that git ignores.
+- A link is not a delivery. A run counts as done only when the MP4 is in the
+  Daily Text Reels folder and Drive's size equals the local file size
+  (`deliver` checks this).
+- Never invent a number, result or story about Rolland. Every number comes
+  from the Knowledge Base. Lines tagged [CONFIRM]: skip them or use the most
+  conservative figure.
+- Don't touch Reel Lab or Carousel Lab files. Knowledge Base, Voice Notes and
+  Exact Words are read only.
+- No TikTok drafts, no Upload-Post (ignore those lines in Settings). No
+  Higgsfield or any cloud video service: all editing is local ffmpeg.
+- Windsor write actions only in AUTO-POST mode, never anything else
+  (no comments, no deletes).
+
+## Say it the way he says it now (beats every other doc)
+- "Textile recyclers", "sorters", "collectors", "exporters" -> **used clothing
+  wholesalers**. Read the sentence after swapping: suppliers are thrift stores
+  and nonprofits; buyers are used clothing wholesalers. If an old line used
+  "collector" for the supplier, rewrite so the deal still makes sense.
+- Revenue is "generated", never "made" ("I generated $500,000 in a single
+  year" is gross, not profit).
+- Credentials and mixed rags are "types of loads", never "grades".
+- Vary numbers. Never present a profit as fixed, guaranteed, a cap or a floor.
+- Remake the angle, not the text. Never repost an old video word for word,
+  never stitch old transcripts together.
+- The enemy is reselling: hours in Goodwill bins for thin margins. Beginners
+  think thrifting is the way in; resellers think their listing is the problem.
+  Reselling itself is the problem.
+- Name a real place/platform in the first few words: Goodwill bins, eBay,
+  Depop, Vinted or Poshmark.
+- Hooks for templates 1 and 3 use his four-step hook (`four-step-hook` skill):
+  one person's frustration, what it costs, a new angle that breaks the belief,
+  a specific promise. Check: full context, one person, stakes, new angle,
+  specific promise, true proof. Never the "work harder isn't the answer" angle.
+  Never repeat a hook already in the Log.
+
+## Reel format
+- 7-15 s (words x 0.3 + 3), 1080x1920, 30 fps, H.264. 25-45 words, one block of
+  text the whole time over muted B-roll, between 14% from top and 35% from bottom.
+- Max two emojis on screen, from 💰 💡 📞.
+- Styles alternate: **box** (black on white rounded boxes, 46px, top at 17%) /
+  **outline** (white, black outline, 52px). TikTok Sans, Montserrat fallback.
+- Templates (never the same twice in a row; ~3 of 4 reels lean on what the
+  Outliers doc shows works, the 4th tests something new):
+  hook+proof, title+facts, realization story, formula+math, deal breakdown.
+- Caption: 3-6 short lines expanding the idea, ending with CURRENT CTA from
+  Settings. No hashtags. No emojis except 📅. Number points "1-", "2-".
+
+## Sound
+- SAVE mode: silent audio track; the doc names a sound trending *now* (with the
+  date checked) + two backups; Rolland adds it in the app.
+- AUTO-POST mode: mix a track he has rights to, from Daily Text Reels > Reel
+  Music (record source + license, rotate). Empty folder -> save, tell him, never
+  post silent.
+- Never download a trending/commercial song and burn it in.

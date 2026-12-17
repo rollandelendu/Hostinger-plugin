@@ -1,0 +1,422 @@
+"""Daily Text Reels: the mechanical steps. Claude makes the judgment calls
+between them (see RUN.md).
+
+  python -m reels.run prep            read docs, settings, log, catalog; decide style; find new clips
+  python -m reels.run frames ID|CODE  cache a clip and make a contact sheet to choose a moment
+  python -m reels.run catalog-add "CODE | id | folder | what | best for"
+  python -m reels.run lint PLAN       check the copy against the rules
+  python -m reels.run render PLAN     render the MP4 + check frames
+  python -m reels.run deliver PLAN [--test]   upload (size-verified), reel doc, Log line
+  python -m reels.run post-preview PLAN       show exactly what AUTO-POST would send (sends nothing)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import cache, config, render
+from .config import DOCS, FOLDERS, WORK, LOGS
+
+TZ = ZoneInfo("America/Chicago")
+
+
+def today() -> str:
+    return dt.datetime.now(TZ).date().isoformat()
+
+
+def runlog(event: str, **kw):
+    LOGS.mkdir(exist_ok=True)
+    rec = {"ts": dt.datetime.now(TZ).isoformat(timespec="seconds"), "event": event, **kw}
+    with open(LOGS / f"{today()[:7]}.jsonl", "a") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def state() -> dict:
+    return json.loads(config.STATE_FILE.read_text()) if config.STATE_FILE.exists() else {}
+
+
+def save_state(s: dict):
+    config.STATE_FILE.write_text(json.dumps(s, indent=1))
+
+
+def google():
+    from .gapi import Google
+    return Google()
+
+
+# ------------------------------------------------------------------ parsing
+def settings_from(text: str) -> dict:
+    s = {"raw": text}
+    for key in ("PAUSE", "POST MODE", "CURRENT CTA", "REELS PER DAY"):
+        m = re.search(rf"^{re.escape(key)}[^:\n]*:[ \t]*(.*)$", text, re.M | re.I)
+        s[key] = m.group(1).strip() if m else None
+    m = re.search(r"NOTES FOR THE RUN[^\n]*\n(.*)", text, re.S | re.I)
+    s["NOTES"] = m.group(1).strip() if m else ""
+    pm = (s["POST MODE"] or "").strip().upper()
+    s["auto_post"] = pm == "AUTO-POST"          # anything else (missing, blank, unclear) = save only
+    s["paused"] = (s["PAUSE"] or "").strip().upper().startswith("Y")
+    return s
+
+
+def log_rows(text: str) -> list[dict]:
+    rows = []
+    for line in text.splitlines():
+        parts = [p.strip().replace("\\_", "_") for p in line.split(" | ")]
+        if len(parts) >= 6 and re.match(r"\d{4}-\d{2}-\d{2}$", parts[0]):
+            new = len(parts) >= 10
+            rows.append({"date": parts[0], "style": parts[1], "template": parts[2],
+                         "clip_id": parts[3], "clip_code": parts[4], "hook": parts[5],
+                         "video": parts[6] if len(parts) > 6 else "",
+                         "outlier": parts[7] if new else "", "sound": parts[8] if new else "",
+                         "post": parts[9] if new else (parts[7] if len(parts) > 7 else ""),
+                         "new_format": new})
+    return rows
+
+
+def catalog_rows(text: str) -> list[dict]:
+    rows = []
+    for line in text.splitlines():
+        parts = [p.strip().replace("\\_", "_") for p in line.split(" | ")]
+        if len(parts) >= 5 and re.match(r"^[A-Z0-9][A-Z0-9-]*\d+$", parts[0].split()[-1] if parts[0] else ""):
+            code = parts[0]
+            skip = code.upper().startswith("SKIP") or "DON'T USE" in line.upper() or "DONT USE" in line.upper()
+            rows.append({"code": code, "id": parts[1], "folder": parts[2], "what": parts[3],
+                         "best_for": " | ".join(parts[4:]), "skip": skip})
+    return rows
+
+
+def split_copy(doc_text: str) -> tuple[str, str]:
+    m1 = re.search(r"ROLLAND'S COPY[^\n]*\n(.*?)\nAS WRITTEN BY THE RUN", doc_text, re.S)
+    m2 = re.search(r"AS WRITTEN BY THE RUN[^\n]*\n(.*?)\n(?:DETAILS|TEMPLATE:)", doc_text, re.S)
+    return (m1.group(1).strip() if m1 else ""), (m2.group(1).strip() if m2 else "")
+
+
+# ------------------------------------------------------------------ prep
+def cmd_prep(a):
+    g = google()
+    d = WORK / today()
+    ctx = d / "context"
+    ctx.mkdir(parents=True, exist_ok=True)
+    st = state()
+    docs = dict(DOCS)
+    if st.get("outliers_doc"):
+        docs["outliers"] = st["outliers_doc"]
+    texts = {}
+    for name, did in docs.items():
+        try:
+            texts[name] = g.doc_text(did)
+            (ctx / f"{name}.txt").write_text(texts[name])
+        except Exception as e:
+            texts[name] = ""
+            print(f"WARNING: could not read {name}: {e}")
+    s = settings_from(texts["settings"])
+    logs = log_rows(texts["log"])
+    cat = catalog_rows(texts["catalog"])
+    out = {"date": today(), "paused": s["paused"], "post_mode": "AUTO-POST" if s["auto_post"] else "SAVE",
+           "post_mode_raw": s["POST MODE"], "cta": s["CURRENT CTA"], "notes": s["NOTES"]}
+
+    done_today = [r for r in logs if r["date"] == today() and r["new_format"] and "test" not in r["post"].lower()]
+    out["already_done_today"] = bool(done_today)
+
+    real = [r for r in logs if r["new_format"]] or logs
+    last = real[-1] if real else None
+    out["last_style"] = last["style"] if last else None
+    out["style_today"] = "outline" if (last and last["style"].lower().startswith("box")) else "box"
+    out["last_template"] = last["template"] if last else None
+    out["last_clip_id"] = logs[-1]["clip_id"] if logs else None
+    uses = {}
+    for r in logs:
+        uses[r["clip_id"]] = uses.get(r["clip_id"], 0) + 1
+    out["recent_hooks"] = [r["hook"] for r in logs]
+    usable = [dict(c, uses=uses.get(c["id"], 0)) for c in cat if not c["skip"] and c["id"] != out["last_clip_id"]]
+    out["usable_clips"] = len(usable)
+    (d / "catalog_usable.json").write_text(json.dumps(usable, indent=1, ensure_ascii=False))
+
+    # new clips not in the catalog (Memes never used)
+    known = {c["id"] for c in cat}
+    vids = g.walk_videos(FOLDERS["brolls"], "B-Rolls", skip_ids={FOLDERS["memes"]})
+    new = [{"id": v["id"], "name": v["name"], "folder": v["folder"].replace("B-Rolls/", ""),
+            "mb": round(int(v.get("size", 0)) / 1e6, 1)} for v in vids if v["id"] not in known]
+    out["new_clips"] = new
+    out["big_clips_over_100mb"] = [{"id": v["id"], "name": v["name"], "mb": round(int(v.get("size", 0)) / 1e6)}
+                                   for v in vids if int(v.get("size", 0)) > 100e6]
+    (d / "all_clips.json").write_text(json.dumps(vids, indent=1))
+
+    # learn from Rolland's edits: reel docs changed in the last 7 days
+    since = (dt.datetime.utcnow() - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    edits = []
+    for f in g.list_children(FOLDERS["daily"], f"mimeType = 'application/vnd.google-apps.document' and modifiedTime > '{since}' and name contains 'Text Reel -'"):
+        try:
+            mine, run = split_copy(g.doc_text(f["id"]))
+        except Exception:
+            continue
+        if mine and run and mine.strip() != run.strip():
+            edits.append({"doc": f["name"], "rolland": mine, "run": run})
+    out["rolland_edits"] = edits
+    (d / "status.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    runlog("prep", **{k: v for k, v in out.items() if k not in ("recent_hooks", "new_clips", "big_clips_over_100mb", "notes")},
+           new_clips=len(new))
+    print(json.dumps({k: v for k, v in out.items() if k != "recent_hooks"}, indent=1, ensure_ascii=False))
+    print(f"\ncontext docs in {ctx}")
+
+
+# ------------------------------------------------------------------ frames
+def resolve_clip(g, ref: str) -> tuple[str, str]:
+    if re.match(r"^[A-Za-z0-9_-]{20,}$", ref) and not re.match(r"^[A-Z]+-\d+$", ref):
+        return ref, ref
+    cat = catalog_rows(g.doc_text(DOCS["catalog"]))
+    for c in cat:
+        if c["code"].upper() == ref.upper():
+            return c["id"], c["code"]
+    raise SystemExit(f"clip {ref} not in catalog")
+
+
+def cmd_frames(a):
+    g = google()
+    fid, code = resolve_clip(g, a.clip)
+    path = cache.get_clip(g, fid)
+    info = render.probe(str(path))
+    v = next(s for s in info["streams"] if s["codec_type"] == "video")
+    dur = float(info["format"]["duration"])
+    rot = 0
+    for sd in v.get("side_data_list", []) or []:
+        rot = int(sd.get("rotation", 0) or 0)
+    outdir = WORK / today() / "frames" / code
+    outdir.mkdir(parents=True, exist_ok=True)
+    n = 12
+    step = dur / n
+    sheet = outdir / "contact.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vf",
+                    f"fps=1/{step:.3f},scale=270:-2,drawtext=text='%{{pts\\:hms}}':x=6:y=6:fontsize=20:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x2",
+                    "-frames:v", "1", str(sheet)], check=True)
+    res = {"code": code, "id": fid, "local": str(path), "bytes": path.stat().st_size,
+           "duration": round(dur, 2), "w": v["width"], "h": v["height"], "rotation": rot,
+           "contact_sheet": str(sheet), "seconds_per_tile": round(step, 2)}
+    print(json.dumps(res, indent=1))
+
+
+def cmd_catalog_add(a):
+    g = google()
+    line = a.line.strip()
+    if len(line.split(" | ")) < 5:
+        raise SystemExit("format: CODE | Drive file id | folder | what's in it | best for")
+    g.doc_append(DOCS["catalog"], "\n" + line + "\n")
+    runlog("catalog_add", line=line)
+    print("added:", line)
+
+
+# ------------------------------------------------------------------ lint
+def lint(plan: dict, status: dict | None = None) -> list[str]:
+    errs = []
+    text = plan["text"]
+    alltext = text + "\n" + plan.get("caption", "")
+    for pat, why in config.BANNED:
+        for m in re.finditer(pat, alltext, re.I):
+            errs.append(f"banned wording '{m.group()}': {why}")
+    words = render.word_count(text)
+    if not 25 <= words <= 45:
+        errs.append(f"on-screen text is {words} words (needs 25-45)")
+    emojis = render.EMOJI_RE.findall(text)
+    if len(emojis) > 2:
+        errs.append(f"{len(emojis)} emojis on screen (max 2)")
+    bad = [e for e in emojis if e.strip("\ufe0f") not in config.ALLOWED_EMOJI]
+    if bad:
+        errs.append(f"emoji not in Rolland's set: {bad}")
+    first = " ".join(re.sub(r"[^\w$ ]", " ", text.lower()).split()[:12])
+    if not any(p in first for p in config.PLACES):
+        errs.append("no real place/platform (Goodwill bins, eBay, Depop, Vinted, Poshmark) in the first words")
+    if plan.get("template") not in config.TEMPLATES:
+        errs.append(f"template must be one of {config.TEMPLATES}")
+    if plan.get("style") not in config.STYLES:
+        errs.append("style must be box or outline")
+    cap = plan.get("caption", "")
+    if "#" in cap:
+        errs.append("caption has a hashtag")
+    cap_emoji = [e for e in render.EMOJI_RE.findall(cap) if e not in ("📅", "🗓", "🗓️")]
+    if cap_emoji:
+        errs.append(f"caption emojis other than the calendar: {cap_emoji}")
+    cap_lines = [l for l in cap.splitlines() if l.strip()]
+    if not 3 <= len(cap_lines) <= 7:
+        errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA)")
+    if status:
+        if status.get("cta") and status["cta"].strip('"“” ').lower() not in cap.lower().replace('"', "").replace("“", "").replace("”", ""):
+            errs.append(f"caption doesn't end with the CURRENT CTA ({status['cta']})")
+        if plan.get("template") == status.get("last_template"):
+            errs.append("same template as the last reel")
+        norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
+        if any(norm(plan.get("hook", "")) == norm(h) for h in status.get("recent_hooks", [])):
+            errs.append("hook already in the Log")
+        if plan.get("clip_id") and plan.get("clip_id") == status.get("last_clip_id"):
+            errs.append("same clip as the last reel")
+        if plan.get("style") != status.get("style_today"):
+            errs.append(f"style should be {status.get('style_today')} today (alternates)")
+    want = render.reel_length(words)
+    if plan.get("duration") and abs(plan["duration"] - want) > 0.05:
+        errs.append(f"length should be {want}s (words x 0.3 + 3, 7-15)")
+    return errs
+
+
+def load_plan(p) -> dict:
+    return json.loads(Path(p).read_text())
+
+
+def status_today():
+    p = WORK / today() / "status.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def cmd_lint(a):
+    errs = lint(load_plan(a.plan), status_today())
+    print("\n".join(errs) if errs else "lint: clean")
+    sys.exit(1 if errs else 0)
+
+
+# ------------------------------------------------------------------ render
+def out_name(plan) -> str:
+    topic = re.sub(r"[^\w\s-]", "", plan["topic"]).strip()[:60]
+    name = f"{plan.get('date', today())} - Text Reel - {topic}"
+    return name + (" (TEST)" if plan.get("test") else "")
+
+
+def cmd_render(a):
+    g = google()
+    plan = load_plan(a.plan)
+    path = cache.get_clip(g, plan["clip_id"])
+    d = WORK / plan.get("date", today())
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / (out_name(plan) + ".mp4")
+    dur = plan.get("duration") or render.reel_length(render.word_count(plan["text"]))
+    res = render.render(str(path), plan["text"], plan["style"], str(out), float(plan.get("start", 0)),
+                        dur, plan.get("music_local"))
+    res["frames"] = render.frames(str(out), str(d / "check"))
+    res["out"] = str(out)
+    res["source_bytes"] = path.stat().st_size
+    runlog("render", out=str(out), **{k: res[k] for k in ("duration", "bytes", "safe", "font_px", "style")})
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+
+
+# ------------------------------------------------------------------ deliver
+def reel_doc_text(plan, video, status) -> str:
+    s = plan["sound"]
+    b = plan.get("sound_backups", [])
+    def snd(x):
+        return f"{x.get('name')} - {x.get('artist')} - {x.get('link') or 'no link'}"
+    lines = [out_name(plan), "",
+             f"VIDEO IN DRIVE: {video['webViewLink']}",
+             f"Size: {video['verified_bytes']:,} bytes (matches the local file)", "",
+             f"SOUND TO ADD (trending check done {s.get('checked')}): {snd(s)}",
+             ]
+    if s.get("note"):
+        lines.append(f"Note: {s['note']}")
+    for i, x in enumerate(b[:2], 1):
+        lines.append(f"Backup {i}: {snd(x)}")
+    lines += ["", "POSTING STEPS",
+              "Instagram: 1- Download the MP4 from the link above to your phone. 2- Instagram > + > Reel > pick the video. "
+              "3- Tap the music note, search the sound above (use a backup if your account can't use it), set its volume, and keep the clip's own audio at 0 (it's silent). "
+              "4- Paste the caption below. 5- Post as a trial reel first if you're testing, then as a regular reel.",
+              "TikTok: 1- Download the MP4. 2- TikTok > + > Upload > pick the video. 3- Add sound > search the sound above. "
+              "4- Paste the caption below. 5- Post.", "",
+              "CAPTION", plan["caption"], "",
+              "ROLLAND'S COPY (edit here)", plan["text"], "",
+              "AS WRITTEN BY THE RUN (don't edit)", plan["text"], "",
+              "DETAILS",
+              f"Template: {plan['template']}", f"Style: {plan['style']}",
+              f"Clip: {plan['clip_code']} ({plan['clip_id']})",
+              f"Start: {plan.get('start', 0)}s   Length: {plan.get('duration')}s",
+              f"Based on: {plan.get('outlier') or 'test'}",
+              f"Post mode at run time: {status.get('post_mode') if status else 'unknown'}"]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_deliver(a):
+    g = google()
+    plan = load_plan(a.plan)
+    plan["test"] = plan.get("test") or a.test
+    status = status_today() or {}
+    if status.get("already_done_today") and not plan["test"] and not a.force:
+        raise SystemExit("today's reel is already in the Log; not making a second one (use --force if Rolland asked)")
+    errs = lint(plan, None)
+    if errs and not a.allow_lint:
+        raise SystemExit("lint failed:\n" + "\n".join(errs))
+    d = WORK / plan.get("date", today())
+    mp4 = d / (out_name(plan) + ".mp4")
+    if not mp4.exists():
+        raise SystemExit(f"render first: {mp4} missing")
+    report = {"hook": plan["hook"], "sound": plan["sound"], "saved": False, "posted": False, "errors": []}
+    try:
+        video = g.upload_verified(mp4, FOLDERS["daily"], mp4.name)
+        report.update(saved=True, video_link=video["webViewLink"], video_id=video["id"], bytes=video["verified_bytes"])
+        runlog("upload", file=video["id"], bytes=video["verified_bytes"], test=plan["test"])
+    except Exception as e:
+        report["errors"].append(f"upload failed: {e}")
+        runlog("upload_failed", error=str(e))
+        print(json.dumps(report, indent=1, ensure_ascii=False))
+        sys.exit(1)
+    try:
+        doc = g.doc_create(out_name(plan), FOLDERS["daily"], reel_doc_text(plan, video, status))
+        report["doc_link"] = doc.get("webViewLink") or f"https://docs.google.com/document/d/{doc['id']}/edit"
+    except Exception as e:
+        report["errors"].append(f"reel doc failed: {e}")
+    sound = f"{plan['sound'].get('name')} - {plan['sound'].get('artist')}"
+    post_status = "TEST, not logged" if plan["test"] else ("saved" if not plan.get("post_link") else f"posted {plan['post_link']}")
+    line = " | ".join([plan.get("date", today()), plan["style"], plan["template"], plan["clip_id"], plan["clip_code"],
+                       plan["hook"].replace("\n", " "), video["webViewLink"], plan.get("outlier") or "test",
+                       sound, post_status])
+    report["log_line"] = line
+    if not plan["test"]:
+        try:
+            g.doc_append(DOCS["log"], "\n" + line + "\n")
+            report["logged"] = True
+        except Exception as e:
+            report["errors"].append(f"log append failed: {e}")
+    runlog("deliver", **{k: v for k, v in report.items() if k != "sound"})
+    (d / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    print(json.dumps(report, indent=1, ensure_ascii=False))
+
+
+def cmd_post_preview(a):
+    """What AUTO-POST would send to Windsor's instagram create_video_post. Sends nothing."""
+    plan = load_plan(a.plan)
+    payload = {"connector": "instagram", "action": "create_video_post",
+               "account": "17841445679824324",
+               "params": {"video_url": "<temporary public copy of the MP4 (approved host), deleted after posting>",
+                          "caption": plan["caption"], "share_to_feed": True,
+                          "thumb_offset": 500}}
+    if plan.get("trial"):
+        payload["params"]["trial_params"] = {"graduation_strategy": "MANUAL"}
+    print(json.dumps(payload, indent=1, ensure_ascii=False))
+    print("\nNOT SENT. Audio in AUTO-POST mode comes from a licensed track in Daily Text Reels > Reel Music, "
+          "mixed in at render time; Windsor cannot attach an Instagram library sound.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("prep")
+    p = sub.add_parser("frames"); p.add_argument("clip")
+    p = sub.add_parser("catalog-add"); p.add_argument("line")
+    p = sub.add_parser("lint"); p.add_argument("plan")
+    p = sub.add_parser("render"); p.add_argument("plan")
+    p = sub.add_parser("deliver"); p.add_argument("plan"); p.add_argument("--test", action="store_true")
+    p.add_argument("--force", action="store_true"); p.add_argument("--allow-lint", action="store_true")
+    p = sub.add_parser("post-preview"); p.add_argument("plan")
+    a = ap.parse_args()
+    try:
+        {"prep": cmd_prep, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
+         "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview}[a.cmd](a)
+    except SystemExit:
+        raise
+    except Exception as e:
+        runlog("error", cmd=a.cmd, error=str(e), trace=traceback.format_exc()[-1500:])
+        raise
+
+
+if __name__ == "__main__":
+    main()

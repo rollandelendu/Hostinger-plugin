@@ -1,0 +1,60 @@
+# The daily run (9:00 AM Central)
+
+Work from `daily-text-reels/`. Scripts do the mechanics; you do the judgment.
+Follow `CLAUDE.md`. If one step fails, still deliver what worked, and say what
+failed in the first sentence of the notification. Test mode = add `"test": true`
+to the plan and `--test` to deliver: no Log line, no posting.
+
+1. **Read.** `python -m reels.run prep`. It writes `work/<date>/status.json` and
+   the docs as text in `work/<date>/context/` (settings, log, catalog,
+   outliers, knowledge, voice, exact_words). Read them all.
+   - `paused: true` -> stop, notify "Paused in Settings", nothing else.
+   - `already_done_today: true` -> stop unless Rolland asked for another.
+   - Follow everything under NOTES FOR THE RUN.
+2. **Learn from his edits.** `rolland_edits` lists reel docs from the last 7
+   days where ROLLAND'S COPY differs from AS WRITTEN BY THE RUN. Write today in
+   his wording style. If the difference is about wording, add one dated lesson
+   to NOTES FOR THE RUN (append to the Settings doc). Design changes on one reel
+   are for that reel only: no lesson.
+3. **Catalog new clips.** For each item in `new_clips`:
+   `python -m reels.run frames <file id>`, look at the contact sheet, give it a
+   code in the existing style (BALES-09, TALK-08...), then
+   `python -m reels.run catalog-add "CODE | id | folder | what's in it | best for"`.
+   Code it SKIP-NN with "DON'T USE (reason)" if it has burned-in text, someone
+   else's face, or copyrighted footage.
+4. **Write the text, then pick the clip.**
+   - Start from a proven angle in the Outliers doc (remake list), with footage
+     like what worked, unless today is the test day (about 1 reel in 4; check the
+     Log's "outlier" column: if the last 3 were all outlier-based, test).
+   - Style = `style_today`. Template != `last_template`.
+   - Write per CLAUDE.md. Check every number against the Knowledge Base.
+   - Caption ends with `cta` from status.
+   - Pick the clip from `work/<date>/catalog_usable.json` (no SKIP, not the last
+     clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
+     Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland
+     talking: avoid for B-roll reels.
+5. **Find the moment.** `python -m reels.run frames CODE`; read the contact sheet;
+   choose a steady, on-topic stretch; set `start`.
+6. **Sound.** SAVE mode: search what's trending on Instagram Reels this week
+   (web search; note the date checked), favor sounds like the outliers' sounds,
+   give one pick + two backups (business accounts can't use every song). If you
+   can't confirm it's trending now, say so in `note`.
+7. **Plan + lint + render.** Write `work/<date>/plan.json`:
+   ```json
+   {"date": "YYYY-MM-DD", "topic": "short topic", "template": "hook+proof",
+    "style": "box", "text": "on-screen text, \\n for line breaks",
+    "hook": "first sentence", "caption": "line\nline\nComment \"Access\" ...",
+    "clip_id": "...", "clip_code": "BALES-03", "start": 4.0, "duration": 12.6,
+    "outlier": "IG DgGBqKeRUs8 angle" , "sound": {"name": "", "artist": "",
+    "link": "", "checked": "YYYY-MM-DD", "note": ""},
+    "sound_backups": [{...}, {...}]}
+   ```
+   `python -m reels.run lint work/<date>/plan.json` until clean, then
+   `python -m reels.run render work/<date>/plan.json`.
+8. **Look at the result.** Read the three check frames (first second, middle,
+   end). Fix text cut off, a lone word on a line, hard-to-read text, sideways
+   footage, blur, or footage that doesn't match. Re-render until clean.
+9. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
+   (size-verified), creates the reel doc, appends the Log line.
+10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md). Otherwise skip.
+11. **Notify** Rolland: hook, sound to add, saved or posted, links. Failures first.
