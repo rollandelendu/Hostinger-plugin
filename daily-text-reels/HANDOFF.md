@@ -128,3 +128,8 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   video_url (POSTING.md "Lesson from the first post"). `post-test` built a
   FINISHED container with MSG + SS_PERFORMANCE that way, unpublished; copy
   deleted. Next real post is the proof.
+- 2026-12-17 22:49 UTC: second post (Rolland approved, same one-time exception):
+  same reel as a TRIAL with MSG via the video_url route:
+  https://www.instagram.com/reel/DhESa2xubN3/ . API now reports
+  is_shared_to_feed=false (first post: true). Waiting on Rolland to confirm
+  in the app that it's a trial and plays the sound.
