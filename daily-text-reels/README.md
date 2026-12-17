@@ -8,7 +8,6 @@ saves the MP4 and a caption doc to Drive > Daily Text Reels, then logs it.
   resumable), `cache.py` (clip cache, 8 GB cap), `scrape.py` (Apify),
   `outliers.py` (median-of-10 math), `run.py` (the CLI).
 - `fonts/`: TikTok Sans, Montserrat (OFL), Noto Color Emoji.
-- `data/`: scraped posts and labels for the outlier study (weekly refresh adds new posts only).
 
 ## Run it by hand
     cd daily-text-reels

@@ -44,6 +44,18 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - Settings doc lacks POST MODE and CURRENT CTA lines: add
   `POST MODE (SAVE / AUTO-POST): SAVE` and `CURRENT CTA: Comment "Access"`.
 
+## Session 2 (2026-12-17, later)
+- `.claude/settings.json` now allows `python -m reels.run`, `reels.gapi whoami`,
+  ffmpeg, ffprobe for the unattended run.
+- The GOOGLE_* variables live on the **Hostinger-plugin** cloud environment
+  (env_018qh38CvzvHR5nYxWoiUvs2), not on Default. Work there, and create the
+  scheduled task with that environment_id.
+- **This repo is public.** Never commit Rolland's insights, scraped posts or
+  catalog data: keep them in Drive (Outliers doc) or local `work/`. Don't create
+  `data/` here.
+- Windsor 30-day reel pull done (75 reels); the summary is in Rolland's prompt
+  for the next session, not in git.
+
 ## Next steps (in order)
 1. `python -m reels.gapi whoami` to confirm the sign-in (prints only the account).
 2. Add POST MODE + CURRENT CTA lines to Settings (`doc_replace_line` / append).
@@ -56,6 +68,5 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 5. First real reel from a clip >100 MB (e.g. 565D132C...mp4 398 MB,
    id 1pSg4iRnLjqI9KBtsw0gH2xpS9EYz5d-4, catalog BAGS-02), plus the other style
    rendered and checked; `post-preview` shown, not sent.
-6. Public host for AUTO-POST (needs Rolland's approval), README pause/time steps,
-   `.claude/settings.json` permissions for the unattended run, then the
+6. Public host for AUTO-POST (needs Rolland's approval), then the
    scheduled task after his approval; confirm one scheduled run worked.
