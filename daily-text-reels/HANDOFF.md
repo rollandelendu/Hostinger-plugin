@@ -122,3 +122,9 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   Log line marked posted. The API can't read back trial_params or the audio,
   so Rolland checks both in the app. Still open: trial vs regular for
   auto-posts, and POST MODE (his call).
+- Result: it went out as a REGULAR reel with NO sound. Meta ignores
+  trial_params and audio_configuration on resumable uploads (no error).
+  Fixed: posting now goes through a temporary anyone-with-link Drive copy +
+  video_url (POSTING.md "Lesson from the first post"). `post-test` built a
+  FINISHED container with MSG + SS_PERFORMANCE that way, unpublished; copy
+  deleted. Next real post is the proof.

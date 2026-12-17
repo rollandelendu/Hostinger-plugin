@@ -39,6 +39,25 @@ pages_show_list (+ business_management for a system user).
 
 The app can stay in Development mode: it only posts to your own account.
 
+## Lesson from the first post (2026-12-17)
+The first real post used `upload_type=resumable` (bytes to rupload.facebook.com).
+Meta accepted it with no error but **dropped both the sound and the trial
+setting**: it went out as a regular, silent reel. Meta's docs list
+`trial_params` (and show `audio_configuration`) only on the `video_url` route.
+So posting now works like this:
+1. Upload a temporary copy of the MP4 to Drive (`Daily Text Reels/_posting temp
+   (auto-deleted)`), share it anyone-with-link, give Meta its direct-download URL.
+2. Container with `video_url`, `audio_configuration`, `trial_params`
+   (no `share_to_feed` on trials). Wait for FINISHED.
+3. Delete the copy (also on failure), then publish.
+`meta.post_reel` refuses the resumable route when a sound or trial is set.
+`python -m reels.run post-test PLAN` does steps 1-3 without publishing.
+Tested 2026-12-17: Meta fetched the Drive link and the container (MSG sound +
+SS_PERFORMANCE) reached FINISHED. Not yet proven on a published reel: Meta
+can't preview attached audio, and the resumable route also raised no error.
+(Apify storage was the first choice for the temp copy but the account hit its
+monthly usage limit.)
+
 ## Not verified yet
 - Nothing has been posted through this path. The first real post is the test.
 - Meta's docs show `audio_configuration` with `video_url`; we send it with

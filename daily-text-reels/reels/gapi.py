@@ -212,6 +212,13 @@ class Google:
         return self.req("POST", f"{DRIVE}/files", params={"supportsAllDrives": True},
                         json={"name": name, "mimeType": FOLDER_MIME, "parents": [parent]}).json()
 
+    def share_anyone(self, file_id) -> str:
+        """Anyone-with-link reader on a file this system created (temporary posting copy).
+        Returns a direct-download URL Meta can fetch."""
+        self.req("POST", f"{DRIVE}/files/{file_id}/permissions", params={"supportsAllDrives": True},
+                 json={"type": "anyone", "role": "reader"})
+        return f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+
     def delete(self, file_id):
         """Only ever used on files this system created (e.g. a public posting copy)."""
         self.req("DELETE", f"{DRIVE}/files/{file_id}", params={"supportsAllDrives": True})

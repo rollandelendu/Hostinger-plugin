@@ -94,9 +94,18 @@ def audio_meta(audio_id: str) -> dict:
 
 # ------------------------------------------------------------------ publish
 def create_reel_container(caption: str, audio: dict | None, share_to_feed=True,
-                          thumb_offset: int | None = None, trial: str | None = None) -> dict:
-    d = {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-         "share_to_feed": "true" if share_to_feed else "false"}
+                          thumb_offset: int | None = None, trial: str | None = None,
+                          video_url: str | None = None) -> dict:
+    """video_url = Meta fetches a public link. That's the only route where Meta honors
+    trial_params and audio_configuration: the resumable route silently dropped both on the
+    first real post (2026-12-17), so post_reel refuses resumable when either is set."""
+    d = {"media_type": "REELS", "caption": caption}
+    if video_url:
+        d["video_url"] = video_url
+    else:
+        d["upload_type"] = "resumable"
+    if not trial:
+        d["share_to_feed"] = "true" if share_to_feed else "false"
     if thumb_offset is not None:
         d["thumb_offset"] = str(int(thumb_offset))
     if audio:
@@ -140,12 +149,23 @@ def publish(container_id: str) -> dict:
     return m
 
 
+def container_info(container_id: str) -> dict:
+    return _call("GET", f"{GRAPH}/{container_id}", params={"fields": "status_code,status"})
+
+
 def post_reel(path: Path, caption: str, audio: dict | None, trial: str | None = None,
-              thumb_offset: int | None = 500) -> dict:
-    """Upload + publish. Returns {'container', 'id', 'permalink', ...}. Publishes for real."""
-    c = create_reel_container(caption, audio, thumb_offset=thumb_offset, trial=trial)
-    upload_video(c["id"], path)
-    wait_ready(c["id"])
+              thumb_offset: int | None = 500, video_url: str | None = None,
+              do_publish: bool = True) -> dict:
+    """Container + publish. With do_publish=False it stops at a FINISHED container (nothing is
+    posted; Meta drops unpublished containers after 24 h). Returns {'container', 'id', ...}."""
+    if (audio or trial) and not video_url:
+        raise MetaError("sound/trial need the video_url route: Meta ignores them on resumable uploads")
+    c = create_reel_container(caption, audio, thumb_offset=thumb_offset, trial=trial, video_url=video_url)
+    if not video_url:
+        upload_video(c["id"], path)
+    ready = wait_ready(c["id"])
+    if not do_publish:
+        return {"container": c["id"], "status": ready, "published": False}
     m = publish(c["id"])
     m["container"] = c["id"]
     return m

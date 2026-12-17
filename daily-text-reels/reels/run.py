@@ -399,14 +399,44 @@ def _post_audio(plan) -> dict | None:
 def _post_payload(plan) -> dict:
     return {"api": "Meta Graph API (Facebook Login), not Windsor",
             "ig_user": "17841445679824324",
-            "1_create_container": {"media_type": "REELS", "upload_type": "resumable",
+            "1_create_container": {"media_type": "REELS", "video_url": "<temporary Drive copy, anyone-with-link, deleted after>",
                                    "caption": plan["caption"], "share_to_feed": True, "thumb_offset": 500,
                                    "audio_configuration": _post_audio(plan),
                                    "trial_params": {"graduation_strategy": plan["trial"]} if plan.get("trial") else None},
-            "2_upload": "the MP4 bytes straight to rupload.facebook.com (no public copy anywhere)",
+            "2_upload": "Meta fetches the temp copy (sound + trial only work on this route)",
             "3_wait": "container status_code FINISHED",
             "4_publish": "media_publish creation_id=<container>",
             "sound": plan.get("ig_audio")}
+
+
+def post_via_temp_copy(g, mp4, plan, audio, do_publish=True) -> dict:
+    """Meta only honors sound + trial when it fetches the video from a link, so put a temporary
+    copy in Drive (anyone-with-link), let Meta pull it, then delete the copy."""
+    from . import meta
+    tmp_folder = g.create_folder("_posting temp (auto-deleted)", FOLDERS["daily"])["id"]
+    copy = g.upload_verified(mp4, tmp_folder, "post-" + mp4.name)
+    try:
+        url = g.share_anyone(copy["id"])
+        return meta.post_reel(mp4, plan["caption"], audio, trial=plan.get("trial"),
+                              video_url=url, do_publish=do_publish)
+    finally:
+        try:
+            g.delete(copy["id"])
+        except Exception as e:
+            runlog("temp_copy_delete_failed", file=copy["id"], error=str(e))
+
+
+def cmd_post_test(a):
+    """Everything a post does except publishing: temp copy, container with sound + trial,
+    wait for FINISHED, delete the copy. Nothing appears on Instagram."""
+    plan = load_plan(a.plan)
+    audio = _post_audio(plan)
+    if not audio:
+        raise SystemExit("no ig_audio in the plan")
+    mp4 = WORK / plan.get("date", today()) / (out_name(plan) + ".mp4")
+    r = post_via_temp_copy(google(), mp4, plan, audio, do_publish=False)
+    print(json.dumps(r, indent=1))
+    print("NOT PUBLISHED.")
 
 
 def cmd_post_preview(a):
@@ -445,7 +475,7 @@ def cmd_post(a):
     if errs:
         raise SystemExit("lint failed:\n" + "\n".join(errs))
     try:
-        m = meta.post_reel(mp4, plan["caption"], audio, trial=plan.get("trial"))
+        m = post_via_temp_copy(g, mp4, plan, audio)
     except Exception as e:
         runlog("post_failed", error=str(e))
         report.setdefault("errors", []).append(f"post failed: {e}")
@@ -488,12 +518,13 @@ def main():
     p.add_argument("--force", action="store_true"); p.add_argument("--allow-lint", action="store_true")
     p = sub.add_parser("post-preview"); p.add_argument("plan")
     p = sub.add_parser("post"); p.add_argument("plan")
+    p = sub.add_parser("post-test"); p.add_argument("plan")
     p = sub.add_parser("audio"); p.add_argument("query", nargs="?"); p.add_argument("-n", type=int, default=15)
     a = ap.parse_args()
     try:
         {"prep": cmd_prep, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
          "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview,
-         "post": cmd_post, "audio": cmd_audio}[a.cmd](a)
+         "post": cmd_post, "post-test": cmd_post_test, "audio": cmd_audio}[a.cmd](a)
     except SystemExit:
         raise
     except Exception as e:
