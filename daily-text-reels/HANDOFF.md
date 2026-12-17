@@ -1,0 +1,61 @@
+# Handoff: where the Daily Text Reels build stands (2026-12-17)
+
+Read Rolland's full brief in the first message of session
+https://claude.ai/code/session_01XxbYZkAP1eGfX4RvBWFCLh if available; the
+rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
+
+## Decisions Rolland made
+- Runs as a **Claude Code scheduled task** (fresh cloud session daily), not on
+  his own computer. **9:00 AM Central, daily.** Schedule only after he approves
+  the first reel. Store Google Drive/Docs + Windsor + Apify connectors on it.
+- Google account: **reviatex@gmail.com** (owns the B-roll).
+- CURRENT CTA: `Comment "Access"` (add the line to the Settings doc).
+- Ignore Upload-Post / TikTok drafts lines in Settings.
+
+## Done
+- `reels/render.py`: both styles render and were checked by eye on a test clip
+  (box: black on white hugging boxes 46px top 17%; outline: white + black
+  outline 52px, extra word spacing). Color emoji works. No lone last word,
+  numbers stay with the next word.
+- `reels/gapi.py` (resumable download/upload, size-verified upload, Docs read/
+  append/create), `cache.py` (8 GB LRU), `scrape.py` (Apify REST, incremental),
+  `outliers.py` (median of 10 nearest, same platform, IG trial vs regular),
+  `run.py` CLI (prep, frames, catalog-add, lint, render, deliver, post-preview).
+  These Google parts are untested until the credentials exist.
+- Google Cloud project "Daily Text Reels" under reviatex: Drive + Docs APIs on,
+  consent screen External + **In production** (no 7-day expiry), Web client with
+  the OAuth Playground redirect, refresh token minted with scopes drive + documents.
+  Rolland saved GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / GOOGLE_REFRESH_TOKEN as
+  environment variables. Never print them.
+
+## Findings
+- The Google Drive MCP connector caps downloads at 10 MB and uploads at ~7 MB:
+  81 of 95 B-roll clips are over 10 MB, so the API is required.
+- Windsor instagram `create_video_post`: video_url, caption, cover_url or
+  thumb_offset, share_to_feed, trial_params (MANUAL / SS_PERFORMANCE),
+  user_tags, collaborators, is_ai_generated. **No library-sound option.**
+  Publishes immediately. Account id 17841445679824324.
+- Apify: monthly hard limit $19, already used $19.01; cycle resets 2026-12-26.
+  Asked Rolland whether to raise it (Billing > Limits). Study estimate:
+  IG ~$0.0083/reel with shares, TikTok ~$0.002/video. Must show him the TikTok
+  profile found before the full scrape, and the cost estimate.
+- Log doc has old-format lines incl. two dated 2026-12-17 from the old system;
+  `prep` only counts new-format (10-field) lines for "already done today".
+- Settings doc lacks POST MODE and CURRENT CTA lines: add
+  `POST MODE (SAVE / AUTO-POST): SAVE` and `CURRENT CTA: Comment "Access"`.
+
+## Next steps (in order)
+1. `python -m reels.gapi whoami` to confirm the sign-in (prints only the account).
+2. Add POST MODE + CURRENT CTA lines to Settings (`doc_replace_line` / append).
+3. Create "Text Reels - Outliers" doc and "Reel Music" folder in Daily Text
+   Reels; record their ids in `state.json` (`outliers_doc`, `reel_music`).
+4. Pull Windsor IG insights (last 30 days) for the 7 posts in the brief;
+   when Apify is available: confirm TikTok profile, give cost, full scrape,
+   label B-roll+text by frames (thumbnails first, then frames for candidates),
+   study outliers vs flops, write the Outliers doc. Show Rolland before the reel.
+5. First real reel from a clip >100 MB (e.g. 565D132C...mp4 398 MB,
+   id 1pSg4iRnLjqI9KBtsw0gH2xpS9EYz5d-4, catalog BAGS-02), plus the other style
+   rendered and checked; `post-preview` shown, not sent.
+6. Public host for AUTO-POST (needs Rolland's approval), README pause/time steps,
+   `.claude/settings.json` permissions for the unattended run, then the
+   scheduled task after his approval; confirm one scheduled run worked.
