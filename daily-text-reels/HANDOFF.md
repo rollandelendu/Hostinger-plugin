@@ -105,3 +105,13 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - Waiting on Rolland: Meta app + system-user token saved as META_ACCESS_TOKEN
   (steps in POSTING.md). Then: audio list, one approved real post, then the
   scheduled task.
+
+## Session 3c: token checks (2026-12-17, read-only)
+- META_ACCESS_TOKEN works: whoami = @rollandelendu (17841445679824324).
+  System-user token for app "Daily Text Reels", never expires, scopes
+  instagram_basic, instagram_content_publish, pages_read_engagement,
+  pages_show_list, business_management. Publishing quota 0/100 per 24 h.
+- `audio` trending + keyword search both work. Not every song is offered
+  (Don Toliver "VOGUE" isn't; "MSG (feat. SZA)" is).
+- Nothing posted. POST MODE still SAVE. Waiting on Rolland: OK for the first
+  post, and trial (SS_PERFORMANCE) vs regular for auto-posts.
