@@ -133,7 +133,8 @@ def wrap_paragraph(par: str, font, size: int, maxw: int) -> list[str]:
             if measure(moved, font, size) <= maxw:
                 lines[i] = " ".join(ws[:-1]); lines[i + 1] = moved
     # no single word alone on the last line: pull one word down
-    if len(lines) >= 2 and len(lines[-1].split()) == 1:
+    real_words = [w for w in lines[-1].split() if not EMOJI_RE.fullmatch(w)] if lines else []
+    if len(lines) >= 2 and len(real_words) <= 1:
         prev = lines[-2].split()
         if len(prev) >= 3:
             moved = " ".join([prev[-1], lines[-1]])

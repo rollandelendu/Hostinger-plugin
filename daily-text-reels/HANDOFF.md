@@ -73,3 +73,22 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
    rendered and checked; `post-preview` shown, not sent.
 6. Public host for AUTO-POST (needs Rolland's approval), then the
    scheduled task after his approval; confirm one scheduled run worked.
+
+## Session 3 (2026-12-17, evening)
+- whoami OK. Settings has the POST MODE (SAVE) and CURRENT CTA lines.
+  Outliers doc + Reel Music folder created; ids in `state.json`.
+- Outliers doc written from Windsor (findings live in the doc only, not here).
+- Windsor `media_thumbnail_url` images download with curl when their
+  scontent host is allowed; some hosts are still blocked.
+- Fixed: lint's CTA check never matched a CTA containing quotes; the renderer
+  counted an emoji as a word when avoiding a lone last word.
+- First real reel delivered in SAVE mode (outline style, BAGS-02) and logged.
+  Box version rendered as a test, not delivered.
+
+## Next steps
+1. After Rolland approves: create the scheduled task (9:00 AM Central daily,
+   fresh session, environment env_018qh38CvzvHR5nYxWoiUvs2, Google Drive/Docs +
+   Windsor + Apify connectors).
+2. After the Apify reset (Dec 26): TikTok study, trial vs regular split, check
+   the remaining on-screen hooks listed in the Outliers doc's TO DO.
+3. Public host for AUTO-POST still needs his approval.

@@ -246,7 +246,8 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     if not 3 <= len(cap_lines) <= 7:
         errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA)")
     if status:
-        if status.get("cta") and status["cta"].strip('"“” ').lower() not in cap.lower().replace('"', "").replace("“", "").replace("”", ""):
+        unq = lambda x: re.sub(r'["“”]', "", x).lower()
+        if status.get("cta") and unq(status["cta"]).strip() not in unq(cap):
             errs.append(f"caption doesn't end with the CURRENT CTA ({status['cta']})")
         if plan.get("template") == status.get("last_template"):
             errs.append("same template as the last reel")
