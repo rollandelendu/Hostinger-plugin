@@ -8,9 +8,9 @@ Media (v27.0) on developers.facebook.com.
 1. `python -m reels.run audio` -> trending music authorized for third-party use
    (Meta: "the available selection may vary from what appears in the native app").
 2. Container: `POST /{ig-user}/media` with `media_type=REELS`,
-   `upload_type=resumable`, caption, `audio_configuration`
+   `video_url`, caption, `trial_params` (trials), `audio_configuration`
    `{"audio_id", "audio_volume": 100, "video_volume": 1}`.
-3. The MP4 goes straight to `rupload.facebook.com` (no public copy anywhere).
+3. Meta fetches the MP4 from a temporary Drive link (see the lesson below).
 4. Wait for `status_code=FINISHED`, then `media_publish`.
 5. Meta: "Previewing a Reel with attached audio is not supported. The Reel will
    be published as configured." So `post-preview` shows the payload instead.
@@ -52,14 +52,14 @@ So posting now works like this:
 3. Delete the copy (also on failure), then publish.
 `meta.post_reel` refuses the resumable route when a sound or trial is set.
 `python -m reels.run post-test PLAN` does steps 1-3 without publishing.
-Tested 2026-12-17: Meta fetched the Drive link and the container (MSG sound +
-SS_PERFORMANCE) reached FINISHED. Not yet proven on a published reel: Meta
-can't preview attached audio, and the resumable route also raised no error.
+**Verified 2026-12-17:** https://www.instagram.com/reel/DhESa2xubN3/ went out
+this way; Rolland confirmed in the app it's a trial reel and plays MSG (Don
+Toliver). The API reports `is_shared_to_feed=false` for trials.
 (Apify storage was the first choice for the temp copy but the account hit its
 monthly usage limit.)
 
-## Not verified yet
-- Nothing has been posted through this path. The first real post is the test.
-- Meta's docs show `audio_configuration` with `video_url`; we send it with
-  `upload_type=resumable`. If Meta rejects that combination, fall back to a
-  `file_url` upload or a temporary public copy.
+## Still to watch
+- Meta's trending list changes daily and isn't the same as the app's. Pick the
+  sound from `audio` on the day of posting.
+- The temp copy is anyone-with-link for about a minute, then deleted. If a run
+  dies mid-post, check `_posting temp (auto-deleted)` in Drive and empty it.

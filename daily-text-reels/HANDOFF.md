@@ -133,3 +133,6 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   https://www.instagram.com/reel/DhESa2xubN3/ . API now reports
   is_shared_to_feed=false (first post: true). Waiting on Rolland to confirm
   in the app that it's a trial and plays the sound.
+- 2026-12-18: Rolland confirmed DhESa2xubN3 is a trial reel and plays MSG.
+  The video_url route is proven. Still open: trial vs regular for auto-posts,
+  POST MODE (his call), then the daily scheduled task.
