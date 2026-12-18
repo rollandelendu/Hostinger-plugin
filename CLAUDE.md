@@ -168,3 +168,11 @@ registered in `.mcp.json`) wraps its Public API (developer.samcart.com).
 - The API cannot create or edit products, prices, coupons, checkout pages,
   funnels or customers; those stay in the SamCart dashboard. Rate limit
   120 req/min (Core) or 240 (Pro/Enterprise); money values are in cents.
+
+## Instagram DM bot (ManyChat replacement, built Dec 2026)
+
+Rolland's comment-to-DM bot lives in the repo **`rollandelendu/ig-dm-bot`** (Cloudflare Worker + D1, live at
+https://ig-dm-bot.rollandelendu.workers.dev). It runs the ACCESS, GUIDE, WAVE, SHOW ME and 10 keyword
+automations that used to be in ManyChat (ManyChat is off). When he asks to add or change a DM automation,
+attach that repo with `add_repo`, clone it, and follow its CLAUDE.md ("Managing it from a Claude cloud
+session"). Cloudflare is reachable from this environment (network secret for api.cloudflare.com).
