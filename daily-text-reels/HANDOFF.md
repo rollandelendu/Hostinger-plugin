@@ -136,3 +136,11 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - 2026-12-18: Rolland confirmed DhESa2xubN3 is a trial reel and plays MSG.
   The video_url route is proven. Still open: trial vs regular for auto-posts,
   POST MODE (his call), then the daily scheduled task.
+
+## Session 3d: hourly trial auto-posts (2026-12-18)
+- Rolland: always trial reels, never auto-shared to followers -> MANUAL
+  graduation, forced in code. AUTO-POST on (he said yes; I set it), REELS PER
+  DAY 7, one per hour 9 AM-3 PM Central. prep counts today's Log lines against
+  REELS PER DAY. Scheduled task "Text Reels - hourly trial auto-post" fires
+  :45 past 8-14 Central, one reel per run. Old disabled task
+  trig_01HZ3ifUPy5nPaCMuS4FHjG1 (TikTok/Higgsfield version) left disabled.

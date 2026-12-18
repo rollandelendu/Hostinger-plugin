@@ -1,4 +1,8 @@
-# The daily run (9:00 AM Central)
+# The hourly run (9 AM to 3 PM Central, 7 a day)
+
+A scheduled task fires at :45 past 8 through 2 (Central), so each reel posts
+around the top of the hour, 9:00 to 3:00. **Each run makes and posts exactly
+one reel.** The number per day comes from REELS PER DAY in Settings (7).
 
 Work from `daily-text-reels/`. Scripts do the mechanics; you do the judgment.
 Follow `CLAUDE.md`. If one step fails, still deliver what worked, and say what
@@ -9,7 +13,11 @@ to the plan and `--test` to deliver: no Log line, no posting.
    the docs as text in `work/<date>/context/` (settings, log, catalog,
    outliers, knowledge, voice, exact_words). Read them all.
    - `paused: true` -> stop, notify "Paused in Settings", nothing else.
-   - `already_done_today: true` -> stop unless Rolland asked for another.
+   - `already_done_today: true` (`reels_today` >= `reels_per_day`) -> stop:
+     today's quota is done. Otherwise make ONE reel this run.
+   - Several reels a day: style, template and clip still alternate against the
+     latest Log line (earlier today counts); never reuse a hook from the Log,
+     including today's.
    - Follow everything under NOTES FOR THE RUN.
 2. **Learn from his edits.** `rolland_edits` lists reel docs from the last 7
    days where ROLLAND'S COPY differs from AS WRITTEN BY THE RUN. Write today in
@@ -60,7 +68,10 @@ to the plan and `--test` to deliver: no Log line, no posting.
    footage, blur, or footage that doesn't match. Re-render until clean.
 9. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
    (size-verified), creates the reel doc, appends the Log line.
-10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md):
+10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md). Always a
+   **trial reel, MANUAL graduation** (non-followers only; never shared to his
+   followers automatically: Rolland, 2026-12-18). `post` forces this; don't
+   set `trial` to anything else.
    `python -m reels.run post work/<date>/plan.json`. It re-reads Settings,
    refuses test reels, silent reels and reels not yet saved to Drive, uploads
    the MP4 straight to Meta with the sound attached, publishes, and marks the

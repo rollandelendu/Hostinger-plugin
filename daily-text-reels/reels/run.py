@@ -125,7 +125,13 @@ def cmd_prep(a):
            "post_mode_raw": s["POST MODE"], "cta": s["CURRENT CTA"], "notes": s["NOTES"]}
 
     done_today = [r for r in logs if r["date"] == today() and r["new_format"] and "test" not in r["post"].lower()]
-    out["already_done_today"] = bool(done_today)
+    try:
+        per_day = max(1, int(re.sub(r"\D", "", s["REELS PER DAY"] or "1") or 1))
+    except ValueError:
+        per_day = 1
+    out["reels_per_day"] = per_day
+    out["reels_today"] = len(done_today)
+    out["already_done_today"] = len(done_today) >= per_day      # today's quota is used up
 
     real = [r for r in logs if r["new_format"]] or logs
     last = real[-1] if real else None
@@ -348,7 +354,7 @@ def cmd_deliver(a):
     plan["test"] = plan.get("test") or a.test
     status = status_today() or {}
     if status.get("already_done_today") and not plan["test"] and not a.force:
-        raise SystemExit("today's reel is already in the Log; not making a second one (use --force if Rolland asked)")
+        raise SystemExit("today's REELS PER DAY are already in the Log; not making another (use --force if Rolland asked)")
     errs = lint(plan, None)
     if errs and not a.allow_lint:
         raise SystemExit("lint failed:\n" + "\n".join(errs))
@@ -402,11 +408,17 @@ def _post_payload(plan) -> dict:
             "1_create_container": {"media_type": "REELS", "video_url": "<temporary Drive copy, anyone-with-link, deleted after>",
                                    "caption": plan["caption"], "share_to_feed": True, "thumb_offset": 500,
                                    "audio_configuration": _post_audio(plan),
-                                   "trial_params": {"graduation_strategy": plan["trial"]} if plan.get("trial") else None},
+                                   "trial_params": {"graduation_strategy": TRIAL_STRATEGY}},
             "2_upload": "Meta fetches the temp copy (sound + trial only work on this route)",
             "3_wait": "container status_code FINISHED",
             "4_publish": "media_publish creation_id=<container>",
             "sound": plan.get("ig_audio")}
+
+
+# Rolland (2026-12-18): every auto-post is a trial reel (non-followers only) and is NEVER
+# shared to followers automatically. MANUAL = only he can graduate it, in the app.
+# Never use SS_PERFORMANCE (that auto-shares trials that do well).
+TRIAL_STRATEGY = "MANUAL"
 
 
 def post_via_temp_copy(g, mp4, plan, audio, do_publish=True) -> dict:
@@ -417,6 +429,8 @@ def post_via_temp_copy(g, mp4, plan, audio, do_publish=True) -> dict:
     copy = g.upload_verified(mp4, tmp_folder, "post-" + mp4.name)
     try:
         url = g.share_anyone(copy["id"])
+        if plan.get("trial") != TRIAL_STRATEGY:
+            raise SystemExit(f"refusing to post: trial must be {TRIAL_STRATEGY}, got {plan.get('trial')!r}")
         return meta.post_reel(mp4, plan["caption"], audio, trial=plan.get("trial"),
                               video_url=url, do_publish=do_publish)
     finally:
@@ -430,6 +444,7 @@ def cmd_post_test(a):
     """Everything a post does except publishing: temp copy, container with sound + trial,
     wait for FINISHED, delete the copy. Nothing appears on Instagram."""
     plan = load_plan(a.plan)
+    plan["trial"] = TRIAL_STRATEGY
     audio = _post_audio(plan)
     if not audio:
         raise SystemExit("no ig_audio in the plan")
@@ -463,6 +478,7 @@ def cmd_post(a):
     audio = _post_audio(plan)
     if not audio:
         raise SystemExit("no ig_audio in the plan: never post silent")
+    plan["trial"] = TRIAL_STRATEGY      # Rolland: always a trial reel, never auto-shared to followers
     d = WORK / plan.get("date", today())
     rep_path = d / "report.json"
     report = json.loads(rep_path.read_text()) if rep_path.exists() else {}
@@ -488,7 +504,7 @@ def cmd_post(a):
     if line:
         prefix = line.rsplit(" | ", 1)[0]
         try:
-            if not g.doc_replace_line(DOCS["log"], prefix, prefix + f" | posted {link}"):
+            if not g.doc_replace_line(DOCS["log"], prefix, prefix + f" | posted trial {link}"):
                 report.setdefault("errors", []).append("log line not found to mark posted")
         except Exception as e:
             report.setdefault("errors", []).append(f"log update failed: {e}")

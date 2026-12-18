@@ -39,6 +39,13 @@ pages_show_list (+ business_management for a system user).
 
 The app can stay in Development mode: it only posts to your own account.
 
+## Rolland's posting rules (2026-12-18)
+- Every auto-post is a **trial reel** with `graduation_strategy: MANUAL`: shown
+  to non-followers only, never shared to followers automatically. He graduates
+  one himself in the app if he wants. `TRIAL_STRATEGY` in `reels/run.py`; `post`
+  refuses anything else. Never SS_PERFORMANCE.
+- 7 a day, one per hour 9 AM to 3 PM Central (scheduled task, see RUN.md).
+
 ## Lesson from the first post (2026-12-17)
 The first real post used `upload_type=resumable` (bytes to rupload.facebook.com).
 Meta accepted it with no error but **dropped both the sound and the trial
