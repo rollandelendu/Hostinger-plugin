@@ -107,3 +107,26 @@ got 695. DgI9 regular got 3,246; its trial got 901. One trial result is not a ve
    and B-roll open, to see whether the caption style hurts.
 6. Confirm the drop points: send screenshots of the in-app retention graph for Df24, DgI9, DgBSC
    and Dg5mb.
+
+## Comments vs saves: what the Dec 2026 data showed (added Dec 19)
+
+**Comments: Dg8O9ElxAlZ ("Comment GUIDE", Dec 14).** 55 comments from 743 views, about 7 per 100 views
+(others get 1 to 2). It got 8 saves.
+- The offer comes at about 10 s, not in the last seconds. Avg watch was 12 s, so most viewers heard it.
+- Everything after the ask makes the guide look more valuable (9M lbs, no bins, phone + laptop, $500K,
+  "no money down" twice). It teaches nothing, so commenting is the only way to get the value.
+- The offer is "I made you a free guide".
+- The caption is only the CTA. 34 s long.
+
+**Saves: DhA0HNQxB9j (30 cents replica edit, Dec 16).** 84 saves and 34 shares from 2,354 views. The
+original 30 cents reel (DgBSCqrRPrW) got 56 saves from 2,287 views.
+- The save ask ("save this video so you don't forget") comes right before step one, not after the value.
+- The save animation (screen shrinks into the IG feed and taps save) shows the action as it's asked.
+- It's a copyable recipe: an exact Google search, exact prices (30c / 42c), 43,000 lb, a 3-point checklist.
+- It gives the method away, so it got only 8 comments. The only spoken ask is "follow me".
+
+**Combined formula (Rolland's): give one, hold back two.** Ask for the save, then give one method away in
+full. At the moment it falls short, name the gap: "this search pulls results for some cities, states and
+countries and not others, so I use 2 other search terms to fix that. If you want them, comment X and I'll
+send them." The save rewards what's given; the comment rewards the gap the viewer just found.
+Each reel gets its own keyword, so the DM delivers exactly what that video promised.
