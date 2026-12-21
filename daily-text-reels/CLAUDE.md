@@ -63,9 +63,39 @@ what? what does he do?). Every reel must:
 - Not skip steps. Each line follows from the one before; explain any term a
   stranger wouldn't know ("test load", "credentials", "graded").
 - Pass the cold read in RUN.md before rendering.
-Reels that work this way: "Don't spend another weekend in Goodwill bins.
-Thrift stores sell their extra donations by the truckload, bags like these. I
-sell them to used clothing wholesalers. That's how I generated $500,000..."
+### Approved examples (Rolland, 2026-12-21: "a job well done")
+People understood these when they read them, and each got saves. Copy the
+pattern, not the words:
+1. Platform pain in one line (eBay, Depop, Goodwill bins, Poshmark...).
+2. The fact that flips it: thrift stores sell their extra donations by the
+   truckload.
+3. What he does with it, in plain words: sells those loads to used clothing
+   wholesalers (or the buy/sell math per pound).
+4. One concrete payoff: a number from the Knowledge Base or his proof.
+Every line follows from the one before. No jargon, no unexplained people.
+
+- "Still rewriting eBay titles on items that sit for weeks? The listing isn't
+  your problem. Reselling is. I was broke when I started calling thrift stores
+  that sell extra donations by the truckload. My first load sold for $12,900,
+  no listings needed."
+- "Don't list another Depop shirt for $15. Do this instead: 1- Thrift stores
+  sell extra donations by the truckload 2- Buy at about 30¢ a pound 3- Sell to
+  used clothing wholesalers for 10¢ more 4- 10¢ on 43,000 lb = $4,300"
+- "Spent your Saturday in Goodwill bins for one $25 flip? Thrift stores sell
+  their extra donations by the truckload. Resell one load to used clothing
+  wholesalers 10 cents a pound higher: about $4,300 on 43,000 lb. I generated
+  $500,000 in one year doing this."
+- "Boxing up eBay orders for $25 profits? Thrift stores sell extra donations
+  by the truckload. I buy at 30¢ a pound and sell to a used clothing
+  wholesaler at 35¢. On 43,000 lbs, that 5¢ gap is $2,150"
+- "Pricing Poshmark listings at midnight for $25 sales? What most resellers
+  never realize: thrift stores sell their extra donations by the truckload. I
+  sell those loads to used clothing wholesalers. That's how I generated
+  $500,000 in a single year, with $0 upfront."
+- "Don't spend another weekend in Goodwill bins. Thrift stores sell their
+  extra donations by the truckload, bags like these. I sell them to used
+  clothing wholesalers. That's how I generated $500,000 in a single year with
+  $0 upfront."
 
 ## Reel format
 - 7-15 s (words x 0.3 + 3), 1080x1920, 30 fps, H.264. 25-45 words, one block of
