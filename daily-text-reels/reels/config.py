@@ -44,3 +44,18 @@ BANNED = [
 ]
 PLACES = ["goodwill", "ebay", "depop", "vinted", "poshmark"]
 ALLOWED_EMOJI = {"💰", "💡", "📞"}
+
+# Dated caption promos (Rolland, 2026-12-21). While today (Central) is inside a window, every
+# caption must carry the urgency line, then the CTA with a reason. Ends by itself after "to".
+# No price or discount in a reel (voice.md), and no "closes tonight".
+PROMOS = [
+    {"name": "Christmas sale 2026 (biggest sale ever, 3 days, Dec 22-24: the next 21 posts)",
+     "from": "2026-12-22", "to": "2026-12-24",
+     "must_include": ["christmas", "biggest sale", "3 days"],
+     # course prices and discounts only: deal numbers like $2,150 a load stay allowed
+     "must_not_include": [r"\$\s?(47|67|107|40)\b", r"\d+\s?% off", r"\$\s?\d+\s?off", "closes tonight", "discount"],
+     "example": ("To celebrate the joy of Christmas, we're running our biggest sale ever, and it only lasts 3 days.\n"
+                 "Comment \"Access\" and I'll send you the link before the sale ends"),
+     "note": "Urgency line right before the CTA line. Vary the wording; keep the three facts. "
+             "The CTA still says what they get (the link to the sale)."},
+]

@@ -136,6 +136,7 @@ def cmd_prep(a):
     out["already_done_today"] = len(done_today) >= per_day      # today's quota is used up
     # Rolland (2026-12-21): mix loop formats into the day: classic, typed, caption-loop, repeat
     out["format_today"] = dynamic.FORMATS[len(done_today) % len(dynamic.FORMATS)]
+    out["promo"] = active_promo()
 
     real = [r for r in logs if r["new_format"]] or logs
     last = real[-1] if real else None
@@ -286,14 +287,17 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     if cap_emoji:
         errs.append(f"caption emojis other than the calendar: {cap_emoji}")
     cap_lines = [l for l in cap.splitlines() if l.strip()]
+    promo_on = bool((status or {}).get("promo") or active_promo(plan.get("date")))
     if fmt == "caption-loop":
-        if not 5 <= len(cap_lines) <= 16:
+        if not 5 <= len(cap_lines) <= (17 if promo_on else 16):
             errs.append(f"caption-loop: caption has {len(cap_lines)} lines (5-15 plus the CTA: it holds the information)")
         if len([l for l in cap_lines if re.match(r"^\d+[-.)]", l.strip())]) < 3:
             errs.append('caption-loop: the caption needs the promised info as 3+ numbered points ("1-", "2-")')
-    elif not 3 <= len(cap_lines) <= 7:
-        errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA)")
+    elif not 3 <= len(cap_lines) <= (8 if promo_on else 7):
+        errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA{' and the promo line' if promo_on else ''})")
     errs += cta_errors(cap_lines[-1] if cap_lines else "", (status or {}).get("cta"))
+    promo = (status or {}).get("promo") or active_promo(plan.get("date"))
+    errs += promo_errors(cap, promo)
     if status:
         if plan.get("template") == status.get("last_template"):
             errs.append("same template as the last reel")
@@ -307,6 +311,21 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     want = render.reel_length(words)
     if fmt == "classic" and plan.get("duration") and abs(plan["duration"] - want) > 0.05:
         errs.append(f"length should be {want}s (words x 0.3 + 3, 7-15)")
+    return errs
+
+
+def active_promo(day: str | None = None) -> dict | None:
+    day = day or today()
+    return next((p for p in config.PROMOS if p["from"] <= day <= p["to"]), None)
+
+
+def promo_errors(caption: str, promo: dict | None) -> list[str]:
+    if not promo:
+        return []
+    low = caption.lower().replace("’", "'")
+    errs = [f'promo "{promo["name"]}": caption must mention "{w}"' for w in promo["must_include"] if w not in low]
+    errs += [f'promo: caption must not contain "{m.group()}" (no price, discount or "closes tonight" in reels)'
+             for pat in promo.get("must_not_include", []) for m in [re.search(pat, low)] if m]
     return errs
 
 
