@@ -79,7 +79,9 @@ to the plan and `--test` to deliver: no Log line, no posting.
     "style": "box", "text": "on-screen text, \\n for line breaks",
     "hook": "first sentence", "caption": "line\nline\nComment \"Access\" ...",
     "clip_id": "...", "clip_code": "BALES-03", "start": 4.0, "duration": 12.6,
-    "outlier": "IG DgGBqKeRUs8 angle" , "sound": {"name": "", "artist": "",
+    "outlier": "IG DgGBqKeRUs8 angle", "concept": "C03",
+    "cold_read": {"what_he_does": "...", "the_point": "...", "hook_link": "..."},
+    "sound": {"name": "", "artist": "",
     "link": "", "checked": "YYYY-MM-DD", "note": ""},
     "sound_backups": [{...}, {...}]}
    ```
