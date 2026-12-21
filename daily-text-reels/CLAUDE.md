@@ -123,6 +123,11 @@ Every line follows from the one before. No jargon, no unexplained people.
   "Access" and I'll send you a link to my full lesson on <topic>`. Never a
   bare `Comment "Access"`. Lint enforces a reason after the keyword.
   No hashtags. No emojis except 📅. Number points "1-", "2-".
+- Promos (Rolland, 2026-12-21): during a dated promo in `config.PROMOS` every
+  caption carries its urgency line before the CTA. Christmas sale 2026, Dec
+  22-24 (21 posts): Christmas, "our biggest sale ever", "only lasts 3 days".
+  Course price and discount never appear in a reel (voice.md); the Access DM
+  and the sales page carry them.
 
 ## Loop formats (Rolland, 2026-12-21)
 Mixed into the day: the slot rotation is classic, typed, caption-loop, classic,
