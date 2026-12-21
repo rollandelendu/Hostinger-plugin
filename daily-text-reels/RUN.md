@@ -36,9 +36,10 @@ to the plan and `--test` to deliver: no Log line, no posting.
      Log's "outlier" column: if the last 3 were all outlier-based, test).
    - Style = `style_today`. Template != `last_template`.
    - Write per CLAUDE.md. Check every number against the Knowledge Base.
-   - Caption ends with the CTA from `cta` in status, filled in for this reel:
-     `Comment "Access" and I'll send you a link to my full lesson on <topic>`.
-     Never a bare `Comment "Access"`: it has to say what they get.
+   - Caption ends with the CTA keyword plus a reason that fits this reel, like
+     his approved `Comment "Access" and I'll show you exactly how it works` or
+     `... and I'll send you a link to my full lesson on <topic>`. Never a bare
+     `Comment "Access"`: it has to say what they get.
    - Pick the clip from `work/<date>/catalog_usable.json` (no SKIP, not the last
      clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
      Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland

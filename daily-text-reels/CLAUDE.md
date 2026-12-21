@@ -59,9 +59,10 @@ to his Google Drive. The daily procedure is in `RUN.md`.
 - Caption: 3-6 short lines expanding the idea, ending with the CTA line built
   from CURRENT CTA in Settings. **The CTA must give a reason** (Rolland,
   2026-12-21: people don't know what they're commenting for): keyword + what
-  they get, sent as a link, on THIS reel's topic, e.g. `Comment "Access" and
-  I'll send you a link to my full lesson on finding thrift stores that sell by
-  the truckload.` Never a bare `Comment "Access"`. Lint enforces it.
+  they get, tied to THIS reel. His approved example (2026-12-21): `Comment
+  "Access" and I'll show you exactly how it works`. Also fine: `Comment
+  "Access" and I'll send you a link to my full lesson on <topic>`. Never a
+  bare `Comment "Access"`. Lint enforces a reason after the keyword.
   No hashtags. No emojis except 📅. Number points "1-", "2-".
 
 ## Sound

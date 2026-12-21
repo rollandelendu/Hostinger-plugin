@@ -148,3 +148,4 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   meaningless). Settings CURRENT CTA is now a template; lint requires the last
   caption line to have Comment "<keyword>" + "send you" + "link" + 10+ words.
   Hourly schedule and 7/day unchanged, per Rolland.
+- Loosened: any real reason after the keyword passes. Rolland approved "Comment \"Access\" and I'll show you exactly how it works" (DhOX_sLhNZG).

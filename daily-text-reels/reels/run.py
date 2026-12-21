@@ -277,16 +277,21 @@ def cta_keyword(cta_setting: str | None) -> str:
 
 def cta_errors(last_line: str, cta_setting: str | None) -> list[str]:
     """Rolland (2026-12-21): a bare 'Comment "Access"' is stupid: people don't know what
-    they're commenting for. The last caption line must name the keyword AND say what they
-    get: a link, sent to them, to the full lesson on this reel's topic."""
+    they're commenting for. The last caption line must name the keyword AND give a reason:
+    what they get once they comment. His approved example:
+    'Comment "Access" and I'll show you exactly how it works'."""
     kw = cta_keyword(cta_setting)
-    low = re.sub(r'["“”]', "", last_line).lower()
+    low = re.sub(r'["“”]', "", last_line).lower().replace("’", "'")
     errs = []
-    if f"comment {kw.lower()}" not in low:
-        errs.append(f'caption must end with the CTA line: Comment "{kw}" and I\'ll send you a link to ...')
-    elif not ("send you" in low and "link" in low and len(low.split()) >= 10):
-        errs.append(f'CTA gives no reason: say what they get, e.g. Comment "{kw}" and I\'ll send you a link '
-                    f'to my full lesson on <this reel\'s topic>')
+    m = re.search(rf"comment {re.escape(kw.lower())}\b(.*)", low)
+    if not m:
+        errs.append(f'caption must end with the CTA line: Comment "{kw}" and I\'ll ...')
+        return errs
+    rest = m.group(1)
+    r = re.search(r"\b(and|so) (i'll|i will|ill|i'm going to)\b(.*)", rest)
+    if not r or len(r.group(3).split()) < 4:
+        errs.append(f'CTA gives no reason: say what they get, e.g. Comment "{kw}" and I\'ll show you '
+                    f'exactly how it works / and I\'ll send you a link to my full lesson on <topic>')
     return errs
 
 
