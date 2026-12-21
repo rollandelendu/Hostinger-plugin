@@ -110,6 +110,8 @@ def cmd_prep(a):
     docs = dict(DOCS)
     if st.get("outliers_doc"):
         docs["outliers"] = st["outliers_doc"]
+    if st.get("concepts_doc"):
+        docs["concepts"] = st["concepts_doc"]
     texts = {}
     for name, did in docs.items():
         try:
@@ -245,6 +247,8 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     if "used clothing" not in low and not ("thrift store" in low and "load" in low):
         errs.append("no context: the on-screen text must say what this is about in plain words "
                     "(used clothing, or thrift stores + truckloads) so a stranger can follow it")
+    if not re.match(r"^C\d{2,}$", str(plan.get("concept", ""))):
+        errs.append('plan needs "concept": the code of the Concept Library line this reel remakes (e.g. "C03")')
     cr = plan.get("cold_read") or {}
     for k in ("what_he_does", "the_point", "hook_link"):
         if len(str(cr.get(k, "")).split()) < 5:
@@ -554,6 +558,84 @@ def cmd_audio(a):
                          ensure_ascii=False))
 
 
+# ------------------------------------------------------------------ concept library
+CONCEPTS_HEADER = """TEXT REELS - CONCEPT LIBRARY
+The hourly run picks each reel's concept from this list. It grows from Rolland's own reels:
+the first run each day adds concepts from his recent reels that people engaged with.
+Rolland can add, edit or delete lines. Repeating a concept is fine: trial reels reach
+different non-followers every time. Remake the concept in new words; never copy a reel's text.
+
+Format: CODE | concept | the idea in plain words | proof and numbers (Knowledge Base only) | source reels | added
+
+"""
+
+
+def concept_rows(text: str) -> list[dict]:
+    rows = []
+    for line in text.splitlines():
+        parts = [x.strip() for x in line.split(" | ")]
+        if len(parts) >= 5 and re.match(r"^C\d{2,}$", parts[0]):
+            rows.append({"code": parts[0], "concept": parts[1], "idea": parts[2], "proof": parts[3],
+                         "sources": parts[4], "added": parts[5] if len(parts) > 5 else ""})
+    return rows
+
+
+def concepts_doc(g) -> str:
+    st = state()
+    if not st.get("concepts_doc"):
+        doc = g.doc_create("Text Reels - Concept Library", FOLDERS["daily"], CONCEPTS_HEADER)
+        st["concepts_doc"] = doc["id"]
+        save_state(st)
+        print(f"created Concept Library doc {doc['id']} (commit state.json)")
+    return st["concepts_doc"]
+
+
+def cmd_concept_add(a):
+    """Append one concept line. The code is assigned automatically."""
+    g = google()
+    did = concepts_doc(g)
+    rows = concept_rows(g.doc_text(did))
+    n = max([int(r["code"][1:]) for r in rows] or [0]) + 1
+    parts = [x.strip() for x in a.line.split(" | ")]
+    if len(parts) < 4:
+        raise SystemExit("format: concept | idea in plain words | proof and numbers | source reels")
+    line = " | ".join([f"C{n:02d}"] + parts[:4] + [today()])
+    g.doc_append(did, line + "\n")
+    runlog("concept_add", line=line)
+    print(line)
+
+
+def cmd_concept_candidates(a):
+    """His recent reels (Meta API) that people engaged with and that aren't in the library yet.
+    Read them, then add the good ones with concept-add. Saves need instagram_manage_insights on the
+    token; without it the score is likes + 3 x comments."""
+    from . import meta
+    g = google()
+    lib = g.doc_text(concepts_doc(g))
+    r = meta._call("GET", f"{meta.GRAPH}/{meta.IG_USER}/media",
+                   params={"fields": "id,caption,like_count,comments_count,timestamp,permalink,media_product_type",
+                           "limit": a.n})
+    out = []
+    for m in r.get("data", []):
+        code = (m.get("permalink") or "").rstrip("/").split("/")[-1]
+        if not code or code in lib or m.get("media_product_type") != "REELS":
+            continue
+        saves = None
+        try:
+            ins = meta._call("GET", f"{meta.GRAPH}/{m['id']}/insights", params={"metric": "saved"}, retries=1)
+            saves = ins["data"][0]["values"][0]["value"]
+        except Exception:
+            pass
+        score = (m.get("like_count") or 0) + 3 * (m.get("comments_count") or 0) + 4 * (saves or 0)
+        if score >= a.min_score:
+            out.append({"code": code, "date": m["timestamp"][:10], "score": score, "likes": m.get("like_count"),
+                        "comments": m.get("comments_count"), "saves": saves, "caption": m.get("caption") or ""})
+    out.sort(key=lambda x: -x["score"])
+    print(json.dumps(out[:a.top], indent=1, ensure_ascii=False))
+    print(f"\n{len(out)} candidates (showing {min(len(out), a.top)}). The run's own reels have their "
+          "on-screen text in the matching reel doc in Drive.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -568,11 +650,15 @@ def main():
     p = sub.add_parser("post"); p.add_argument("plan")
     p = sub.add_parser("post-test"); p.add_argument("plan")
     p = sub.add_parser("audio"); p.add_argument("query", nargs="?"); p.add_argument("-n", type=int, default=15)
+    p = sub.add_parser("concept-add"); p.add_argument("line")
+    p = sub.add_parser("concept-candidates"); p.add_argument("-n", type=int, default=60)
+    p.add_argument("--top", type=int, default=10); p.add_argument("--min-score", type=int, default=6)
     a = ap.parse_args()
     try:
         {"prep": cmd_prep, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
          "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview,
-         "post": cmd_post, "post-test": cmd_post_test, "audio": cmd_audio}[a.cmd](a)
+         "post": cmd_post, "post-test": cmd_post_test, "audio": cmd_audio,
+         "concept-add": cmd_concept_add, "concept-candidates": cmd_concept_candidates}[a.cmd](a)
     except SystemExit:
         raise
     except Exception as e:

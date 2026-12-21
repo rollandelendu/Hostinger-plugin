@@ -30,7 +30,20 @@ to the plan and `--test` to deliver: no Log line, no posting.
    `python -m reels.run catalog-add "CODE | id | folder | what's in it | best for"`.
    Code it SKIP-NN with "DON'T USE (reason)" if it has burned-in text, someone
    else's face, or copyrighted footage.
-4. **Write the text, then pick the clip.**
+4. **Grow the Concept Library (first run of the day only, `reels_today` = 0).**
+   `python -m reels.run concept-candidates` lists Rolland's recent reels that
+   people engaged with and that aren't in the library yet. For his own reels,
+   read the caption; for the run's reels, the on-screen text is in the reel
+   doc in Drive. Add up to 3 NEW concepts (not a reworded copy of an existing
+   line) with `python -m reels.run concept-add "concept | idea in plain words |
+   proof and numbers | source reel codes"`. Numbers must be in the Knowledge
+   Base. Skip launch/cart posts and anything with no clear idea.
+5. **Write the text, then pick the clip.**
+   - Pick a concept from the Concept Library (`context/concepts.txt`) and put
+     its code in the plan as `"concept": "C03"`. Repeating a concept is fine:
+     trial reels reach different non-followers every time (Rolland,
+     2026-12-21). Favor the concepts from his approved and most-engaged reels.
+     Write it in new words following the approved pattern in CLAUDE.md.
    - Start from a proven angle in the Outliers doc (remake list), with footage
      like what worked, unless today is the test day (about 1 reel in 4; check the
      Log's "outlier" column: if the last 3 were all outlier-based, test).
@@ -50,9 +63,9 @@ to the plan and `--test` to deliver: no Log line, no posting.
      clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
      Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland
      talking: avoid for B-roll reels.
-5. **Find the moment.** `python -m reels.run frames CODE`; read the contact sheet;
+6. **Find the moment.** `python -m reels.run frames CODE`; read the contact sheet;
    choose a steady, on-topic stretch; set `start`.
-6. **Sound.** AUTO-POST mode: `python -m reels.run audio` (trending, no query)
+7. **Sound.** AUTO-POST mode: `python -m reels.run audio` (trending, no query)
    or `python -m reels.run audio "keyword"`; pick one that fits and add it to the
    plan as `"ig_audio": {"audio_id": "...", "title": "...", "artist": "...",
    "checked": "YYYY-MM-DD", "audio_volume": 100}`. Also fill `sound` with the same
@@ -60,7 +73,7 @@ to the plan and `--test` to deliver: no Log line, no posting.
    (web search; note the date checked), favor sounds like the outliers' sounds,
    give one pick + two backups (business accounts can't use every song). If you
    can't confirm it's trending now, say so in `note`.
-7. **Plan + lint + render.** Write `work/<date>/plan.json`:
+8. **Plan + lint + render.** Write `work/<date>/plan.json`:
    ```json
    {"date": "YYYY-MM-DD", "topic": "short topic", "template": "hook+proof",
     "style": "box", "text": "on-screen text, \\n for line breaks",
@@ -72,12 +85,12 @@ to the plan and `--test` to deliver: no Log line, no posting.
    ```
    `python -m reels.run lint work/<date>/plan.json` until clean, then
    `python -m reels.run render work/<date>/plan.json`.
-8. **Look at the result.** Read the three check frames (first second, middle,
+9. **Look at the result.** Read the three check frames (first second, middle,
    end). Fix text cut off, a lone word on a line, hard-to-read text, sideways
    footage, blur, or footage that doesn't match. Re-render until clean.
-9. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
+10. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
    (size-verified), creates the reel doc, appends the Log line.
-10. **Post** only if `post_mode` is AUTO-POST (see POSTING.md). Always a
+11. **Post** only if `post_mode` is AUTO-POST (see POSTING.md). Always a
    **trial reel, MANUAL graduation** (non-followers only; never shared to his
    followers automatically: Rolland, 2026-12-18). `post` forces this; don't
    set `trial` to anything else.
@@ -86,4 +99,4 @@ to the plan and `--test` to deliver: no Log line, no posting.
    the MP4 straight to Meta with the sound attached, publishes, and marks the
    Log line "posted <link>". If it fails, the reel stays saved: say so first in
    the notification. Otherwise skip.
-11. **Notify** Rolland: hook, sound to add, saved or posted, links. Failures first.
+12. **Notify** Rolland: hook, sound to add, saved or posted, links. Failures first.

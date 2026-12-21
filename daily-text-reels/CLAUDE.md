@@ -47,6 +47,14 @@ to his Google Drive. The daily procedure is in `RUN.md`.
   specific promise, true proof. Never the "work harder isn't the answer" angle.
   Never repeat a hook already in the Log.
 
+## Concepts (Rolland, 2026-12-21)
+- Every auto-post is a trial reel, so each one reaches different
+  non-followers. Repeating a concept is fine; don't hunt for novelty.
+- Concepts come from the **Concept Library** doc in Drive (Daily Text
+  Reels folder, id in state.json), which grows from his own reels (RUN.md
+  step 4). Each plan names its concept code. Still write each reel in fresh
+  words: never copy a reel's text word for word.
+
 ## Full context for a stranger (Rolland, 2026-12-21)
 Trial reels only reach people who have never heard of him. Reels with no
 context got low views, e.g. "Refreshing eBay for one $30 sale? My $10,000

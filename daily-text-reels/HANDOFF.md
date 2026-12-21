@@ -151,3 +151,4 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - Loosened: any real reason after the keyword passes. Rolland approved "Comment \"Access\" and I'll show you exactly how it works" (DhOX_sLhNZG).
 - 2026-12-21: "Full context for a stranger" rules (CLAUDE.md), cold_read in every plan (RUN.md step 4), lint: on-screen text must say used clothing or thrift stores + loads, and cold_read must be filled.
 - 2026-12-21: Rolland approved 5 reels as "a job well done" (all got saves); added to CLAUDE.md as the pattern to copy.
+- 2026-12-21: Concept Library doc (Drive, state.json concepts_doc), seeded with 8 concepts from his reels. Plans need "concept"; first run of the day adds up to 3 from concept-candidates (Meta API likes/comments; saves need instagram_manage_insights on the token). Repeating concepts is fine (trial = new audience).
