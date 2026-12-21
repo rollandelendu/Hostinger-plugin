@@ -143,6 +143,7 @@ halfway point when a good one fits (both examples cut once).
   5-15 lines, then the CTA with a reason. The context rule applies to headline
   + caption together.
 
+## Sound
 - SAVE mode: silent audio track; the doc names a sound trending *now* (with the
   date checked) + two backups; Rolland adds it in the app.
 - AUTO-POST mode (Rolland's decision, 2026-12-17): attach a trending sound
