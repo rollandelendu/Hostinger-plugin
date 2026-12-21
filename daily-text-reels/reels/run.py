@@ -23,7 +23,7 @@ import traceback
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import cache, config, render
+from . import dynamic, cache, config, render
 from .config import DOCS, FOLDERS, WORK, LOGS
 
 TZ = ZoneInfo("America/Chicago")
@@ -134,6 +134,8 @@ def cmd_prep(a):
     out["reels_per_day"] = per_day
     out["reels_today"] = len(done_today)
     out["already_done_today"] = len(done_today) >= per_day      # today's quota is used up
+    # Rolland (2026-12-21): mix loop formats into the day: classic, typed, caption-loop, repeat
+    out["format_today"] = dynamic.FORMATS[len(done_today) % len(dynamic.FORMATS)]
 
     real = [r for r in logs if r["new_format"]] or logs
     last = real[-1] if real else None
@@ -230,9 +232,29 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     for pat, why in config.BANNED:
         for m in re.finditer(pat, alltext, re.I):
             errs.append(f"banned wording '{m.group()}': {why}")
+    fmt = plan.get("format", "classic")
     words = render.word_count(text)
-    if not 25 <= words <= 45:
+    if fmt not in dynamic.FORMATS:
+        errs.append(f"format must be one of {dynamic.FORMATS}")
+    elif fmt == "classic" and not 25 <= words <= 45:
         errs.append(f"on-screen text is {words} words (needs 25-45)")
+    elif fmt == "typed":
+        head, rest = dynamic.split_text(text)
+        if not head or len(rest) < 2:
+            errs.append("typed: text needs a headline paragraph, a blank line, then 2+ lines that type in")
+        if not 15 <= words <= 40:
+            errs.append(f"typed: on-screen text is {words} words (needs 15-40)")
+    elif fmt == "caption-loop":
+        if not 6 <= words <= 20:
+            errs.append(f"caption-loop: on-screen text is {words} words (needs 6-20: only the headline)")
+        if "\n\n" in text.strip():
+            errs.append("caption-loop: on screen is only the headline; the information goes in the caption")
+        if not re.search(r"(:|👇|⤵|here'?s|caption|below)", text.lower()):
+            errs.append("caption-loop: the headline must promise the info and point to the caption (end with ':' or 'Here's...')")
+    if fmt in ("typed", "caption-loop") and plan.get("duration") not in (None, dynamic.LOOP_SECONDS):
+        errs.append(f"{fmt}: duration must be {dynamic.LOOP_SECONDS}s (short, so it loops)")
+    if status and status.get("format_today") and fmt != status["format_today"]:
+        errs.append(f"format should be {status['format_today']} for this slot (rotation in RUN.md)")
     emojis = render.EMOJI_RE.findall(text)
     if len(emojis) > 2:
         errs.append(f"{len(emojis)} emojis on screen (max 2)")
@@ -243,7 +265,7 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     if not any(p in first for p in config.PLACES):
         errs.append("no real place/platform (Goodwill bins, eBay, Depop, Vinted, Poshmark) in the first words")
     # Rolland (2026-12-21): reels with no context make no sense to a stranger.
-    low = text.lower()
+    low = (text + "\n" + plan.get("caption", "")).lower() if fmt == "caption-loop" else text.lower()
     if "used clothing" not in low and not ("thrift store" in low and "load" in low):
         errs.append("no context: the on-screen text must say what this is about in plain words "
                     "(used clothing, or thrift stores + truckloads) so a stranger can follow it")
@@ -264,7 +286,12 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     if cap_emoji:
         errs.append(f"caption emojis other than the calendar: {cap_emoji}")
     cap_lines = [l for l in cap.splitlines() if l.strip()]
-    if not 3 <= len(cap_lines) <= 7:
+    if fmt == "caption-loop":
+        if not 5 <= len(cap_lines) <= 16:
+            errs.append(f"caption-loop: caption has {len(cap_lines)} lines (5-15 plus the CTA: it holds the information)")
+        if len([l for l in cap_lines if re.match(r"^\d+[-.)]", l.strip())]) < 3:
+            errs.append('caption-loop: the caption needs the promised info as 3+ numbered points ("1-", "2-")')
+    elif not 3 <= len(cap_lines) <= 7:
         errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA)")
     errs += cta_errors(cap_lines[-1] if cap_lines else "", (status or {}).get("cta"))
     if status:
@@ -278,7 +305,7 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
         if plan.get("style") != status.get("style_today"):
             errs.append(f"style should be {status.get('style_today')} today (alternates)")
     want = render.reel_length(words)
-    if plan.get("duration") and abs(plan["duration"] - want) > 0.05:
+    if fmt == "classic" and plan.get("duration") and abs(plan["duration"] - want) > 0.05:
         errs.append(f"length should be {want}s (words x 0.3 + 3, 7-15)")
     return errs
 
@@ -337,10 +364,18 @@ def cmd_render(a):
     d = WORK / plan.get("date", today())
     d.mkdir(parents=True, exist_ok=True)
     out = d / (out_name(plan) + ".mp4")
-    dur = plan.get("duration") or render.reel_length(render.word_count(plan["text"]))
-    res = render.render(str(path), plan["text"], plan["style"], str(out), float(plan.get("start", 0)),
-                        dur, plan.get("music_local"))
-    res["frames"] = render.frames(str(out), str(d / "check"))
+    fmt = plan.get("format", "classic")
+    if fmt == "classic":
+        dur = plan.get("duration") or render.reel_length(render.word_count(plan["text"]))
+        res = render.render(str(path), plan["text"], plan["style"], str(out), float(plan.get("start", 0)),
+                            dur, plan.get("music_local"))
+        res["frames"] = render.frames(str(out), str(d / "check"))
+    else:
+        clip2 = str(cache.get_clip(g, plan["clip2_id"])) if plan.get("clip2_id") else None
+        res = dynamic.render_loop(fmt, str(path), plan["text"], plan["style"], str(out),
+                                  float(plan.get("start", 0)), clip2, float(plan.get("start2", 0)))
+        # typed: start of typing, middle, everything on screen; caption-loop: arrow drawing, drawn, end
+        res["frames"] = render.frames(str(out), str(d / "check"), [0.6, 2.0, 4.0])
     res["out"] = str(out)
     res["source_bytes"] = path.stat().st_size
     runlog("render", out=str(out), **{k: res[k] for k in ("duration", "bytes", "safe", "font_px", "style")})
@@ -376,7 +411,7 @@ def reel_doc_text(plan, video, status) -> str:
               "ROLLAND'S COPY (edit here)", plan["text"], "",
               "AS WRITTEN BY THE RUN (don't edit)", plan["text"], "",
               "DETAILS",
-              f"Template: {plan['template']}", f"Style: {plan['style']}",
+              f"Format: {plan.get('format', 'classic')}", f"Template: {plan['template']}", f"Style: {plan['style']}",
               f"Clip: {plan['clip_code']} ({plan['clip_id']})",
               f"Start: {plan.get('start', 0)}s   Length: {plan.get('duration')}s",
               f"Based on: {plan.get('outlier') or 'test'}",

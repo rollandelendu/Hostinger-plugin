@@ -106,15 +106,16 @@ Every line follows from the one before. No jargon, no unexplained people.
   $0 upfront."
 
 ## Reel format
-- 7-15 s (words x 0.3 + 3), 1080x1920, 30 fps, H.264. 25-45 words, one block of
-  text the whole time over muted B-roll, between 14% from top and 35% from bottom.
+- Classic: 7-15 s (words x 0.3 + 3), 1080x1920, 30 fps, H.264. 25-45 words,
+  one block of text the whole time over muted B-roll, between 14% from top
+  and 35% from bottom. Loop formats: see "Loop formats" below.
 - Max two emojis on screen, from 💰 💡 📞.
 - Styles alternate: **box** (black on white rounded boxes, 46px, top at 17%) /
   **outline** (white, black outline, 52px). TikTok Sans, Montserrat fallback.
 - Templates (never the same twice in a row; ~3 of 4 reels lean on what the
   Outliers doc shows works, the 4th tests something new):
   hook+proof, title+facts, realization story, formula+math, deal breakdown.
-- Caption: 3-6 short lines expanding the idea, ending with the CTA line built
+- Caption (classic and typed): 3-6 short lines expanding the idea, ending with the CTA line built
   from CURRENT CTA in Settings. **The CTA must give a reason** (Rolland,
   2026-12-21: people don't know what they're commenting for): keyword + what
   they get, tied to THIS reel. His approved example (2026-12-21): `Comment
@@ -123,7 +124,25 @@ Every line follows from the one before. No jargon, no unexplained people.
   bare `Comment "Access"`. Lint enforces a reason after the keyword.
   No hashtags. No emojis except 📅. Number points "1-", "2-".
 
-## Sound
+## Loop formats (Rolland, 2026-12-21)
+Mixed into the day: the slot rotation is classic, typed, caption-loop, classic,
+typed, caption-loop, classic (`format_today` in status; lint enforces it).
+Both loop formats are **4.3 s** so viewers watch them several times, which
+keeps watch time high. Same B-roll, styles, context rules, concepts and CTA
+rules as classic. Use a second clip (`clip2_id`, `start2`) for a cut at the
+halfway point when a good one fits (both examples cut once).
+- **typed** (studied from maria.wendt DhLLL9ppj6I): the headline (first
+  paragraph) is on screen from frame 1; after a blank line, 2-4 short lines
+  type in one character at a time with a cursor, and all of it shows for the
+  last 0.6 s. 15-40 words. Too much to read in one pass on purpose. Best for
+  math, steps and deal numbers. Caption as classic.
+- **caption-loop** (studied from maria.wendt Dg-TN2pRers, 54K plays, 302
+  comments): only the headline is on screen (6-20 words), promising the
+  information, ending with ":" or "Here's...". A hand-drawn arrow draws itself
+  down toward the caption. The caption delivers it: 3+ numbered points ("1-"),
+  5-15 lines, then the CTA with a reason. The context rule applies to headline
+  + caption together.
+
 - SAVE mode: silent audio track; the doc names a sound trending *now* (with the
   date checked) + two backups; Rolland adds it in the app.
 - AUTO-POST mode (Rolland's decision, 2026-12-17): attach a trending sound

@@ -44,6 +44,11 @@ to the plan and `--test` to deliver: no Log line, no posting.
      trial reels reach different non-followers every time (Rolland,
      2026-12-21). Favor the concepts from his approved and most-engaged reels.
      Write it in new words following the approved pattern in CLAUDE.md.
+   - **Format** = `format_today` from status (classic / typed /
+     caption-loop; CLAUDE.md "Loop formats"). Put it in the plan as `"format"`.
+     typed: headline, blank line, then the lines that type in. caption-loop:
+     only the headline on screen; the numbered information goes in the
+     caption. Both: `"duration": 4.3`, optional `"clip2_id"` + `"start2"`.
    - Start from a proven angle in the Outliers doc (remake list), with footage
      like what worked, unless today is the test day (about 1 reel in 4; check the
      Log's "outlier" column: if the last 3 were all outlier-based, test).
@@ -88,7 +93,8 @@ to the plan and `--test` to deliver: no Log line, no posting.
    `python -m reels.run lint work/<date>/plan.json` until clean, then
    `python -m reels.run render work/<date>/plan.json`.
 9. **Look at the result.** Read the three check frames (first second, middle,
-   end). Fix text cut off, a lone word on a line, hard-to-read text, sideways
+   end; for loop formats 0.6 s, 2.0 s and 4.0 s: typing under way / arrow
+   drawing, halfway, everything on screen). Fix text cut off, a lone word on a line, hard-to-read text, sideways
    footage, blur, or footage that doesn't match. Re-render until clean.
 10. **Save.** `python -m reels.run deliver work/<date>/plan.json`: uploads the MP4
    (size-verified), creates the reel doc, appends the Log line.

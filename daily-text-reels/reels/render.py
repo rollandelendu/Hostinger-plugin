@@ -198,19 +198,28 @@ def draw_line(img: Image.Image, x: int, y: int, s: str, font, size: int, fill, s
 
 def text_layer(text: str, style: str) -> tuple[Image.Image, dict]:
     font, size, lines, line_h, top = layout(text, style)
+    return draw_layout(font, size, lines, line_h, top, style)
+
+
+def draw_layout(font, size, lines, line_h, top, style, shown=None) -> tuple[Image.Image, dict]:
+    """Draw already-laid-out lines. `shown` (optional) replaces each line's text with the part
+    visible in this frame (same positions, so nothing jumps while text types in)."""
+    full = lines
+    lines = shown if shown is not None else lines
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     asc, desc = font.getmetrics()
     if style == "box":
         pad_x, pad_y, radius = int(size * 0.42), int(size * 0.22), int(size * 0.36)
         d = ImageDraw.Draw(img)
         widths = [measure(l, font, size) for l in lines]
+        fullw = [measure(l, font, size) for l in full]
         rects = []
         for i, (l, w) in enumerate(zip(lines, widths)):
             if not l:
                 rects.append(None)
                 continue
             y = top + i * line_h
-            x0 = (W - w) // 2 - pad_x
+            x0 = (W - fullw[i]) // 2 - pad_x
             y0 = y - (line_h - (asc + desc)) // 2 + int(size * 0.02)
             rects.append((x0, y0, x0 + w + 2 * pad_x, y0 + line_h + 1))
         for r in rects:
@@ -218,15 +227,15 @@ def text_layer(text: str, style: str) -> tuple[Image.Image, dict]:
                 d.rounded_rectangle(r, radius=radius, fill=(255, 255, 255, 255))
         for i, (l, w) in enumerate(zip(lines, widths)):
             if l:
-                draw_line(img, (W - w) // 2, top + i * line_h, l, font, size, (0, 0, 0, 255))
-        bottom = max(r[3] for r in rects if r)
-        first_top = min(r[1] for r in rects if r)
+                draw_line(img, (W - fullw[i]) // 2, top + i * line_h, l, font, size, (0, 0, 0, 255))
+        bottom = max([r[3] for r in rects if r] or [top])
+        first_top = min([r[1] for r in rects if r] or [top])
     else:
         stroke = max(3, round(size * 0.065))
         for pass_ in ("stroke", "fill"):
             for i, l in enumerate(lines):
                 if l:
-                    w = measure(l, font, size)
+                    w = measure(full[i], font, size)
                     draw_line(img, (W - w) // 2, top + i * line_h, l, font, size,
                               (0, 0, 0, 255) if pass_ == "stroke" else (255, 255, 255, 255),
                               stroke=stroke if pass_ == "stroke" else 0,
