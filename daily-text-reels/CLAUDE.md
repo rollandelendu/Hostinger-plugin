@@ -47,6 +47,26 @@ to his Google Drive. The daily procedure is in `RUN.md`.
   specific promise, true proof. Never the "work harder isn't the answer" angle.
   Never repeat a hook already in the Log.
 
+## Full context for a stranger (Rolland, 2026-12-21)
+Trial reels only reach people who have never heard of him. Reels with no
+context got low views, e.g. "Refreshing eBay for one $30 sale? My $10,000
+test-load buyer got stuck abroad..." (who is the buyer? test load of what?) and
+"You're at the wrong bins. Most donation bins are owned by businesses..." (so
+what? what does he do?). Every reel must:
+- Say in plain words what he does: he buys extra donations from thrift stores
+  by the truckload and sells them to used clothing wholesalers (or the part of
+  that the reel is about). Never assume the viewer knows.
+- Connect the opener to the payoff. The platform line (eBay, Goodwill bins...)
+  must be the problem the rest of the text solves, not a question bolted onto
+  an unrelated story. If a story doesn't fit a platform opener, set it up
+  first ("I sell truckloads of used clothing. Last week my buyer...").
+- Not skip steps. Each line follows from the one before; explain any term a
+  stranger wouldn't know ("test load", "credentials", "graded").
+- Pass the cold read in RUN.md before rendering.
+Reels that work this way: "Don't spend another weekend in Goodwill bins.
+Thrift stores sell their extra donations by the truckload, bags like these. I
+sell them to used clothing wholesalers. That's how I generated $500,000..."
+
 ## Reel format
 - 7-15 s (words x 0.3 + 3), 1080x1920, 30 fps, H.264. 25-45 words, one block of
   text the whole time over muted B-roll, between 14% from top and 35% from bottom.

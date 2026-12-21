@@ -36,6 +36,12 @@ to the plan and `--test` to deliver: no Log line, no posting.
      Log's "outlier" column: if the last 3 were all outlier-based, test).
    - Style = `style_today`. Template != `last_template`.
    - Write per CLAUDE.md. Check every number against the Knowledge Base.
+   - **Cold read** (CLAUDE.md "Full context for a stranger"): read ONLY the
+     on-screen text as someone who has never seen him and write in the plan
+     `"cold_read": {"what_he_does": ..., "the_point": ..., "hook_link": ...}`:
+     what this guy does, the one point of the reel, and how the first line
+     connects to the last. If any answer needs knowledge that isn't on screen,
+     rewrite the text first. Lint requires all three.
    - Caption ends with the CTA keyword plus a reason that fits this reel, like
      his approved `Comment "Access" and I'll show you exactly how it works` or
      `... and I'll send you a link to my full lesson on <topic>`. Never a bare

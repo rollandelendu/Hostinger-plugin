@@ -240,6 +240,15 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     first = " ".join(re.sub(r"[^\w$ ]", " ", text.lower()).split()[:12])
     if not any(p in first for p in config.PLACES):
         errs.append("no real place/platform (Goodwill bins, eBay, Depop, Vinted, Poshmark) in the first words")
+    # Rolland (2026-12-21): reels with no context make no sense to a stranger.
+    low = text.lower()
+    if "used clothing" not in low and not ("thrift store" in low and "load" in low):
+        errs.append("no context: the on-screen text must say what this is about in plain words "
+                    "(used clothing, or thrift stores + truckloads) so a stranger can follow it")
+    cr = plan.get("cold_read") or {}
+    for k in ("what_he_does", "the_point", "hook_link"):
+        if len(str(cr.get(k, "")).split()) < 5:
+            errs.append(f"cold_read.{k} missing: answer it as a stranger reading only the on-screen text (see RUN.md)")
     if plan.get("template") not in config.TEMPLATES:
         errs.append(f"template must be one of {config.TEMPLATES}")
     if plan.get("style") not in config.STYLES:
