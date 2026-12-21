@@ -56,8 +56,13 @@ to his Google Drive. The daily procedure is in `RUN.md`.
 - Templates (never the same twice in a row; ~3 of 4 reels lean on what the
   Outliers doc shows works, the 4th tests something new):
   hook+proof, title+facts, realization story, formula+math, deal breakdown.
-- Caption: 3-6 short lines expanding the idea, ending with CURRENT CTA from
-  Settings. No hashtags. No emojis except 📅. Number points "1-", "2-".
+- Caption: 3-6 short lines expanding the idea, ending with the CTA line built
+  from CURRENT CTA in Settings. **The CTA must give a reason** (Rolland,
+  2026-12-21: people don't know what they're commenting for): keyword + what
+  they get, sent as a link, on THIS reel's topic, e.g. `Comment "Access" and
+  I'll send you a link to my full lesson on finding thrift stores that sell by
+  the truckload.` Never a bare `Comment "Access"`. Lint enforces it.
+  No hashtags. No emojis except 📅. Number points "1-", "2-".
 
 ## Sound
 - SAVE mode: silent audio track; the doc names a sound trending *now* (with the

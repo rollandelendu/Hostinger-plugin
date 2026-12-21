@@ -253,10 +253,8 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     cap_lines = [l for l in cap.splitlines() if l.strip()]
     if not 3 <= len(cap_lines) <= 7:
         errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA)")
+    errs += cta_errors(cap_lines[-1] if cap_lines else "", (status or {}).get("cta"))
     if status:
-        unq = lambda x: re.sub(r'["“”]', "", x).lower()
-        if status.get("cta") and unq(status["cta"]).strip() not in unq(cap):
-            errs.append(f"caption doesn't end with the CURRENT CTA ({status['cta']})")
         if plan.get("template") == status.get("last_template"):
             errs.append("same template as the last reel")
         norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
@@ -269,6 +267,26 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     want = render.reel_length(words)
     if plan.get("duration") and abs(plan["duration"] - want) > 0.05:
         errs.append(f"length should be {want}s (words x 0.3 + 3, 7-15)")
+    return errs
+
+
+def cta_keyword(cta_setting: str | None) -> str:
+    m = re.search(r'["“]([^"”]+)["”]', cta_setting or "")
+    return (m.group(1) if m else "Access").strip()
+
+
+def cta_errors(last_line: str, cta_setting: str | None) -> list[str]:
+    """Rolland (2026-12-21): a bare 'Comment "Access"' is stupid: people don't know what
+    they're commenting for. The last caption line must name the keyword AND say what they
+    get: a link, sent to them, to the full lesson on this reel's topic."""
+    kw = cta_keyword(cta_setting)
+    low = re.sub(r'["“”]', "", last_line).lower()
+    errs = []
+    if f"comment {kw.lower()}" not in low:
+        errs.append(f'caption must end with the CTA line: Comment "{kw}" and I\'ll send you a link to ...')
+    elif not ("send you" in low and "link" in low and len(low.split()) >= 10):
+        errs.append(f'CTA gives no reason: say what they get, e.g. Comment "{kw}" and I\'ll send you a link '
+                    f'to my full lesson on <this reel\'s topic>')
     return errs
 
 

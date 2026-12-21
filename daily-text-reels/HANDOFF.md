@@ -144,3 +144,7 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
   REELS PER DAY. Scheduled task "Text Reels - hourly trial auto-post" fires
   :45 past 8-14 Central, one reel per run. Old disabled task
   trig_01HZ3ifUPy5nPaCMuS4FHjG1 (TikTok/Higgsfield version) left disabled.
+- 2026-12-21: CTA must give a reason (Rolland: bare "Comment Access" is
+  meaningless). Settings CURRENT CTA is now a template; lint requires the last
+  caption line to have Comment "<keyword>" + "send you" + "link" + 10+ words.
+  Hourly schedule and 7/day unchanged, per Rolland.
