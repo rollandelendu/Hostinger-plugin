@@ -133,6 +133,9 @@ def cmd_prep(a):
         per_day = max(1, int(re.sub(r"\D", "", s["REELS PER DAY"] or "1") or 1))
     except ValueError:
         per_day = 1
+    ov = next((o for o in config.REELS_PER_DAY_OVERRIDES if o["from"] <= today() <= o["to"]), None)
+    if ov:
+        per_day = ov["n"]
     out["reels_per_day"] = per_day
     out["reels_today"] = len(done_today)
     out["already_done_today"] = len(done_today) >= per_day      # today's quota is used up
@@ -152,7 +155,7 @@ def cmd_prep(a):
         last_use[r["clip_id"]] = i
     hot.sort(key=lambda h: last_use.get(h["id"], -1))   # least recently used first
     out["hot_clips"] = [h for h in hot if h["id"] != out["last_clip_id"]]
-    out["hot_slot"] = bool(out["hot_clips"]) and len(done_today) in HOT_SLOTS
+    out["hot_slot"] = bool(out["hot_clips"]) and len(done_today) % 2 == 0
     uses = {}
     for r in logs:
         uses[r["clip_id"]] = uses.get(r["clip_id"], 0) + 1
@@ -643,7 +646,7 @@ def cmd_audio(a):
 # moment) from the reels that held viewers past 3 seconds, to test whether the footage is why.
 HOT_SKIP_MAX = 0.36      # skip rate in the first 3 s at or below this ...
 HOT_VIEWS_MIN = 2000     # ... and at least this many views = a hot clip + start
-HOT_SLOTS = (0, 2, 4, 6) # reels_today values that must use a hot clip (4 of 7); the rest are fresh
+# every other reel uses a hot clip (slots 0, 2, 4...): 4 of 7, 5 of 10; the rest are fresh
 
 SCORE_HEADER = """TEXT REELS - CLIP SCOREBOARD
 Which B-roll clip (and which moment of it) the best reels used. A HOT line is a clip + start time

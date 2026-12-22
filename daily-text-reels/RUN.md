@@ -1,8 +1,13 @@
 # The hourly run (9 AM to 3 PM Central, 7 a day)
 
-A scheduled task fires at :45 past 8 through 2 (Central), so each reel posts
-around the top of the hour, 9:00 to 3:00. **Each run makes and posts exactly
-one reel.** The number per day comes from REELS PER DAY in Settings (7).
+A scheduled task fires at :45 past the hour (Central), so each reel posts
+around the top of the hour. **Each run makes and posts exactly one reel.**
+The number per day comes from REELS PER DAY in Settings (7), unless a dated
+override in `config.REELS_PER_DAY_OVERRIDES` applies: Dec 22-26, 2026 = 10 a
+day, with the task firing 8:45 AM-5:45 PM (posts 9 AM-6 PM). On Dec 27 the
+schedule goes back to 8:45 AM-2:45 PM (posts 9 AM-3 PM), 7 a day. Extra runs
+after the day's quota stop at prep. Every other reel (slots 0, 2, 4...) uses
+a hot clip.
 
 Work from `daily-text-reels/`. Scripts do the mechanics; you do the judgment.
 Follow `CLAUDE.md`. If one step fails, still deliver what worked, and say what

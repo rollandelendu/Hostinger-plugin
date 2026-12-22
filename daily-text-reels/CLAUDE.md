@@ -141,9 +141,9 @@ Every line follows from the one before. No jargon, no unexplained people.
 ## Hot clips (Rolland, 2026-12-22)
 His experience: the footage is often what stops the scroll. The **Clip
 Scoreboard** doc (Drive, id in state.json) lists HOT clips: clip + start time
-whose reel had <= 36% skipped in the first 3 s and 2,000+ views. 4 of the 7
-daily reels reuse a HOT clip from that exact start (lint enforces it); 3 use
-fresh footage, so hot vs fresh can be compared. Seeded Dec 22 from Windsor
+whose reel had <= 36% skipped in the first 3 s and 2,000+ views. Every
+other reel (slots 0, 2, 4...: 4 of 7, 5 of 10) reuses a HOT clip from that
+exact start (lint enforces it); the rest use fresh footage, so hot vs fresh can be compared. Seeded Dec 22 from Windsor
 insights: 7 HOT clips. Add new HOT lines as better reels come in.
 
 ## Loop formats (Rolland, 2026-12-21)
