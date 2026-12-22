@@ -50,13 +50,14 @@ ALLOWED_EMOJI = {"💰", "💡", "📞"}
 # sale ever, normally $107, $47 through Dec 25), then "comment Access and I'll send you a link".
 # Rolland OK'd the price in CAPTIONS for this sale (Dec 21). Never on screen.
 PROMOS = [
-    {"name": "Christmas sale 2026 (Dec 22-24 posts; sale runs through Dec 25)",
-     "from": "2026-12-22", "to": "2026-12-24",
+    {"name": "Christmas sale 2026 (Dec 22-25, ends 11:59 PM Central Dec 25)",
+     "from": "2026-12-22", "to": "2026-12-25",
      "must_include": ["christmas", "biggest sale", "$107", "$47", "all 7", "dec 25"],
      "must_not_include": ["closes tonight"],
      "no_price_on_screen": True,
-     "example": ("I've sold over 9 million pounds of used clothing, and I filmed 7 mini courses showing you exactly what to do, step by step.\n"
-                 "To celebrate Christmas, we're running our biggest sale ever: they're normally $107, but from Dec 22 through Dec 25 you get all 7 courses for just $47.\n"
-                 "Comment the word \"Access\" and I'll send you the link before the sale ends."),
-     "note": "These three lines close every caption, after the info. Vary the wording; keep every fact."},
+     # Rolland's own wording (Dec 22): use it as written, as the last two lines of the caption.
+     "example": ("I've sold over 9 million pounds of used clothing, and I just recorded 7 mini courses showing you how to do this, step by step.\n"
+                 "And to celebrate the joy of Christmas, we're running our biggest sale ever: from Dec 22 through Dec 25 "
+                 "you can now get all 7 courses for just $47 instead of $107, if you comment \"Access\"."),
+     "note": "Rolland's wording: end every caption with these two lines exactly."},
 ]

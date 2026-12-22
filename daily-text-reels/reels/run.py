@@ -349,8 +349,11 @@ def cta_errors(last_line: str, cta_setting: str | None) -> list[str]:
         errs.append(f'caption must end with the CTA line: Comment "{kw}" and I\'ll ...')
         return errs
     rest = m.group(1)
+    before = low[:m.start()]
     r = re.search(r"\b(and|so) (i'll|i will|ill|i'm going to)\b(.*)", rest)
-    if not r or len(r.group(3).split()) < 4:
+    # the reason can also come first: "...get all 7 courses for just $47, if you comment Access"
+    reason_first = len(before.split()) >= 8 and re.search(r"\b(get|send|show|access to)\b", before)
+    if not reason_first and (not r or len(r.group(3).split()) < 4):
         errs.append(f'CTA gives no reason: say what they get, e.g. Comment "{kw}" and I\'ll show you '
                     f'exactly how it works / and I\'ll send you a link to my full lesson on <topic>')
     return errs

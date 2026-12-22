@@ -68,14 +68,15 @@ to the plan and `--test` to deliver: no Log line, no posting.
      a proof line about the lessons, then `...comment the word "Access" and
      I'll send you a link.`
    - **Promo** (`promo` in status, from `config.PROMOS`): while one is
-     active, the caption ends with its 3-line close after the info, in fresh
-     words that keep every fact. Christmas sale 2026 (posts on Dec 22-24):
-     "I've sold over 9 million pounds of used clothing, and I filmed 7 mini
-     courses showing you exactly what to do, step by step." / "To celebrate
-     Christmas, we're running our biggest sale ever: they're normally $107,
-     but from Dec 22 through Dec 25 you get all 7 courses for just $47." /
-     `Comment the word "Access" and I'll send you the link before the sale
-     ends.` Price in the caption only, never on screen. Lint checks it.
+     active, the caption ends with its close, after the info. Christmas sale
+     2026 (every caption Dec 22-25; the sale ends 11:59 PM Central Dec 25),
+     Rolland's exact wording, as the last two lines:
+     "I've sold over 9 million pounds of used clothing, and I just recorded 7
+     mini courses showing you how to do this, step by step." /
+     "And to celebrate the joy of Christmas, we're running our biggest sale
+     ever: from Dec 22 through Dec 25 you can now get all 7 courses for just
+     $47 instead of $107, if you comment "Access"."
+     Price in the caption only, never on screen. Lint checks it.
    - Pick the clip from `work/<date>/catalog_usable.json` (no SKIP, not the last
      clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
      Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland

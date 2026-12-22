@@ -128,13 +128,15 @@ Every line follows from the one before. No jargon, no unexplained people.
   9 million pounds of used clothing and I just filmed the lessons showing you
   exactly what to do step by step, so you never have to guess." / "If you want
   access, just comment the word "Access" and I'll send you a link."
-- Promos (Rolland, 2026-12-21): during a dated promo in `config.PROMOS` every
-  caption ends with its close. Christmas sale 2026 (posts Dec 22-24, sale
-  through Dec 25): proof + "I filmed 7 mini courses showing you exactly what
-  to do", then Christmas / biggest sale ever / normally $107 / all 7 for $47
-  through Dec 25, then `Comment the word "Access" and I'll send you the link`.
-  Rolland OK'd the price in captions for this sale (overrides voice.md for
-  captions only). Never a price on screen.
+- Promos (Rolland, 2026-12-21/22): during a dated promo in `config.PROMOS` every
+  caption ends with its close. Christmas sale 2026: every caption Dec 22-25
+  (sale ends 11:59 PM Central Dec 25) ends with his exact two lines in
+  `config.PROMOS` ("...I just recorded 7 mini courses showing you how to do
+  this, step by step." / "And to celebrate the joy of Christmas, we're running
+  our biggest sale ever: from Dec 22 through Dec 25 you can now get all 7
+  courses for just $47 instead of $107, if you comment "Access"."). He OK'd
+  the price in captions for this sale (overrides voice.md for captions only).
+  Never a price on screen.
 
 ## Loop formats (Rolland, 2026-12-21)
 Mixed into the day: the slot rotation is classic, typed, caption-loop, classic,
