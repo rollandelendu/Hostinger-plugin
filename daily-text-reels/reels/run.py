@@ -112,6 +112,8 @@ def cmd_prep(a):
         docs["outliers"] = st["outliers_doc"]
     if st.get("concepts_doc"):
         docs["concepts"] = st["concepts_doc"]
+    if st.get("clip_scores_doc"):
+        docs["clips"] = st["clip_scores_doc"]
     texts = {}
     for name, did in docs.items():
         try:
@@ -144,6 +146,13 @@ def cmd_prep(a):
     out["style_today"] = "outline" if (last and last["style"].lower().startswith("box")) else "box"
     out["last_template"] = last["template"] if last else None
     out["last_clip_id"] = logs[-1]["clip_id"] if logs else None
+    hot = hot_rows(texts.get("clips", ""))
+    last_use = {}
+    for i, r in enumerate(logs):
+        last_use[r["clip_id"]] = i
+    hot.sort(key=lambda h: last_use.get(h["id"], -1))   # least recently used first
+    out["hot_clips"] = [h for h in hot if h["id"] != out["last_clip_id"]]
+    out["hot_slot"] = bool(out["hot_clips"]) and len(done_today) in HOT_SLOTS
     uses = {}
     for r in logs:
         uses[r["clip_id"]] = uses.get(r["clip_id"], 0) + 1
@@ -306,6 +315,17 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
         norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
         if any(norm(plan.get("hook", "")) == norm(h) for h in status.get("recent_hooks", [])):
             errs.append("hook already in the Log")
+        if status.get("hot_slot"):
+            hot = {h["id"]: h for h in status.get("hot_clips", [])}
+            h = hot.get(plan.get("clip_id"))
+            if not h:
+                errs.append("hot-clip slot: use a HOT clip from the Clip Scoreboard (status.hot_clips; first = least recently used)")
+            elif abs(float(plan.get("start", 0)) - h["start"]) > 0.5:
+                errs.append(f"hot-clip slot: start {h['code']} at {h['start']}s, the moment that held viewers")
+            if plan.get("clip_pick") != "hot":
+                errs.append('hot-clip slot: set "clip_pick": "hot"')
+        elif plan.get("clip_pick") not in ("fresh", None):
+            errs.append('not a hot-clip slot: "clip_pick" should be "fresh"')
         if plan.get("clip_id") and plan.get("clip_id") == status.get("last_clip_id"):
             errs.append("same clip as the last reel")
         if plan.get("style") != status.get("style_today"):
@@ -475,7 +495,8 @@ def cmd_deliver(a):
     sound = f"{plan['sound'].get('name')} - {plan['sound'].get('artist')}"
     post_status = "TEST, not logged" if plan["test"] else ("saved" if not plan.get("post_link") else f"posted {plan['post_link']}")
     line = " | ".join([plan.get("date", today()), plan["style"], plan["template"], plan["clip_id"], plan["clip_code"],
-                       plan["hook"].replace("\n", " "), video["webViewLink"], plan.get("outlier") or "test",
+                       plan["hook"].replace("\n", " "), video["webViewLink"],
+                       (plan.get("outlier") or "test") + (" [hot clip]" if plan.get("clip_pick") == "hot" else ""),
                        sound, post_status])
     report["log_line"] = line
     if not plan["test"]:
@@ -615,6 +636,45 @@ def cmd_audio(a):
         print(json.dumps({k: r.get(k) for k in ("audio_id", "title", "display_artist", "duration_in_ms",
                                                  "is_ads_eligible", "on_platform_audio_preview_link")},
                          ensure_ascii=False))
+
+
+# ------------------------------------------------------------------ clip scoreboard
+# Rolland (2026-12-22): the clip is often what stops the scroll. Reuse the B-roll (at the same
+# moment) from the reels that held viewers past 3 seconds, to test whether the footage is why.
+HOT_SKIP_MAX = 0.36      # skip rate in the first 3 s at or below this ...
+HOT_VIEWS_MIN = 2000     # ... and at least this many views = a hot clip + start
+HOT_SLOTS = (0, 2, 4, 6) # reels_today values that must use a hot clip (4 of 7); the rest are fresh
+
+SCORE_HEADER = """TEXT REELS - CLIP SCOREBOARD
+Which B-roll clip (and which moment of it) the best reels used. A HOT line is a clip + start time
+whose reel held viewers past the first 3 seconds (skip rate <= 36%) and reached 2,000+ views.
+4 of the 7 daily reels reuse a HOT clip from that start; the other 3 use fresh footage, so we can
+see whether the footage is the reason. Rolland can add or remove lines.
+
+Format: HOT | CLIP CODE | clip id | start seconds | best result | source reel
+"""
+
+
+def scoreboard_doc(g) -> str:
+    st = state()
+    if not st.get("clip_scores_doc"):
+        doc = g.doc_create("Text Reels - Clip Scoreboard", FOLDERS["daily"], SCORE_HEADER)
+        st["clip_scores_doc"] = doc["id"]
+        save_state(st)
+    return st["clip_scores_doc"]
+
+
+def hot_rows(text: str) -> list[dict]:
+    out = []
+    for line in text.splitlines():
+        parts = [x.strip() for x in line.split(" | ")]
+        if len(parts) >= 4 and parts[0] == "HOT":
+            try:
+                out.append({"code": parts[1], "id": parts[2], "start": float(parts[3]),
+                            "result": parts[4] if len(parts) > 4 else "", "source": parts[5] if len(parts) > 5 else ""})
+            except ValueError:
+                pass
+    return out
 
 
 # ------------------------------------------------------------------ concept library

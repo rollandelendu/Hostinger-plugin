@@ -138,6 +138,14 @@ Every line follows from the one before. No jargon, no unexplained people.
   the price in captions for this sale (overrides voice.md for captions only).
   Never a price on screen.
 
+## Hot clips (Rolland, 2026-12-22)
+His experience: the footage is often what stops the scroll. The **Clip
+Scoreboard** doc (Drive, id in state.json) lists HOT clips: clip + start time
+whose reel had <= 36% skipped in the first 3 s and 2,000+ views. 4 of the 7
+daily reels reuse a HOT clip from that exact start (lint enforces it); 3 use
+fresh footage, so hot vs fresh can be compared. Seeded Dec 22 from Windsor
+insights: 7 HOT clips. Add new HOT lines as better reels come in.
+
 ## Loop formats (Rolland, 2026-12-21)
 Mixed into the day: the slot rotation is classic, typed, caption-loop, classic,
 typed, caption-loop, classic (`format_today` in status; lint enforces it).

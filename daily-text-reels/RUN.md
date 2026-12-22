@@ -77,6 +77,12 @@ to the plan and `--test` to deliver: no Log line, no posting.
      ever: from Dec 22 through Dec 25 you can now get all 7 courses for just
      $47 instead of $107, if you comment "Access"."
      Price in the caption only, never on screen. Lint checks it.
+   - **Hot clip or fresh** (Clip Scoreboard doc, `context/clips.txt`): when
+     `hot_slot` is true (4 of the 7 daily slots), use the FIRST clip in
+     `hot_clips` (least recently used) at its listed `start`, and set
+     `"clip_pick": "hot"` (Log marks it [hot clip]). Same clip, same moment:
+     we're testing whether the footage stops the scroll. Write the text to fit
+     that footage. Otherwise set `"clip_pick": "fresh"` and pick as below.
    - Pick the clip from `work/<date>/catalog_usable.json` (no SKIP, not the last
      clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
      Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland
