@@ -45,17 +45,18 @@ BANNED = [
 PLACES = ["goodwill", "ebay", "depop", "vinted", "poshmark"]
 ALLOWED_EMOJI = {"💰", "💡", "📞"}
 
-# Dated caption promos (Rolland, 2026-12-21). While today (Central) is inside a window, every
-# caption must carry the urgency line, then the CTA with a reason. Ends by itself after "to".
-# No price or discount in a reel (voice.md), and no "closes tonight".
+# Dated caption promos (Rolland, 2026-12-21/22). While today (Central) is inside a window, the
+# caption ends with the promo close: proof + what the lessons are, the sale (Christmas, biggest
+# sale ever, normally $107, $47 through Dec 25), then "comment Access and I'll send you a link".
+# Rolland OK'd the price in CAPTIONS for this sale (Dec 21). Never on screen.
 PROMOS = [
-    {"name": "Christmas sale 2026 (biggest sale ever, 3 days, Dec 22-24: the next 21 posts)",
+    {"name": "Christmas sale 2026 (Dec 22-24 posts; sale runs through Dec 25)",
      "from": "2026-12-22", "to": "2026-12-24",
-     "must_include": ["christmas", "biggest sale", "3 days"],
-     # course prices and discounts only: deal numbers like $2,150 a load stay allowed
-     "must_not_include": [r"\$\s?(47|67|107|40)\b", r"\d+\s?% off", r"\$\s?\d+\s?off", "closes tonight", "discount"],
-     "example": ("To celebrate the joy of Christmas, we're running our biggest sale ever, and it only lasts 3 days.\n"
-                 "Comment \"Access\" and I'll send you the link before the sale ends"),
-     "note": "Urgency line right before the CTA line. Vary the wording; keep the three facts. "
-             "The CTA still says what they get (the link to the sale)."},
+     "must_include": ["christmas", "biggest sale", "$107", "$47", "all 7", "dec 25"],
+     "must_not_include": ["closes tonight"],
+     "no_price_on_screen": True,
+     "example": ("I've sold over 9 million pounds of used clothing, and I filmed 7 mini courses showing you exactly what to do, step by step.\n"
+                 "To celebrate Christmas, we're running our biggest sale ever: they're normally $107, but from Dec 22 through Dec 25 you get all 7 courses for just $47.\n"
+                 "Comment the word \"Access\" and I'll send you the link before the sale ends."),
+     "note": "These three lines close every caption, after the info. Vary the wording; keep every fact."},
 ]

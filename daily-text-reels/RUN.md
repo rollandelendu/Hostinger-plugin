@@ -64,13 +64,18 @@ to the plan and `--test` to deliver: no Log line, no posting.
      his approved `Comment "Access" and I'll show you exactly how it works` or
      `... and I'll send you a link to my full lesson on <topic>`. Never a bare
      `Comment "Access"`: it has to say what they get.
+   - **Close** every caption like his example (CLAUDE.md "Caption close"):
+     a proof line about the lessons, then `...comment the word "Access" and
+     I'll send you a link.`
    - **Promo** (`promo` in status, from `config.PROMOS`): while one is
-     active, put its urgency line right before the CTA, in fresh words that
-     keep its facts. Christmas sale 2026 (Dec 22-24, the 21 posts of the
-     sale): "To celebrate the joy of Christmas, we're running our biggest sale
-     ever, and it only lasts 3 days." then `Comment "Access" and I'll send you
-     the link before the sale ends`. Never a price, discount or "closes
-     tonight" in a reel. Lint checks it.
+     active, the caption ends with its 3-line close after the info, in fresh
+     words that keep every fact. Christmas sale 2026 (posts on Dec 22-24):
+     "I've sold over 9 million pounds of used clothing, and I filmed 7 mini
+     courses showing you exactly what to do, step by step." / "To celebrate
+     Christmas, we're running our biggest sale ever: they're normally $107,
+     but from Dec 22 through Dec 25 you get all 7 courses for just $47." /
+     `Comment the word "Access" and I'll send you the link before the sale
+     ends.` Price in the caption only, never on screen. Lint checks it.
    - Pick the clip from `work/<date>/catalog_usable.json` (no SKIP, not the last
      clip). Prefer Used Clothing. Between good matches, the lowest `uses`.
      Hot tub/lifestyle only for lines about freedom. TALK clips have Rolland

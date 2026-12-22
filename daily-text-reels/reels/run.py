@@ -289,15 +289,17 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
     cap_lines = [l for l in cap.splitlines() if l.strip()]
     promo_on = bool((status or {}).get("promo") or active_promo(plan.get("date")))
     if fmt == "caption-loop":
-        if not 5 <= len(cap_lines) <= (17 if promo_on else 16):
+        if not 5 <= len(cap_lines) <= (19 if promo_on else 16):
             errs.append(f"caption-loop: caption has {len(cap_lines)} lines (5-15 plus the CTA: it holds the information)")
         if len([l for l in cap_lines if re.match(r"^\d+[-.)]", l.strip())]) < 3:
             errs.append('caption-loop: the caption needs the promised info as 3+ numbered points ("1-", "2-")')
-    elif not 3 <= len(cap_lines) <= (8 if promo_on else 7):
-        errs.append(f"caption has {len(cap_lines)} lines (3-6 plus the CTA{' and the promo line' if promo_on else ''})")
+    elif not 3 <= len(cap_lines) <= (10 if promo_on else 8):
+        errs.append(f"caption has {len(cap_lines)} lines (3-6 of info, then the close{' with the promo' if promo_on else ''})")
     errs += cta_errors(cap_lines[-1] if cap_lines else "", (status or {}).get("cta"))
     promo = (status or {}).get("promo") or active_promo(plan.get("date"))
     errs += promo_errors(cap, promo)
+    if promo and promo.get("no_price_on_screen") and re.search(r"\$\s?(47|107)\b", text):
+        errs.append("promo: the course price goes in the caption only, never on screen")
     if status:
         if plan.get("template") == status.get("last_template"):
             errs.append("same template as the last reel")
@@ -324,7 +326,7 @@ def promo_errors(caption: str, promo: dict | None) -> list[str]:
         return []
     low = caption.lower().replace("’", "'")
     errs = [f'promo "{promo["name"]}": caption must mention "{w}"' for w in promo["must_include"] if w not in low]
-    errs += [f'promo: caption must not contain "{m.group()}" (no price, discount or "closes tonight" in reels)'
+    errs += [f'promo: caption must not contain "{m.group()}"'
              for pat in promo.get("must_not_include", []) for m in [re.search(pat, low)] if m]
     return errs
 
@@ -342,7 +344,7 @@ def cta_errors(last_line: str, cta_setting: str | None) -> list[str]:
     kw = cta_keyword(cta_setting)
     low = re.sub(r'["“”]', "", last_line).lower().replace("’", "'")
     errs = []
-    m = re.search(rf"comment {re.escape(kw.lower())}\b(.*)", low)
+    m = re.search(rf"comment (?:the word )?{re.escape(kw.lower())}\b(.*)", low)
     if not m:
         errs.append(f'caption must end with the CTA line: Comment "{kw}" and I\'ll ...')
         return errs
