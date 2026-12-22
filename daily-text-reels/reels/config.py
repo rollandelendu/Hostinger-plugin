@@ -62,8 +62,8 @@ PROMOS = [
      "note": "Rolland's wording: end every caption with these two lines exactly."},
 ]
 
-# Dated overrides of REELS PER DAY (Rolland, 2026-12-22: 10 a day until Dec 27, then back to 7).
+# Dated overrides of REELS PER DAY (Rolland, 2026-12-22: 10 a day through Dec 25, back to 7 on Dec 26).
 # Inside a window this wins over the Settings doc; outside it, Settings decides.
 REELS_PER_DAY_OVERRIDES = [
-    {"from": "2026-12-22", "to": "2026-12-26", "n": 10},
+    {"from": "2026-12-22", "to": "2026-12-25", "n": 10},
 ]
