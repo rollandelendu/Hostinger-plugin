@@ -171,11 +171,7 @@ Use it when he asks for a thumbnail or cover ("same thumbnail look").
 
 ## "Save this video" moments (standing rule, Dec 2026)
 
-Whenever he says "save this video" in any reel, use the **Instagram UI save animation** (approved on
-"Start from scratch"; code in `edits/start-from-scratch-fact-flash/ov.html` `#ig` block + `comp.py`):
-the frame dims, a phone-style Instagram Reels screen pops in playing his own clip (live, rounded
-corners), with the Reels header, right-side rail (like, comment, share, bookmark, more), his
-@rollandelendu handle + Follow and a caption line. A finger-tap dot slides to the bookmark and taps it
-on the word after "video" (bookmark fills white with a bounce and a ripple), a "Saved / View
-collection" toast slides up, then the card drops out before the next sentence. Sounds: swish on
-entry, pop on the tap. NOT the cream-serif "Save this video" title from Find bale suppliers.
+**Every time** he says "save this video" in any of his videos, use the `ig-save` skill
+(`.claude/skills/ig-save/`): the Instagram Reels screen with his clip, a finger tapping the save
+button, "Saved" toast. It applies in every edit style (Fact Flash, Doc Story, overlays-only).
+Not the cream-serif "Save this video" title.

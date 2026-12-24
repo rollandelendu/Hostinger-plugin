@@ -38,6 +38,9 @@ style comes from @wafa_explains' reel DgXsS_MBrys. Four layers, all synced to hi
    and payoff lines. Between punches, a slow 1.00-1.05 push-in. A slow push through the CTA to the end.
    The zoom anchor is his face. Text is not zoomed.
 
+**"Save this video"**: every time he says it, add the `ig-save` animation (Instagram Reels screen,
+finger taps the save button). Run `.claude/skills/ig-save/ig_save.py` on the rendered video before the mix.
+
 **Do not**:
 - add AI camera angles; the Higgsfield/Kling side-angle B-cam failed because the lips didn't sync;
 - put text over his face;

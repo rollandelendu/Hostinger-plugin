@@ -63,8 +63,10 @@ window.seek=function(t){
  const filled=t>=TAP;$('igbm').setAttribute('fill',filled?'#fff':'none');$('igbmw').style.transform=`scale(${filled?1+.35*Math.sin(Math.PI*C((t-TAP)/.25)):1})`;
  const tk=C((t-(TAP+.15))/.3);$('igtoast').style.opacity=tk;$('igtoast').style.transform=`translateY(${(1-ease(tk))*30}px)`;
  // bale "like these"
- const bOn=t>=27.86&&t<29.45,bkk=C((t-27.86)/.35),bo=C((t-29.2)/.25);const b=$('bale');
- b.style.opacity=bOn?C(bkk*2)*(1-bo):0;b.style.transform=`translateY(${(1-ease(bkk))*-50}px) scale(${.8+.2*back(bkk)}) rotate(${-3+Math.sin(t*2)*1.5}deg)`;
+ // bale on each "bales like these"
+ const b=$('bale');let bop=0,btr='';
+ for(const [a,e] of [[27.86,29.45],[40.90,42.05]]){if(t>=a&&t<e){const bkk=C((t-a)/.35),bo=C((t-(e-.25))/.25);bop=C(bkk*2)*(1-bo);btr=`translateY(${(1-ease(bkk))*-50}px) scale(${.8+.2*back(bkk)}) rotate(${-3+Math.sin(t*2)*1.5}deg)`;}}
+ b.style.opacity=bop;b.style.transform=btr;
  // AI overview
  const ak=C((t-59.85)/.35);$('dim').style.opacity=ease(ak);
  const a=$('ai');a.style.opacity=C(ak*2);a.style.transform=`translateY(${(1-ease(ak))*80}px) scale(${(.85+.15*back(ak))*(1+0.05*C((t-60.2)/4))})`;

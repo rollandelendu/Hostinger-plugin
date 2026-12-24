@@ -69,6 +69,9 @@ Reference: `edits/My journey - edit.mp4`; every file that made it is in `example
 
    Prefix each ID with `epidemic_sound:`.
 
+**"Save this video"**: every time he says it, add the `ig-save` animation (Instagram Reels screen,
+finger taps the save button). Run `.claude/skills/ig-save/ig_save.py` on the rendered video before the mix.
+
 **Do not**:
 - invent numbers or facts in the illustrations; use only what he says. Generic labels ("Lesson 1") are
   fine. Tell him about any detail you added (his name on a form, for example);
