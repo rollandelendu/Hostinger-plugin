@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(InstrumentSerif-Italic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{position:absolute;left:0;top:0}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.title{position:absolute;left:0;top:118px;width:1080px;text-align:center;font-weight:800;font-size:66px;letter-spacing:-1.5px;line-height:1.08;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.title span{display:inline-block;margin:0 9px}
+.title i{font-family:IS;font-weight:400;font-style:normal;font-size:78px;letter-spacing:0}
+.card{position:absolute;background:linear-gradient(180deg,#1b1b1d,#121213);border:2px solid rgba(255,255,255,.13);border-radius:34px;box-shadow:0 0 50px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.08)}
+.lab{font-weight:700;font-size:40px}
+.sub{font-weight:500;font-size:30px;color:#9a9aa0}
+.chip{position:absolute;border-radius:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.green{background:rgba(52,208,88,.16);border:2px solid #34D058;color:#5BEA7A;box-shadow:0 0 40px rgba(52,208,88,.35)}
+.red{background:rgba(229,36,43,.16);border:2px solid #E5242B;color:#FF5A5F;box-shadow:0 0 40px rgba(229,36,43,.35)}
+#cap{position:absolute;left:0;top:1196px;width:1080px;text-align:center;font-weight:700;font-size:54px;letter-spacing:-.5px;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9)}
+#frame{position:absolute;left:60px;top:1392px;width:960px;height:600px;border-radius:38px;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 60px rgba(255,255,255,.10);display:none}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px}
+.row{position:absolute;left:40px;width:820px;height:150px;display:flex;align-items:center;gap:34px}
+.check{width:78px;height:78px;border-radius:50%;border:4px solid #444;flex:none;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<svg id="bg" width="1080" height="1920" style="display:none">
+ <defs>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1.5"/></pattern>
+  <radialGradient id="vig" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+  <mask id="hole"><rect width="1080" height="1920" fill="#fff"/><rect x="60" y="1392" width="960" height="600" rx="38" fill="#000"/></mask>
+ </defs>
+ <g mask="url(#hole)"><rect width="1080" height="1920" fill="#070708"/><rect width="1080" height="1920" fill="url(#grid)"/><rect width="1080" height="1920" fill="url(#vig)"/></g>
+</svg>
+
+<!-- S1 results -->
+<div class="scene" id="s1" data-a="0.76" data-b="4.95">
+ <div class="title" data-t='[["The",0.80],["Results",0.95,1]]'></div>
+ <img id="s1bale" class="abs" src="bale.png" style="left:375px;top:285px;height:440px">
+ <div id="s1count" class="abs" style="left:0;width:1080px;top:748px;text-align:center;font-weight:800;font-size:116px;letter-spacing:-3px"></div>
+ <div id="s1lab" class="abs sub" style="left:0;width:1080px;top:885px;text-align:center;font-size:34px">lbs of used clothing sold</div>
+ <div id="s1chip" class="chip green" style="left:270px;top:960px;width:540px;height:120px;font-size:72px;letter-spacing:-2px"></div>
+ <div id="s1yr" class="abs sub" style="left:0;width:1080px;top:1100px;text-align:center;font-size:34px;color:#5BEA7A">generated in a single year</div>
+</div>
+
+<!-- S2 save -->
+<div class="scene" id="s2" data-a="8.40" data-b="10.62">
+ <div class="title" data-t='[["Save",8.48,1],["This",8.74],["Video",8.92]]'></div>
+ <div id="s2box" class="card" style="left:340px;top:400px;width:400px;height:400px;display:flex;align-items:center;justify-content:center">
+  <svg width="210" height="250" viewBox="0 0 24 28"><path id="s2bm" d="M3 2h18v24l-9-7-9 7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+ </div>
+ <div id="s2toast" class="card" style="left:190px;top:880px;width:700px;height:120px;border-radius:26px;display:flex;align-items:center;gap:26px;padding:0 36px">
+  <svg width="40" height="48" viewBox="0 0 24 28"><path d="M3 2h18v24l-9-7-9 7z" fill="#fff"/></svg><div class="lab" style="font-size:36px">Saved to your collection</div>
+ </div>
+</div>
+
+<!-- S3a grind -->
+<div class="scene" id="s3a" data-a="10.62" data-b="16.45">
+ <div class="title" data-t='[["The",10.67],["Reseller",10.80],["Grind",10.99,1]]'></div>
+ <div id="c1" class="card" style="left:90px;top:300px;width:900px;height:360px">
+  <svg class="abs" style="left:50px;top:50px" width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="7"/><line id="c1h" x1="50" y1="50" x2="50" y2="16" stroke="#FFD23F" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="50" x2="72" y2="50" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="abs lab" style="left:220px;top:62px">Hours at Goodwill</div>
+  <div class="abs sub" style="left:220px;top:120px">digging through the bins</div>
+  <div id="c1crowd" class="abs" style="left:50px;top:225px;width:800px;height:90px"></div>
+  <div id="c1fight" class="chip red" style="left:590px;top:235px;width:260px;height:76px;font-size:32px">Fighting</div>
+ </div>
+ <div id="c2" class="card" style="left:90px;top:700px;width:900px;height:400px">
+  <svg class="abs" style="left:50px;top:50px" width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="7"/><line id="c2h" x1="50" y1="50" x2="50" y2="16" stroke="#FFD23F" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="50" x2="72" y2="50" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="abs lab" style="left:220px;top:62px">More hours listing</div>
+  <div class="abs sub" style="left:220px;top:120px">every item, one by one, online</div>
+  <div id="c2rows"></div>
+ </div>
+</div>
+
+<!-- S3b competition -->
+<div class="scene" id="s3b" data-a="16.45" data-b="22.25">
+ <div class="title" data-t='[["Competing",16.57],["With",17.01],["Resellers",18.75,1]]'></div>
+ <svg id="ring" class="abs" style="left:190px;top:340px" width="700" height="700"><circle id="ringc" cx="350" cy="350" r="330" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2073" stroke-dashoffset="2073"/></svg>
+ <div id="dots"></div>
+ <div id="you" class="abs" style="width:0;height:0">
+  <div style="position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#34D058;box-shadow:0 0 40px #34D058"></div>
+  <div class="chip green" style="left:-80px;top:40px;width:160px;height:62px;font-size:32px">You</div>
+ </div>
+ <div id="comp" class="chip red" style="left:330px;top:1060px;width:420px;height:86px;font-size:40px">The competition</div>
+</div>
+
+<!-- S4 supplier -->
+<div class="scene" id="s4" data-a="25.0" data-b="29.44">
+ <div class="title" data-t='[["Find",25.05],["A",25.49],["Wholesale",26.35,1],["Supplier",26.77]]'></div>
+ <div id="s4card" class="card" style="left:90px;top:300px;width:900px;height:250px">
+  <svg class="abs" style="left:50px;top:55px" width="140" height="140" viewBox="0 0 100 100"><path d="M8 40L50 14l42 26v52H8z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><rect x="28" y="56" width="44" height="36" fill="none" stroke="#fff" stroke-width="6"/><line x1="28" y1="68" x2="72" y2="68" stroke="#fff" stroke-width="5"/><line x1="28" y1="80" x2="72" y2="80" stroke="#fff" stroke-width="5"/></svg>
+  <div class="abs lab" style="left:230px;top:62px;font-size:46px">Wholesale Supplier</div>
+  <div id="s4chip" class="chip green" style="left:230px;top:138px;width:300px;height:68px;font-size:32px">✓ Consistent</div>
+ </div>
+ <img class="abs s4b" src="bale.png" style="left:60px;top:640px;height:430px">
+ <img class="abs s4b" src="bale.png" style="left:380px;top:620px;height:450px">
+ <img class="abs s4b" src="bale.png" style="left:700px;top:640px;height:430px">
+</div>
+
+<!-- S5 flow -->
+<div class="scene" id="s5" data-a="29.44" data-b="37.25">
+ <div class="title" data-t='[["Buy",29.48],["Low,",30.94,1],["Sell",33.66],["To",34.56],["Resellers",36.44,1]]'></div>
+ <div id="n1" class="card" style="left:50px;top:420px;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <svg width="110" height="110" viewBox="0 0 100 100"><path d="M8 40L50 14l42 26v52H8z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><rect x="28" y="56" width="44" height="36" fill="none" stroke="#fff" stroke-width="6"/></svg><div class="lab" style="font-size:30px">Supplier</div></div>
+ <div id="n2" class="card" style="left:415px;top:420px;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-color:#34D058;box-shadow:0 0 50px rgba(52,208,88,.3)">
+  <svg width="110" height="110" viewBox="0 0 100 100"><circle cx="50" cy="32" r="18" fill="#34D058"/><path d="M16 92c0-22 15-34 34-34s34 12 34 34z" fill="#34D058"/></svg><div class="lab" style="font-size:30px">You</div></div>
+ <div id="n3" class="card" style="left:780px;top:420px;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <svg width="140" height="110" viewBox="0 0 130 100"><circle cx="35" cy="36" r="14" fill="#fff"/><path d="M8 90c0-18 12-28 27-28s27 10 27 28z" fill="#fff"/><circle cx="95" cy="36" r="14" fill="#fff"/><path d="M68 90c0-18 12-28 27-28s27 10 27 28z" fill="#fff"/><circle cx="65" cy="26" r="16" fill="#fff"/><path d="M34 86c0-20 14-32 31-32s31 12 31 32z" fill="#fff" stroke="#151516" stroke-width="5"/></svg><div class="lab" style="font-size:30px">Resellers</div></div>
+ <svg class="abs" style="left:0;top:0" width="1080" height="1300">
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#fff"/></marker></defs>
+  <line id="a1" x1="305" y1="545" x2="405" y2="545" stroke="#fff" stroke-width="6" marker-end="url(#ah)"/>
+  <line id="a2" x1="670" y1="545" x2="770" y2="545" stroke="#fff" stroke-width="6" marker-end="url(#ah)"/>
+ </svg>
+ <div id="l1" class="abs lab" style="left:300px;width:110px;top:470px;text-align:center;font-size:28px">BUY</div>
+ <div id="l2" class="abs lab" style="left:665px;width:110px;top:470px;text-align:center;font-size:28px">SELL</div>
+ <div id="tag" class="card" style="left:90px;top:740px;width:440px;height:200px;border-color:#34D058;display:flex;align-items:center;gap:24px;padding:0 34px">
+  <svg id="down" width="80" height="100" viewBox="0 0 40 50"><path d="M20 48L4 28h10V2h12v26h10z" fill="#34D058"/></svg>
+  <div><div class="lab" style="font-size:38px">Lowest</div><div class="sub" style="font-size:28px">wholesale price</div></div>
+ </div>
+ <div id="bars" class="abs" style="left:640px;top:740px;width:390px;height:330px"></div>
+ <div id="grow" class="abs sub" style="left:640px;width:390px;top:1085px;text-align:center;color:#5BEA7A;font-size:30px;font-weight:700">Growing every day</div>
+</div>
+
+<!-- S6 checklist -->
+<div class="scene" id="s6" data-a="38.12" data-b="48.45">
+ <div class="title" data-t='[["Step-By-Step",38.16],["Tutorial",38.44,1]]'></div>
+ <div id="list" class="card" style="left:90px;top:330px;width:900px;height:560px">
+  <div class="row" id="r1" style="top:30px"><div class="check"></div><div class="lab" style="font-size:40px;line-height:1.15">Find consistent<br>wholesale suppliers</div></div>
+  <div class="row" id="r2" style="top:205px"><div class="check"></div><div class="lab" style="font-size:40px;line-height:1.15">Buy at the lowest<br>wholesale price</div></div>
+  <div class="row" id="r3" style="top:380px"><div class="check"></div><div class="lab" style="font-size:40px;line-height:1.15">Attract resellers who<br>buy from you nonstop</div></div>
+ </div>
+ <div id="beg" class="chip green" style="left:290px;top:950px;width:500px;height:86px;font-size:36px">Beginner friendly</div>
+</div>
+
+<!-- S7 CTA -->
+<div class="scene" id="s7" data-a="54.0" data-b="56.65">
+ <div class="title" data-t='[["Comment",54.31],["“BALE”",55.03,1]]'></div>
+ <div id="cbar" class="card" style="left:90px;top:380px;width:900px;height:150px;border-radius:75px;display:flex;align-items:center;gap:26px;padding:0 30px">
+  <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);flex:none"></div>
+  <div id="ctext" class="lab" style="font-size:44px;flex:1;color:#777">Add a comment…</div>
+  <div id="csend" class="lab" style="font-size:38px;color:#0095f6;opacity:.3">Post</div>
+ </div>
+ <div id="dm" class="abs" style="left:150px;top:640px;width:780px">
+  <div class="sub" style="font-size:28px;margin-bottom:16px;text-align:center">New message</div>
+  <div style="display:flex;gap:20px;align-items:flex-end">
+   <div style="width:70px;height:70px;border-radius:50%;background:#333;flex:none"></div>
+   <div style="background:#262628;border-radius:40px;padding:30px 40px">
+    <div class="lab" style="font-size:38px">Here’s the link to the tutorial</div>
+    <div style="margin-top:20px;background:#111;border-radius:22px;padding:22px 28px;display:flex;gap:20px;align-items:center"><div style="font-size:40px;color:#0095f6;font-weight:800">↗</div><div class="lab" style="font-size:32px;color:#4cb5ff">Watch the tutorial</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="frame"></div>
+<div id="cap"></div>
+<script src="words.js"></script>
+<script>
+const C=(x)=>Math.max(0,Math.min(1,x)), P=(t,a,d)=>C((t-a)/d);
+const E=x=>1-Math.pow(1-x,3), B=x=>{const c=1.7;x=C(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function pop(el,t,a,d=.35,y=30){const p=P(t,a,d);el.style.opacity=C(p*2.2);el.style.transform=`translateY(${(1-E(p))*y}px) scale(${.86+.14*B(p)})`;}
+// titles
+document.querySelectorAll('.title').forEach(T=>{T._w=JSON.parse(T.dataset.t).map(([w,t,it])=>{const s=document.createElement('span');s.innerHTML=it?`<i>${w}</i>`:w;T.appendChild(s);return [s,t]});});
+// S3a crowd + rows
+const crowd=$('c1crowd');for(let i=0;i<12;i++){const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${i*44}px;top:${(i%2)*22}px;width:34px;height:34px;border-radius:50%;background:#E5242B;box-shadow:0 0 14px #E5242B`;crowd.appendChild(d);}
+const rows=$('c2rows');[[14.97,'Item #1'],[15.39,'Item #2'],[15.91,'Item #3']].forEach(([t,n],i)=>{const r=document.createElement('div');r.className='abs';r.dataset.t=t;r.style.cssText=`left:50px;top:${215+i*58}px;width:800px;height:46px;display:flex;gap:20px;align-items:center`;r.innerHTML=`<div style="width:46px;height:46px;border-radius:10px;background:#2c2c2e"></div><div style="height:16px;width:${380-i*60}px;border-radius:8px;background:#3a3a3c"></div><div style="margin-left:auto;font-weight:700;font-size:24px;color:#9a9aa0;border:2px solid #3a3a3c;border-radius:14px;padding:4px 16px">Listed</div>`;rows.appendChild(r);});
+// S3b dots (seeded)
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const D=[];const dots=$('dots');
+for(let i=0;i<110;i++){let x,y;do{x=rnd()*2-1;y=rnd()*2-1}while(x*x+y*y>0.86||(x*x+y*y<0.04));const d=document.createElement('div');d.className='dot';d.innerHTML='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="9" r="6" fill="#fff"/><path d="M4 29c0-7 5-11 11-11s11 4 11 11z" fill="#fff"/></svg>';d.style.left=(540+x*310)+'px';d.style.top=(690+y*310)+'px';dots.appendChild(d);D.push(d);}
+// bars
+const bars=$('bars');const BH=[60,95,140,195,260];BH.forEach((h,i)=>{const b=document.createElement('div');b.className='abs';b.style.cssText=`left:${30+i*70}px;bottom:0;width:50px;height:${h}px;border-radius:10px 10px 4px 4px;background:linear-gradient(#5BEA7A,#1f7a37)`;bars.appendChild(b);});
+const SPLIT=[[0.76,4.95],[8.40,10.62],[10.62,22.25],[25.0,37.25],[38.12,48.45],[54.0,56.65]];
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function seek(t){
+ const split=SPLIT.some(([a,b])=>t>=a&&t<b);
+ $('bg').style.display=split?'block':'none';$('frame').style.display=split?'block':'none';
+ document.querySelectorAll('.scene').forEach(s=>{s.style.display=(t>=+s.dataset.a&&t<+s.dataset.b)?'block':'none'});
+ document.querySelectorAll('.title').forEach(T=>T._w.forEach(([s,a])=>{const p=P(t,a-.05,.22);s.style.opacity=p;s.style.filter=`blur(${(1-p)*10}px)`;s.style.transform=`translateY(${(1-E(p))*14}px)`;}));
+ // S1
+ pop($('s1bale'),t,0.78,.45,40);$('s1bale').style.transform+=` translateY(${Math.sin(t*1.6)*6}px)`;
+ const k=E(P(t,0.78,0.8));$('s1count').textContent=fmt(9e6*k)+(k>=1?'+':'');$('s1count').style.opacity=P(t,0.76,.1);
+ $('s1lab').style.opacity=P(t,1.68,.3);
+ pop($('s1chip'),t,3.10,.35);$('s1chip').textContent='$'+fmt(5e5*E(P(t,3.10,.75)));
+ $('s1yr').style.opacity=P(t,4.38,.3);
+ // S2
+ pop($('s2box'),t,8.42,.35);const f=P(t,8.48,.12);$('s2bm').setAttribute('fill',f>0?`rgba(255,255,255,${f})`:'none');
+ const bp=P(t,8.48,.4);$('s2box').style.transform+=` scale(${1+Math.sin(bp*Math.PI)*.12})`;
+ pop($('s2toast'),t,8.92,.35);
+ // S3a
+ pop($('c1'),t,11.09,.35);pop($('c2'),t,13.87,.35);
+ $('c1h').setAttribute('transform',`rotate(${(t-11.09)*240} 50 50)`);$('c2h').setAttribute('transform',`rotate(${(t-13.87)*240} 50 50)`);
+ [...crowd.children].forEach((d,i)=>{const p=P(t,12.51+i*.03,.25);d.style.opacity=p;d.style.transform=`translate(${Math.sin(t*9+i)*4}px,${(1-B(p))*30}px)`});
+ pop($('c1fight'),t,12.6,.3,10);
+ [...rows.children].forEach(r=>pop(r,t,+r.dataset.t,.3,12));
+ // S3b
+ $('ringc').setAttribute('stroke-dashoffset',2073*(1-E(P(t,16.5,.8))));
+ const red=P(t,21.63,.4);$('ringc').setAttribute('stroke',`rgba(${255},${255-200*red},${255-200*red},${.35+.4*red})`);
+ const n=t<17.37?12*P(t,16.57,.4):12+98*E(P(t,17.37,1.6));
+ D.forEach((d,i)=>{const p=C(n-i);d.style.opacity=p*(1-.25*red);d.style.transform=`scale(${B(p)})`;d.firstChild.querySelectorAll('*').forEach(e=>e.setAttribute('fill',red>0?`rgb(255,${255-170*red},${255-170*red})`:'#fff'))});
+ const yp=P(t,19.95,.3),ym=E(P(t,20.39,.9));const you=$('you');you.style.opacity=yp;you.style.left=(540+ym*420)+'px';you.style.top=(690-ym*40)+'px';you.style.transform=`scale(${.6+.4*B(yp)})`;
+ pop($('comp'),t,21.63,.3,14);
+ // S4
+ pop($('s4card'),t,25.05,.35);pop($('s4chip'),t,25.61,.3,10);
+ document.querySelectorAll('.s4b').forEach((b,i)=>{pop(b,t,28.27+i*.1,.4,60);b.style.transform+=` rotate(${[-6,0,6][i]}deg)`});
+ // S5
+ pop($('n1'),t,29.46,.3);pop($('n2'),t,29.46,.3);pop($('n3'),t,33.66,.3);
+ const a1=E(P(t,29.48,.35)),a2=E(P(t,33.70,.35));
+ $('a1').setAttribute('x2',305+100*a1);$('a1').style.opacity=a1>0?1:0;$('l1').style.opacity=a1;
+ $('a2').setAttribute('x2',670+100*a2);$('a2').style.opacity=a2>0?1:0;$('l2').style.opacity=a2;
+ pop($('tag'),t,30.44,.35);$('down').style.transform=`translateY(${Math.sin(P(t,30.94,.4)*Math.PI)*18}px)`;
+ [...bars.children].forEach((b,i)=>{const p=E(P(t,34.9+i*.18,.4));b.style.transform=`scaleY(${p})`;b.style.transformOrigin='bottom'});
+ $('grow').style.opacity=P(t,35.34,.3);
+ // S6
+ [['r1',38.16,39.54],['r2',42.08,43.84],['r3',45.22,47.66]].forEach(([id,a,c])=>{const r=$(id);pop(r,t,a,.35,16);const ch=r.firstChild,p=P(t,c,.2);ch.style.borderColor=p>0?'#34D058':'#444';ch.style.background=p>0?`rgba(52,208,88,${p})`:'none';ch.innerHTML=p>0?`<svg width="44" height="44" viewBox="0 0 24 24" style="transform:scale(${B(p)})"><path d="M4 12l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';});
+ $('list').style.opacity=P(t,38.12,.2);
+ pop($('beg'),t,49.42,.3);
+ // S7
+ pop($('cbar'),t,54.05,.35);const L=Math.floor(C((t-55.03)/.4)*4.999);const ct=$('ctext');
+ if(t>=55.03){ct.textContent='BALE'.slice(0,Math.max(1,L));ct.style.color='#fff'}else{ct.textContent='Add a comment…';ct.style.color='#777'}
+ $('csend').style.opacity=t>=55.03?1:.3;pop($('dm'),t,55.81,.4,40);
+ // caption
+ let cw='';for(let i=0;i<WORDS.length;i++){const [w,a,b]=WORDS[i];const nx=i+1<WORDS.length?WORDS[i+1][1]:1e9;if(t>=a-0.02&&t<Math.min(nx-0.02,b+0.5)){cw=w;break}}
+ $('cap').textContent=cw;
+}
+seek(0);
+</script></body></html>
