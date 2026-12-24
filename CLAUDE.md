@@ -168,3 +168,12 @@ His reel covers ("My journey", "Wasting years") are made with the `ui-hook-cover
 - a 9:16 cover plus a 3:4 grid version.
 
 Use it when he asks for a thumbnail or cover ("same thumbnail look").
+
+## "Save this video" moments (standing rule, Dec 2026)
+
+Whenever he says "save this video" in any reel, add the animated Instagram save overlay from
+"Find bale suppliers" (`edits/find-bale-suppliers/index.html`, adapted in
+`edits/start-from-scratch-fact-flash/ov.html`): cream Instrument Serif "Save this video" typed
+word by word on his words, a Shadows Into Light subline "so you don't forget it", an Instagram
+bookmark that pops in and fills, a soft dark scrim behind it, plus a pop sound. Do this whichever
+edit style is running.
