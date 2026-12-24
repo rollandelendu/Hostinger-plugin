@@ -15,10 +15,36 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font
 #ai img{width:940px;border-radius:40px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:block}
 #hl{position:absolute;left:30px;top:612px;width:880px;height:120px;border:5px solid #FFD23F;border-radius:22px;box-shadow:0 0 40px rgba(255,210,63,.7);opacity:0}
 </style></head><body>
-<div id="scrim"></div>
-<div id="save"><div class="t"><span data-t="8.48">Save</span> <span data-t="8.74">this</span> <span data-t="8.92">video</span></div>
-<div class="h" data-t="9.36">so you don&rsquo;t forget it</div>
-<div id="bm"><svg width="130" height="150" viewBox="0 0 26 30"><path id="bmp" d="M4 3h18v24l-9-7-9 7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+
+
+<div id="ig" style="position:absolute;left:250px;top:190px;width:580px;height:1031px;border-radius:46px;opacity:0;transform-origin:50% 50%;font-family:Inter,Arial,sans-serif;color:#fff">
+ <div style="position:absolute;inset:0;border-radius:46px;box-shadow:0 0 0 7px #111,0 30px 90px rgba(0,0,0,.6)"></div>
+ <div style="position:absolute;left:0;top:0;width:580px;height:150px;border-radius:46px 46px 0 0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))"></div>
+ <div style="position:absolute;left:0;bottom:0;width:580px;height:300px;border-radius:0 0 46px 46px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
+ <div style="position:absolute;left:30px;top:34px;font-weight:800;font-size:38px;text-shadow:0 1px 6px rgba(0,0,0,.5)">Reels</div>
+ <svg style="position:absolute;right:30px;top:36px" width="40" height="40" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="15" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12.5" r="3.6" fill="none" stroke="#fff" stroke-width="2"/></svg>
+ <div style="position:absolute;right:22px;top:560px;width:60px;display:flex;flex-direction:column;align-items:center;gap:40px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))">
+  <svg width="52" height="52" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  <svg width="50" height="50" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1121 11.5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <svg width="50" height="50" viewBox="0 0 24 24"><path d="M22 3L10 14M22 3l-7 18-3.5-7.5L3 10z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div id="igbmw" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center"><svg width="46" height="54" viewBox="0 0 26 30"><path id="igbm" d="M4 3h18v24l-9-7-9 7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+  <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="19" cy="12" r="2" fill="#fff"/></svg>
+ </div>
+ <div style="position:absolute;left:28px;bottom:118px;display:flex;align-items:center;gap:16px;text-shadow:0 1px 6px rgba(0,0,0,.6)">
+  <div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:#333 url(avatar.png) center/cover;border:2px solid #000"></div></div>
+  <div style="font-weight:700;font-size:28px">rollandelendu</div>
+  <div style="border:2px solid rgba(255,255,255,.85);border-radius:12px;padding:4px 16px;font-weight:700;font-size:24px">Follow</div>
+ </div>
+ <div style="position:absolute;left:28px;bottom:66px;font-size:25px;width:470px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.6)">If I had to start from scratch, here's exactly…</div>
+ <div id="igtoast" style="position:absolute;left:24px;right:24px;bottom:22px;height:96px;border-radius:22px;background:rgba(38,38,40,.96);display:flex;align-items:center;gap:20px;padding:0 24px;opacity:0">
+  <div style="width:62px;height:62px;border-radius:12px;background:#555 url(thumb.jpg) center/cover"></div>
+  <div style="flex:1;font-weight:700;font-size:28px">Saved</div><div style="font-weight:700;font-size:26px;color:#4cb5ff">View collection</div>
+ </div>
+ <div id="igtap" style="position:absolute;width:0;height:0;opacity:0">
+  <div id="igrip" style="position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,.9);opacity:0"></div>
+  <div style="position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 4px 20px rgba(0,0,0,.4)"></div>
+ </div>
+</div>
 <img id="bale" src="bale.png">
 <div id="dim"></div>
 <div id="ai"><img src="ai.jpg"><div id="hl"></div></div>
@@ -26,12 +52,16 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font
 const C=x=>Math.max(0,Math.min(1,x)),ease=t=>1-Math.pow(1-t,3),back=t=>{t=C(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 const $=i=>document.getElementById(i);
 window.seek=function(t){
- const sOn=t>=8.43&&t<10.66,sIn=C((t-8.43)/.2),sOut=C((t-10.4)/.25);
- $('scrim').style.opacity=sOn?sIn*(1-sOut):0;
- const sv=$('save');sv.style.display=sOn?'block':'none';sv.style.opacity=1-sOut;
- for(const e of sv.querySelectorAll('[data-t]')){const k=C((t-(+e.dataset.t-0.04))/.16);e.style.opacity=k;e.style.transform=`translateY(${(1-ease(k))*24}px)`;}
- const bm=$('bm'),bk=C((t-8.92)/.25);bm.style.opacity=C(bk*2);bm.style.transform=`scale(${.6+.4*back(bk)})`;
- const fill=t>=9.36,fk=C((t-9.36)/.18);$('bmp').setAttribute('fill',fill?'#fff':'none');if(fill)bm.style.transform=`scale(${1+0.18*Math.sin(Math.PI*fk)})`;
+ // IG save: card in on "Save", finger taps the bookmark on "so", toast, card out before "Instead"
+ const A=8.43,TAP=9.36,OUT=10.38;const on=t>=A&&t<OUT+0.25,ki=C((t-A)/.35),ko=C((t-OUT)/.25);
+ const ig=$('ig');ig.style.opacity=on?C(ki*2)*(1-ko):0;ig.style.transform=`translateY(${(1-ease(ki))*90+ko*40}px) scale(${(.82+.18*back(ki))*(1-.06*ko)})`;
+ const bmX=580-22-30,bmY=560+(52+40)+(50+40)+(50+40)+28; // bookmark centre in card coords
+ const fk=C((t-(TAP-.55))/.5),tp=$('igtap');tp.style.opacity=C((t-(TAP-.6))/.15)*(1-C((t-TAP-.45)/.2));
+ tp.style.left=(330+(bmX-330)*ease(fk))+'px';tp.style.top=(980+(bmY-980)*ease(fk))+'px';
+ const press=t>=TAP&&t<TAP+.12;tp.lastElementChild.style.transform=`scale(${press?.8:1})`;
+ const rp=C((t-TAP)/.4);$('igrip').style.opacity=t>=TAP?(1-rp):0;$('igrip').style.transform=`scale(${.4+rp*1.1})`;
+ const filled=t>=TAP;$('igbm').setAttribute('fill',filled?'#fff':'none');$('igbmw').style.transform=`scale(${filled?1+.35*Math.sin(Math.PI*C((t-TAP)/.25)):1})`;
+ const tk=C((t-(TAP+.15))/.3);$('igtoast').style.opacity=tk;$('igtoast').style.transform=`translateY(${(1-ease(tk))*30}px)`;
  // bale "like these"
  const bOn=t>=27.86&&t<29.45,bkk=C((t-27.86)/.35),bo=C((t-29.2)/.25);const b=$('bale');
  b.style.opacity=bOn?C(bkk*2)*(1-bo):0;b.style.transform=`translateY(${(1-ease(bkk))*-50}px) scale(${.8+.2*back(bkk)}) rotate(${-3+Math.sin(t*2)*1.5}deg)`;

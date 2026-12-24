@@ -171,9 +171,11 @@ Use it when he asks for a thumbnail or cover ("same thumbnail look").
 
 ## "Save this video" moments (standing rule, Dec 2026)
 
-Whenever he says "save this video" in any reel, add the animated Instagram save overlay from
-"Find bale suppliers" (`edits/find-bale-suppliers/index.html`, adapted in
-`edits/start-from-scratch-fact-flash/ov.html`): cream Instrument Serif "Save this video" typed
-word by word on his words, a Shadows Into Light subline "so you don't forget it", an Instagram
-bookmark that pops in and fills, a soft dark scrim behind it, plus a pop sound. Do this whichever
-edit style is running.
+Whenever he says "save this video" in any reel, use the **Instagram UI save animation** (approved on
+"Start from scratch"; code in `edits/start-from-scratch-fact-flash/ov.html` `#ig` block + `comp.py`):
+the frame dims, a phone-style Instagram Reels screen pops in playing his own clip (live, rounded
+corners), with the Reels header, right-side rail (like, comment, share, bookmark, more), his
+@rollandelendu handle + Follow and a caption line. A finger-tap dot slides to the bookmark and taps it
+on the word after "video" (bookmark fills white with a bounce and a ripple), a "Saved / View
+collection" toast slides up, then the card drops out before the next sentence. Sounds: swish on
+entry, pop on the tap. NOT the cream-serif "Save this video" title from Find bale suppliers.
