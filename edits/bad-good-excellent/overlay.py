@@ -24,8 +24,8 @@ def load(path):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'fps={FPS_S},scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH}',
                         '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     a = np.frombuffer(p, np.uint8).reshape(-1, CH, CW, 3); return a
-CLIPS = {'fb1': load('fb1.mp4'), 'fb2': load('fb2.mp4'), 'br': load('src/broker.mov')}
-META = {'fb1': ('Facebook', '1.5M views'), 'fb2': ('Facebook', '31K views'), 'br': (None, None)}
+CLIPS = {'fb1': load('fb1.mp4'), 'fb2': load('fb2.mp4'), 'br': load('src/broker.mov'), 'ht': load('src/hottub.mov')}
+META = {'fb1': ('Facebook', '1.5M views'), 'fb2': ('Facebook', '31K views'), 'br': (None, None), 'ht': (None, None)}
 
 def rrmask(w, h, r, ss=3):
     m = Image.new('L', (w * ss, h * ss), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w * ss - 1, h * ss - 1], r * ss, fill=255)
@@ -94,12 +94,14 @@ PILLS = [pill('BAD', RED, 'white', .9), pill('GOOD', YEL, 'black', .9), pill('EX
 # ---------- timeline ----------
 HOOK = [('fb1', 0.10, 0.56), ('fb2', 2.25, 3.12), ('br', 4.85, 6.05)]
 HOOK_OUT = 7.72
-POINTS = [('fb1', 10.62, 18.85), ('fb2', 30.62, 38.62), ('br', 64.84, 71.87)]
+POINTS = [('fb1', 10.62, 18.85), ('fb2', 30.62, 38.62), ('br', 64.84, 71.87), ('br', 99.78, 101.93)]
+DUO = (75.12, 76.14, 78.15)
 GAUGES = [(26.36, 27.16, 30.55, 0), (46.42, 47.37, 52.42, 1), (71.89, 72.83, 75.18, 2)]
 PROG = (10.62, 88.05); FILLS = [10.95, 30.80, 65.05]
 M = tmap.M
 HOOK = [(k, M(a), M(b)) for k, a, b in HOOK]; HOOK_OUT = M(HOOK_OUT)
 POINTS = [(k, M(a), M(b)) for k, a, b in POINTS]
+DUO = tuple(M(x) for x in DUO)
 GAUGES = [(M(a), M(b), M(c), k) for a, b, c, k in GAUGES]
 PROG = (M(PROG[0]), M(PROG[1])); FILLS = [M(x) for x in FILLS]
 
@@ -283,6 +285,17 @@ def frame_overlay(t, base):
             sc = (0.5 + 0.5 * pin) * (0.85 + 0.15 * pout); al = min(1, (t - s) / 0.1) * pout
             im, P = card(key, int((t - s) * FPS), CW, CH)
             place(ov, im, W / 2, 62 + CH / 2, sc, al)
+    a0, a1, e = DUO
+    if a0 <= t < e:
+        pout = 1 - ease((t - (e - 0.22)) / 0.22)
+        sl = inout((t - a1) / 0.3) if t >= a1 else 0
+        pin = back((t - a0) / 0.32); sc = (0.5 + 0.5 * pin) * (0.85 + 0.15 * pout) * (1 - 0.06 * sl)
+        im, P = card('br', int((t - a0) * FPS), CW, CH)
+        place(ov, im, W / 2 - 190 * sl, 62 + CH / 2, sc, min(1, (t - a0) / 0.1) * pout)
+        if t >= a1:
+            p2 = back((t - a1) / 0.32); sc2 = (0.5 + 0.5 * p2) * (0.85 + 0.15 * pout) * 0.94
+            im2, P = card('ht', int((t - a1) * FPS), CW, CH)
+            place(ov, im2, W / 2 + 190, 62 + CH / 2, sc2, min(1, (t - a1) / 0.1) * pout)
     for g in GAUGES: draw_gauge(ov, t, *g, base)
     draw_prog(ov, t)
     return ov
