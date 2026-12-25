@@ -157,6 +157,14 @@ score (struggle, silence at the turn, rise). When he says "Doc Story this" (or "
 journey"), use the `doc-story` skill (`.claude/skills/doc-story/`). For strategy or numbers videos, use
 Fact Flash instead.
 
+## Point & Rate (his favourite edit look, Dec 2026)
+
+"Point & Rate" is the edit done on "Bad good excellent": muted clip cards pop up above his head when he points,
+a colored Liquid Glass tube fills bottom-up to rate things (bad/good/excellent), a 3-step progress bar, Fact
+Flash-style text on his chest, and sound effects without music. He called it "my edit look". When he says "Point & Rate this",
+"same edit as Bad good excellent" or "my edit look", use the `point-rate` skill (`.claude/skills/point-rate/`).
+Always cut from the graded file using his last complete takes, and check every cut's first and last word.
+
 ## UI Hook Cover (his approved thumbnail look)
 
 His reel covers ("My journey", "Wasting years") are made with the `ui-hook-cover` skill
