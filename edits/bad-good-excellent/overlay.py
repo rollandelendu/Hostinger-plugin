@@ -44,11 +44,11 @@ def card_chrome(w, h, key):
     sh = Image.new('L', img.size, 0); ImageDraw.Draw(sh).rounded_rectangle([P, P + 10, P + w, P + h + 10], R, fill=150)
     sh = sh.filter(ImageFilter.GaussianBlur(18))
     img.putalpha(sh)
-    white = Image.new('RGBA', (w, h), (255, 255, 255, 255)); white.putalpha(rrmask(w, h, R))
+    white = Image.new('RGBA', (w, h), (GRN + (255,)) if key.endswith('_g') else (255, 255, 255, 255)); white.putalpha(rrmask(w, h, R))
     img.alpha_composite(white, (P, P))
     inner = rrmask(w - 2 * B, h - 2 * B, max(R - B, 4))
     top = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(top)
-    lab, views = META[key]
+    lab, views = META[key.replace('_g', '')]
     s = w / 340
     if lab:
         f = F('Inter-SemiBold.otf', int(19 * s)); tw = d.textlength(lab, font=f)
@@ -66,7 +66,7 @@ def card_chrome(w, h, key):
 
 def card(key, fi, w, h):
     img, inner, top, P, B = card_chrome(w, h, key)
-    a = CLIPS[key]; fr = a[fi % len(a)]
+    a = CLIPS[key.replace('_g', '')]; fr = a[fi % len(a)]
     v = Image.fromarray(fr).resize((w - 2 * B, h - 2 * B), Image.BILINEAR).convert('RGBA'); v.putalpha(inner)
     out = img.copy(); out.alpha_composite(v, (P + B, P + B)); out.alpha_composite(top)
     return out, P
@@ -94,7 +94,7 @@ PILLS = [pill('BAD', RED, 'white', .9), pill('GOOD', YEL, 'black', .9), pill('EX
 # ---------- timeline ----------
 HOOK = [('fb1', 0.10, 0.56), ('fb2', 2.25, 3.12), ('br', 4.85, 6.05)]
 HOOK_OUT = 7.72
-POINTS = [('fb1', 10.62, 18.85), ('fb2', 30.62, 38.62), ('br', 64.84, 71.87), ('br', 99.78, 101.93)]
+POINTS = [('fb1', 10.62, 18.85), ('fb2', 30.62, 38.62), ('br', 64.84, 71.87), ('br', 93.40, 95.70), ('br_g', 99.78, 101.93)]
 DUO = (75.12, 76.14, 78.15)
 GAUGES = [(26.36, 27.16, 30.55, 0), (46.42, 47.37, 52.42, 1), (71.89, 72.83, 75.18, 2)]
 PROG = (10.62, 88.05); FILLS = [10.95, 30.80, 65.05]
