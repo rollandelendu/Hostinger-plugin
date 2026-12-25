@@ -24,7 +24,7 @@ def load(path):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'fps={FPS_S},scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH}',
                         '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     a = np.frombuffer(p, np.uint8).reshape(-1, CH, CW, 3); return a
-CLIPS = {'fb1': load('fb1.mp4'), 'fb2': load('fb2.mp4'), 'br': load('src/broker.mov'), 'ht': load('src/hottub.mov')}
+CLIPS = {'fb1': load('fb1.mp4'), 'fb2': load('fb2.mp4'), 'br': load('src/broker.mov'), 'ht': load('src/img1429.mov')}
 META = {'fb1': ('Facebook', '1.5M views'), 'fb2': ('Facebook', '31K views'), 'br': (None, None), 'ht': (None, None)}
 
 def rrmask(w, h, r, ss=3):
