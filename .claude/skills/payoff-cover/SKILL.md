@@ -1,6 +1,6 @@
 ---
 name: payoff-cover
-description: Rolland's "payoff cover" thumbnail (approved Dec 2026, "Bad good excellent" cover A), inspired by @hilzuckerman - a clean frame of the video with a 3-line headline above his head (small white setup line, medium white line, huge pale-yellow payoff phrase in Poppins) that tells the viewer what they'll get from the video without giving the answer away. Use when he asks for a thumbnail/cover "like the last one", "payoff cover", "same as Bad good excellent cover", or gives you the cover text to put on a frame.
+description: Rolland's "payoff cover" thumbnail (approved Dec 2026, "Bad good excellent" cover A), inspired by @hilzuckerman - a clean frame of the video with a 3-line headline above his head (small white setup line, medium white line, huge warm-yellow payoff phrase in Poppins) that tells the viewer what they'll get from the video without giving the answer away. Use when he asks for a thumbnail/cover "like the last one", "payoff cover", "same as Bad good excellent cover", or gives you the cover text to put on a frame.
 ---
 
 # Payoff Cover
@@ -30,7 +30,9 @@ When writing the text (if he hasn't given it):
 - **Text:** centred above his head, fitted to 960 px wide.
   - Line 1: Poppins SemiBold, 70 px, white.
   - Line 2: Poppins Bold, 96 px, white.
-  - Line 3: Poppins Bold, 210 px, pale yellow `#F0DE87`.
+  - Line 3: Poppins Bold, 210 px, **his warm yellow `#FFC400`** (Dec 2026: "make my yellow so much warmer... I want it to stand
+    out in a sea of other Reel thumbnails"). It replaces @hilzuckerman's pale `#F0DE87`, so the look is his own.
+    `#FFB800` turns orange and `#FFD400` is cooler. Override with the `YEL=RRGGBB` env var only if he asks.
   - Tight tracking (-4.5%), a soft dark shadow plus a small drop shadow.
 - **Placement:** the text starts at y 255, inside the 3:4 profile-grid crop (y 240-1680), so one image works for both the reel and the grid. The text bottom must stay above the top of his hair.
 - **Never put text over his face.** No emojis, no extra graphics.

@@ -181,7 +181,7 @@ Use it when he asks for the phone-UI cover look.
 
 Inspired by @hilzuckerman: the thumbnail tells the viewer the payoff ("10 years of selling used clothing explained
 in **90 seconds**") without giving the answer away, so the right viewer gets curious and taps. A clean video frame
-plus 3 lines of Poppins above his head: white set-up lines, a huge pale-yellow payoff phrase. He approved "Bad
+plus 3 lines of Poppins above his head: white set-up lines, a huge payoff phrase in his warm yellow `#FFC400`. He approved "Bad
 good excellent" cover A. When he asks for a thumbnail or cover, use the `payoff-cover` skill
 (`.claude/skills/payoff-cover/`) by default. Use `ui-hook-cover` only when he asks for the phone-UI look.
 

@@ -8,7 +8,8 @@ V, T, OUT, L1, L2, L3 = sys.argv[1:7]; TOP = int(sys.argv[7]) if len(sys.argv) >
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fonts')
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', T, '-i', V, '-frames:v', '1', '_base.png'], check=True)
 base = Image.open('_base.png').convert('RGBA'); W, H = base.size
-YEL, WHT = (240, 222, 135, 255), (250, 250, 247, 255)
+_y = os.environ.get("YEL", "FFC400").lstrip("#")
+YEL, WHT = tuple(int(_y[i:i+2], 16) for i in (0, 2, 4)) + (255,), (250, 250, 247, 255)
 def width(t, f, tr): return sum(f.getlength(c) for c in t) + tr * (len(t) - 1)
 def fit(t, w, s):
     while True:
