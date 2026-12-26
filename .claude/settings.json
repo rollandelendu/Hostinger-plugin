@@ -38,5 +38,8 @@
         "repo": "AgriciDaniel/claude-seo"
       }
     }
+  },
+  "env": {
+    "CLAUDE_SEO_TRUSTED_PROXIES": "127.0.0.1"
   }
 }
