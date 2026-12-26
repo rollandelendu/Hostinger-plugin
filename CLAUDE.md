@@ -176,3 +176,15 @@ https://ig-dm-bot.rollandelendu.workers.dev). It runs the ACCESS, GUIDE, WAVE, S
 automations that used to be in ManyChat (ManyChat is off). When he asks to add or change a DM automation,
 attach that repo with `add_repo`, clone it, and follow its CLAUDE.md ("Managing it from a Claude cloud
 session"). Cloudflare is reachable from this environment (network secret for api.cloudflare.com).
+
+## Plugins: unslop and Claude SEO (added Dec 2026)
+
+Both are enabled in `.claude/settings.json`.
+
+- `/unslop` (heydamir/unslop) redesigns AI-looking **UI/screens**. It is not a
+  text humanizer; for captions and scripts that is `/ig-human`.
+- `/seo` (AgriciDaniel/claude-seo) runs SEO audits. Its Python runtime and
+  Chromium are wiped with each container, so run `/seo setup` (~40 s) first in a
+  new session. `CLAUDE_SEO_TRUSTED_PROXIES` in settings lets it use the cloud
+  machine's local proxy. Sites being audited must be in the environment's
+  allowed hosts (usedclothingincomemastery.com already is).

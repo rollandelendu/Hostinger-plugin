@@ -1,15 +1,7 @@
 {
-  "extraKnownMarketplaces": {
-    "claude-plugins-official": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-official"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "hostinger@claude-plugins-official": true
-  },
+  "enabledMcpjsonServers": [
+    "samcart"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -22,7 +14,32 @@
       }
     ]
   },
-  "enabledMcpjsonServers": [
-    "samcart"
-  ]
+  "enabledPlugins": {
+    "hostinger@claude-plugins-official": true,
+    "unslop@heydamir": true,
+    "claude-seo@agricidaniel-claude-seo": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo"
+      }
+    }
+  },
+  "env": {
+    "CLAUDE_SEO_TRUSTED_PROXIES": "127.0.0.1"
+  }
 }
