@@ -11,6 +11,9 @@ in fact-flash mix.py "sfx"), pop at TAP_T.
 """
 import cv2, numpy as np, subprocess, os, sys, tempfile, urllib.parse
 IN, OUT_F, SA, TAP, OUT = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
+# keep the input's exact frame rate (a 29.97 fps cut re-encoded at 30 drifts out of sync, Dec 2026)
+RATE = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', IN], capture_output=True, text=True).stdout.strip() or '30'
+_n, _, _d = RATE.partition('/'); FPS = float(_n) / float(_d or 1)
 CAP = sys.argv[6] if len(sys.argv) > 6 else ''
 SCR = sys.argv[7] if len(sys.argv) > 7 else IN
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,10 +24,10 @@ for name, vf in [('avatar.png', 'crop=500:500:290:640,scale=120:120'), ('thumb.j
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(max(0, A - 3)), '-i', SCR, '-frames:v', '1', '-vf', vf,
                     os.path.join(HERE, 'assets', name)], check=True)
 q = urllib.parse.urlencode({'a': A, 'tap': TAP, 'out': OUT, 'cap': CAP})
-f0, f1 = int(A * 30), int((OUT + 0.3) * 30) + 1
+f0, f1 = int(A * FPS), int((OUT + 0.3) * FPS) + 1
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});
 await p.goto('file://{HERE}/assets/save.html?{q}');await p.waitForTimeout(400);
-for(let f={f0};f<{f1};f++){{await p.evaluate(t=>seek(t),f/30);await p.screenshot({{path:'{tmp}/f'+String(f).padStart(5,'0')+'.png',omitBackground:true}});}}await b.close();}})();"""
+for(let f={f0};f<{f1};f++){{await p.evaluate(t=>seek(t),f/{FPS});await p.screenshot({{path:'{tmp}/f'+String(f).padStart(5,'0')+'.png',omitBackground:true}});}}await b.close();}})();"""
 open(os.path.join(tmp, 'r.js'), 'w').write(js)
 subprocess.run(['node', os.path.join(tmp, 'r.js')], check=True)
 C = lambda x: max(0, min(1, x)); ease = lambda t: 1 - (1 - t) ** 3
@@ -34,14 +37,14 @@ m = np.zeros((CH, CW), np.uint8); r = 46
 cv2.rectangle(m, (r, 0), (CW - r, CH), 255, -1); cv2.rectangle(m, (0, r), (CW, CH - r), 255, -1)
 for x, y in [(r, r), (CW - r, r), (r, CH - r), (CW - r, CH - r)]: cv2.circle(m, (x, y), r, 255, -1)
 cap = cv2.VideoCapture(IN); src = cv2.VideoCapture(SCR)
-p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-',
+p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', RATE, '-i', '-',
      '-i', IN, '-map', '0:v', '-map', '1:a?', '-c:a', 'copy', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p',
      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', OUT_F], stdin=subprocess.PIPE)
 f = 0
 while True:
     ok, fr = cap.read(); ok2, sf = src.read()
     if not ok: break
-    t = f / 30
+    t = f / FPS
     if A <= t < OUT + 0.25 and ok2:
         ki = C((t - A) / .35); ko = C((t - OUT) / .25); op = C(ki * 2) * (1 - ko)
         fr = (fr * (1 - 0.62 * ease(ki) * (1 - ko))).astype(np.uint8)

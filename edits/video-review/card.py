@@ -96,7 +96,7 @@ for i in range(N):
 enc.stdin.close(); enc.wait()
 # audio: silence, then clip audio at T_PLAY
 ag = SP.get('gain_db', 0.0); parts = ''.join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={b-a-0.02:.3f}:d=0.02[p{i}];" for i, (a, b) in enumerate(ranges))
-fc = parts + ''.join(f'[p{i}]' for i in range(len(ranges))) + f"concat=n={len(ranges)}:v=0:a=1,aresample=48000,aformat=channel_layouts=stereo,volume={ag}dB,adelay={int(T_PLAY*1000)}|{int(T_PLAY*1000)},apad=whole_dur={N/FPS:.4f},atrim=0:{N/FPS:.4f}[a]"
+fc = parts + ''.join(f'[p{i}]' for i in range(len(ranges))) + f"concat=n={len(ranges)}:v=0:a=1,aresample=48000,aformat=channel_layouts=stereo,volume={ag}dB,adelay={int(T_PLAY*1000)}|{int(T_PLAY*1000)},apad[a]"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '_v.mp4', '-i', JH, '-filter_complex', fc.replace('[0:a]', '[1:a]'), '-map', '0:v', '-map', '[a]',
-                '-c:v', 'copy', '-c:a', 'pcm_s16le', '-ar', '48000', OUT], check=True)
+                '-c:v', 'copy', '-c:a', 'pcm_s16le', '-ar', '48000', '-t', f'{N/FPS:.6f}', OUT], check=True)
 print(OUT, 'dur', round(N / FPS, 3), 'play at', round(T_PLAY, 3), 'clip', round(D, 3), 'tap', T_TAP)
