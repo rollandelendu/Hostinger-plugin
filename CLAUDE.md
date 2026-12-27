@@ -191,3 +191,11 @@ good excellent" cover A. When he asks for a thumbnail or cover, use the `payoff-
 (`.claude/skills/ig-save/`): the Instagram Reels screen with his clip, a finger tapping the save
 button, "Saved" toast. It applies in every edit style (Fact Flash, Doc Story, overlays-only).
 Not the cream-serif "Save this video" title.
+
+## His colour grade (LUT, Dec 2026)
+
+`brand-kit/looks/rolland-grade.cube` is his own grade, measured pixel for pixel from the raw vs graded
+"Bad good excellent" footage (36 frame pairs, error about 1.5/255, no vignette): warmer skin, deeper shadows,
+more contrast. When he asks to grade footage "to match my look", apply it to his camera footage only (not other
+people's clips): `ffmpeg -i in.mov -vf lut3d=brand-kit/looks/rolland-grade.cube:interp=tetrahedral ...`.
+It was fit on his iPhone HEVC footage in that room; check a frame against a graded reference on other cameras or lighting.
