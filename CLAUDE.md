@@ -7,6 +7,13 @@ will work, research it yourself first (web search, Apify docs via
 `search-apify-docs`, tool docs) and come back with the answer. Don't ask Rolland
 to find things out or hand the question back to him.
 
+**When Rolland sends an example he likes, stick to it.** Match its fonts, colors,
+background, card style, layout and motion as closely as possible, until he says
+otherwise. "Add my own flair" means small touches on top of the example, not a new
+look. Don't replace its design with his brand kit or his reel style. (Dec 2026: he
+sent an app with a cloud background and glass cards, and got a green warehouse
+design instead.)
+
 ## Apify is the research tool, not just a downloader
 
 The Apify MCP is connected. Use it for any social media or web research: search
@@ -123,7 +130,9 @@ HF_HUB_DISABLE_XET=1 ~/.cache/watch/whisperx-venv/bin/whisperx audio.wav \
 ```
 
 The user's editing style lives in the `rolland-edit-style` skill. Brand fonts are
-in `brand-kit/fonts/`.
+in `brand-kit/fonts/`. **No handwriting:** he hates it. Never use a handwriting or
+marker font, written-on text animation or the writing sound in his reels or designs,
+even if an older copy of the skill or his older reels include it.
 
 ## Instagram agent skills (`/ig-*`)
 
