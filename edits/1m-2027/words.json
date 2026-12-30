@@ -1,0 +1,1142 @@
+[
+{
+"word": "I",
+"start": 0.35,
+"end": 0.41
+},
+{
+"word": "am",
+"start": 0.47,
+"end": 0.55
+},
+{
+"word": "giving",
+"start": 0.61,
+"end": 0.85
+},
+{
+"word": "Claude",
+"start": 0.891,
+"end": 1.131
+},
+{
+"word": "a",
+"start": 1.171,
+"end": 1.211
+},
+{
+"word": "goal",
+"start": 1.251,
+"end": 1.471
+},
+{
+"word": "of",
+"start": 1.511,
+"end": 1.551
+},
+{
+"word": "making",
+"start": 1.611,
+"end": 1.831
+},
+{
+"word": "me",
+"start": 1.871,
+"end": 1.971
+},
+{
+"word": "$1",
+"start": 2.172,
+"end": 2.292
+},
+{
+"word": "million",
+"start": 2.352,
+"end": 2.652
+},
+{
+"word": "in",
+"start": 3.012,
+"end": 3.453
+},
+{
+"word": "2027",
+"start": 3.613,
+"end": 4.093
+},
+{
+"word": "starting",
+"start": 4.213,
+"end": 4.574
+},
+{
+"word": "January",
+"start": 4.734,
+"end": 5.114
+},
+{
+"word": "1st",
+"start": 5.234,
+"end": 5.454
+},
+{
+"word": "which",
+"start": 5.494,
+"end": 5.635
+},
+{
+"word": "is",
+"start": 5.695,
+"end": 5.755
+},
+{
+"word": "only",
+"start": 5.815,
+"end": 5.995
+},
+{
+"word": "2",
+"start": 6.135,
+"end": 6.335
+},
+{
+"word": "days",
+"start": 6.355,
+"end": 6.575
+},
+{
+"word": "away.",
+"start": 6.635,
+"end": 6.896
+},
+{
+"word": "For",
+"start": 7.316,
+"end": 7.436
+},
+{
+"word": "context,",
+"start": 7.496,
+"end": 8.017
+},
+{
+"word": "3",
+"start": 8.137,
+"end": 8.337
+},
+{
+"word": "years",
+"start": 8.357,
+"end": 8.577
+},
+{
+"word": "ago",
+"start": 8.617,
+"end": 8.818
+},
+{
+"word": "I",
+"start": 8.978,
+"end": 9.018
+},
+{
+"word": "went",
+"start": 9.078,
+"end": 9.218
+},
+{
+"word": "from",
+"start": 9.278,
+"end": 9.418
+},
+{
+"word": "completely",
+"start": 9.478,
+"end": 9.959
+},
+{
+"word": "broke",
+"start": 10.019,
+"end": 10.279
+},
+{
+"word": "to",
+"start": 10.339,
+"end": 10.459
+},
+{
+"word": "$500,000",
+"start": 10.599,
+"end": 11.34
+},
+{
+"word": "in",
+"start": 11.62,
+"end": 11.7
+},
+{
+"word": "a",
+"start": 11.74,
+"end": 11.78
+},
+{
+"word": "single",
+"start": 11.9,
+"end": 12.2
+},
+{
+"word": "year",
+"start": 12.24,
+"end": 12.441
+},
+{
+"word": "selling",
+"start": 12.461,
+"end": 12.741
+},
+{
+"word": "used",
+"start": 12.841,
+"end": 12.981
+},
+{
+"word": "clothing",
+"start": 13.021,
+"end": 13.341
+},
+{
+"word": "as",
+"start": 13.482,
+"end": 13.582
+},
+{
+"word": "a",
+"start": 13.642,
+"end": 13.722
+},
+{
+"word": "wholesale",
+"start": 13.822,
+"end": 14.302
+},
+{
+"word": "broker.",
+"start": 14.362,
+"end": 14.723
+},
+{
+"word": "Then",
+"start": 15.143,
+"end": 15.263
+},
+{
+"word": "seeing",
+"start": 15.283,
+"end": 15.544
+},
+{
+"word": "videos",
+"start": 15.604,
+"end": 15.964
+},
+{
+"word": "of",
+"start": 16.024,
+"end": 16.084
+},
+{
+"word": "real",
+"start": 16.184,
+"end": 16.384
+},
+{
+"word": "people",
+"start": 16.424,
+"end": 16.705
+},
+{
+"word": "who",
+"start": 16.765,
+"end": 16.925
+},
+{
+"word": "have",
+"start": 17.005,
+"end": 17.145
+},
+{
+"word": "actually",
+"start": 17.485,
+"end": 17.886
+},
+{
+"word": "used",
+"start": 18.206,
+"end": 18.366
+},
+{
+"word": "Claude",
+"start": 18.446,
+"end": 18.746
+},
+{
+"word": "to",
+"start": 18.766,
+"end": 18.826
+},
+{
+"word": "become",
+"start": 18.846,
+"end": 19.127
+},
+{
+"word": "millionaires",
+"start": 19.207,
+"end": 19.767
+},
+{
+"word": "lit a",
+"start": 20.228,
+"end": 20.468
+},
+{
+"word": "fire",
+"start": 20.508,
+"end": 20.788
+},
+{
+"word": "in",
+"start": 20.828,
+"end": 20.888
+},
+{
+"word": "me",
+"start": 20.948,
+"end": 21.108
+},
+{
+"word": "and",
+"start": 21.549,
+"end": 21.669
+},
+{
+"word": "I",
+"start": 21.829,
+"end": 21.909
+},
+{
+"word": "want",
+"start": 21.949,
+"end": 22.069
+},
+{
+"word": "to",
+"start": 22.089,
+"end": 22.149
+},
+{
+"word": "be",
+"start": 22.169,
+"end": 22.269
+},
+{
+"word": "next.",
+"start": 22.309,
+"end": 22.61
+},
+{
+"word": "So",
+"start": 23.03,
+"end": 23.23
+},
+{
+"word": "over",
+"start": 23.471,
+"end": 23.631
+},
+{
+"word": "the",
+"start": 23.691,
+"end": 23.751
+},
+{
+"word": "next",
+"start": 23.831,
+"end": 24.011
+},
+{
+"word": "12",
+"start": 24.191,
+"end": 24.331
+},
+{
+"word": "months",
+"start": 24.371,
+"end": 24.632
+},
+{
+"word": "I",
+"start": 24.832,
+"end": 24.872
+},
+{
+"word": "need",
+"start": 24.932,
+"end": 25.092
+},
+{
+"word": "to",
+"start": 25.132,
+"end": 25.212
+},
+{
+"word": "make",
+"start": 25.272,
+"end": 25.432
+},
+{
+"word": "$83,000",
+"start": 25.452,
+"end": 26.033
+},
+{
+"word": "in",
+"start": 26.093,
+"end": 26.133
+},
+{
+"word": "a",
+"start": 26.193,
+"end": 26.213
+},
+{
+"word": "month.",
+"start": 26.233,
+"end": 26.393
+},
+{
+"word": "$2,800",
+"start": 27.726,
+"end": 29.267
+},
+{
+"word": "a",
+"start": 29.307,
+"end": 29.327
+},
+{
+"word": "week,",
+"start": 29.387,
+"end": 30.207
+},
+{
+"word": "$4,000",
+"start": 30.428,
+"end": 30.888
+},
+{
+"word": "in",
+"start": 30.908,
+"end": 30.988
+},
+{
+"word": "a",
+"start": 31.028,
+"end": 31.048
+},
+{
+"word": "day,",
+"start": 31.128,
+"end": 32.409
+},
+{
+"word": "$167",
+"start": 32.549,
+"end": 33.349
+},
+{
+"word": "an",
+"start": 33.69,
+"end": 33.75
+},
+{
+"word": "hour,",
+"start": 33.83,
+"end": 34.19
+},
+{
+"word": "$2.07",
+"start": 34.61,
+"end": 35.431
+},
+{
+"word": "per",
+"start": 36.151,
+"end": 36.331
+},
+{
+"word": "minute",
+"start": 36.411,
+"end": 36.691
+},
+{
+"word": "and",
+"start": 37.132,
+"end": 37.232
+},
+{
+"word": "0.46",
+"start": 37.252,
+"end": 37.892
+},
+{
+"word": "cents",
+"start": 39.833,
+"end": 40.153
+},
+{
+"word": "every",
+"start": 40.614,
+"end": 40.874
+},
+{
+"word": "second.",
+"start": 41.074,
+"end": 41.434
+},
+{
+"word": "If",
+"start": 41.854,
+"end": 41.914
+},
+{
+"word": "you're",
+"start": 41.934,
+"end": 42.114
+},
+{
+"word": "wondering",
+"start": 42.134,
+"end": 42.434
+},
+{
+"word": "why",
+"start": 42.454,
+"end": 42.614
+},
+{
+"word": "I'm",
+"start": 42.654,
+"end": 42.754
+},
+{
+"word": "even",
+"start": 42.814,
+"end": 43.014
+},
+{
+"word": "sharing",
+"start": 43.134,
+"end": 43.475
+},
+{
+"word": "this,",
+"start": 43.515,
+"end": 43.715
+},
+{
+"word": "it",
+"start": 44.175,
+"end": 44.235
+},
+{
+"word": "is",
+"start": 44.375,
+"end": 44.475
+},
+{
+"word": "so",
+"start": 44.555,
+"end": 44.715
+},
+{
+"word": "I",
+"start": 44.795,
+"end": 44.855
+},
+{
+"word": "don't",
+"start": 44.996,
+"end": 45.256
+},
+{
+"word": "have",
+"start": 45.316,
+"end": 45.476
+},
+{
+"word": "a",
+"start": 45.516,
+"end": 45.556
+},
+{
+"word": "choice",
+"start": 45.596,
+"end": 45.876
+},
+{
+"word": "but",
+"start": 45.956,
+"end": 46.076
+},
+{
+"word": "to",
+"start": 46.116,
+"end": 46.176
+},
+{
+"word": "do",
+"start": 46.236,
+"end": 46.416
+},
+{
+"word": "it.",
+"start": 46.476,
+"end": 46.536
+},
+{
+"word": "If",
+"start": 46.956,
+"end": 47.036
+},
+{
+"word": "we",
+"start": 47.116,
+"end": 47.256
+},
+{
+"word": "fail,",
+"start": 47.336,
+"end": 47.696
+},
+{
+"word": "we",
+"start": 47.896,
+"end": 48.037
+},
+{
+"word": "fail",
+"start": 48.097,
+"end": 48.297
+},
+{
+"word": "in",
+"start": 48.377,
+"end": 48.477
+},
+{
+"word": "public.",
+"start": 48.537,
+"end": 48.917
+},
+{
+"word": "But",
+"start": 49.357,
+"end": 49.457
+},
+{
+"word": "when",
+"start": 49.497,
+"end": 49.658
+},
+{
+"word": "we",
+"start": 49.698,
+"end": 49.818
+},
+{
+"word": "crush",
+"start": 49.898,
+"end": 50.198
+},
+{
+"word": "it,",
+"start": 50.258,
+"end": 50.338
+},
+{
+"word": "well,",
+"start": 50.738,
+"end": 50.958
+},
+{
+"word": "you",
+"start": 51.378,
+"end": 51.518
+},
+{
+"word": "watch",
+"start": 51.558,
+"end": 51.778
+},
+{
+"word": "it",
+"start": 51.818,
+"end": 51.878
+},
+{
+"word": "happen",
+"start": 51.978,
+"end": 52.278
+},
+{
+"word": "from",
+"start": 52.318,
+"end": 52.478
+},
+{
+"word": "day",
+"start": 52.618,
+"end": 52.899
+},
+{
+"word": "zero.",
+"start": 52.939,
+"end": 53.219
+},
+{
+"word": "you",
+"start": 53.899,
+"end": 54.139
+},
+{
+"word": "already",
+"start": 54.36,
+"end": 54.62
+},
+{
+"word": "have",
+"start": 54.66,
+"end": 54.84
+},
+{
+"word": "the",
+"start": 54.88,
+"end": 54.98
+},
+{
+"word": "blueprint",
+"start": 55.0,
+"end": 55.421
+},
+{
+"word": "and",
+"start": 55.541,
+"end": 55.621
+},
+{
+"word": "you",
+"start": 55.661,
+"end": 55.801
+},
+{
+"word": "can",
+"start": 55.841,
+"end": 55.941
+},
+{
+"word": "just",
+"start": 55.981,
+"end": 56.121
+},
+{
+"word": "copy",
+"start": 56.181,
+"end": 56.482
+},
+{
+"word": "me.",
+"start": 56.502,
+"end": 56.622
+},
+{
+"word": "Enough",
+"start": 57.042,
+"end": 57.262
+},
+{
+"word": "talking",
+"start": 57.302,
+"end": 57.622
+},
+{
+"word": "now.",
+"start": 57.662,
+"end": 57.842
+},
+{
+"word": "We",
+"start": 58.303,
+"end": 58.403
+},
+{
+"word": "don't",
+"start": 58.423,
+"end": 58.603
+},
+{
+"word": "have",
+"start": 58.663,
+"end": 58.843
+},
+{
+"word": "time.",
+"start": 58.923,
+"end": 59.204
+},
+{
+"word": "We",
+"start": 59.444,
+"end": 59.524
+},
+{
+"word": "need",
+"start": 59.564,
+"end": 59.704
+},
+{
+"word": "a",
+"start": 59.744,
+"end": 59.784
+},
+{
+"word": "plan",
+"start": 59.824,
+"end": 60.025
+},
+{
+"word": "of",
+"start": 60.045,
+"end": 60.105
+},
+{
+"word": "attack.",
+"start": 60.145,
+"end": 60.485
+},
+{
+"word": "I'm",
+"start": 60.905,
+"end": 61.045
+},
+{
+"word": "going",
+"start": 61.105,
+"end": 61.265
+},
+{
+"word": "to",
+"start": 61.285,
+"end": 61.365
+},
+{
+"word": "tell",
+"start": 61.405,
+"end": 61.585
+},
+{
+"word": "Claude",
+"start": 61.625,
+"end": 61.946
+},
+{
+"word": "everything",
+"start": 62.146,
+"end": 62.486
+},
+{
+"word": "I",
+"start": 62.566,
+"end": 62.626
+},
+{
+"word": "know",
+"start": 62.666,
+"end": 62.866
+},
+{
+"word": "and",
+"start": 63.107,
+"end": 63.187
+},
+{
+"word": "share",
+"start": 63.247,
+"end": 63.467
+},
+{
+"word": "every",
+"start": 63.627,
+"end": 63.847
+},
+{
+"word": "skill",
+"start": 63.887,
+"end": 64.128
+},
+{
+"word": "set",
+"start": 64.168,
+"end": 64.328
+},
+{
+"word": "I",
+"start": 64.368,
+"end": 64.448
+},
+{
+"word": "have",
+"start": 64.488,
+"end": 64.748
+},
+{
+"word": "and",
+"start": 65.028,
+"end": 65.129
+},
+{
+"word": "let",
+"start": 65.189,
+"end": 65.369
+},
+{
+"word": "Claude",
+"start": 65.409,
+"end": 65.709
+},
+{
+"word": "go",
+"start": 65.749,
+"end": 65.889
+},
+{
+"word": "to",
+"start": 65.929,
+"end": 65.989
+},
+{
+"word": "work",
+"start": 66.069,
+"end": 66.31
+},
+{
+"word": "and",
+"start": 66.63,
+"end": 66.77
+},
+{
+"word": "come",
+"start": 66.81,
+"end": 66.97
+},
+{
+"word": "up",
+"start": 67.03,
+"end": 67.11
+},
+{
+"word": "with",
+"start": 67.211,
+"end": 67.371
+},
+{
+"word": "our",
+"start": 67.791,
+"end": 67.951
+},
+{
+"word": "one",
+"start": 68.232,
+"end": 68.372
+},
+{
+"word": "million",
+"start": 68.652,
+"end": 69.012
+},
+{
+"word": "dollar",
+"start": 69.092,
+"end": 69.433
+},
+{
+"word": "plan.",
+"start": 69.533,
+"end": 69.833
+},
+{
+"word": "So",
+"start": 70.253,
+"end": 70.373
+},
+{
+"word": "in",
+"start": 70.393,
+"end": 70.433
+},
+{
+"word": "the",
+"start": 70.473,
+"end": 70.533
+},
+{
+"word": "next",
+"start": 70.593,
+"end": 70.793
+},
+{
+"word": "video,",
+"start": 70.833,
+"end": 71.173
+},
+{
+"word": "I'm",
+"start": 71.374,
+"end": 71.494
+},
+{
+"word": "going",
+"start": 71.514,
+"end": 71.634
+},
+{
+"word": "to",
+"start": 71.654,
+"end": 71.714
+},
+{
+"word": "share",
+"start": 71.734,
+"end": 71.994
+},
+{
+"word": "what",
+"start": 72.074,
+"end": 72.235
+},
+{
+"word": "the",
+"start": 72.275,
+"end": 72.355
+},
+{
+"word": "plan",
+"start": 72.395,
+"end": 72.655
+},
+{
+"word": "is.",
+"start": 72.755,
+"end": 72.875
+},
+{
+"word": "If",
+"start": 73.295,
+"end": 73.355
+},
+{
+"word": "you",
+"start": 73.395,
+"end": 73.495
+},
+{
+"word": "want",
+"start": 73.515,
+"end": 73.655
+},
+{
+"word": "to",
+"start": 73.675,
+"end": 73.735
+},
+{
+"word": "follow",
+"start": 73.775,
+"end": 74.035
+},
+{
+"word": "along,",
+"start": 74.075,
+"end": 74.356
+},
+{
+"word": "save",
+"start": 74.516,
+"end": 74.716
+},
+{
+"word": "this",
+"start": 74.756,
+"end": 74.876
+},
+{
+"word": "video",
+"start": 74.916,
+"end": 75.237
+},
+{
+"word": "in",
+"start": 75.297,
+"end": 75.357
+},
+{
+"word": "case",
+"start": 75.397,
+"end": 75.537
+},
+{
+"word": "you",
+"start": 75.557,
+"end": 75.697
+},
+{
+"word": "forget",
+"start": 75.717,
+"end": 75.957
+},
+{
+"word": "my",
+"start": 75.997,
+"end": 76.097
+},
+{
+"word": "username",
+"start": 76.178,
+"end": 76.558
+},
+{
+"word": "and",
+"start": 76.738,
+"end": 76.818
+},
+{
+"word": "hit",
+"start": 76.858,
+"end": 76.998
+},
+{
+"word": "the",
+"start": 77.038,
+"end": 77.118
+},
+{
+"word": "follow",
+"start": 77.138,
+"end": 77.399
+},
+{
+"word": "button.",
+"start": 77.419,
+"end": 77.639
+}
+]
