@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Million plan 2027</title><style>
+@font-face{font-family:IS;src:url(../../../brand-kit/fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../../brand-kit/fonts/InstrumentSerif-Italic.ttf)}
+*{box-sizing:border-box;margin:0}
+:root{--d:#1d3557;--t:#f0b03f;--w:#fff;--s:#c3d2e6}
+body{background:#888}
+.c{width:1080px;height:1350px;background:var(--d);color:var(--w);position:relative;padding:104px 96px 130px;font:400 40px/1.35 "Liberation Sans",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.c::before{content:"";position:absolute;inset:36px;border:5px dashed var(--t);border-radius:20px;pointer-events:none}
+h1,h2,.n{font-family:IS,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:128px}h2{font-size:92px;margin-bottom:40px}
+i,b.t{color:var(--t)}
+.h{position:absolute;bottom:66px;left:96px;right:96px;font-size:28px;color:var(--s);display:flex;justify-content:space-between}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.n{color:var(--t);font-size:128px}
+.s{color:var(--s)}
+.row{padding:25px 0;border-bottom:2px solid #ffffff2e}.row:last-child{border:0}
+.row b{display:block;font-size:42px}.row span{font-size:36px;color:var(--s)}
+.bar{margin-bottom:26px}.bar p{display:flex;justify-content:space-between;font-size:38px;margin-bottom:9px;font-weight:700}.bar u{display:block;height:28px;background:var(--t)}
+.st{padding:30px 0;border-bottom:2px solid #ffffff2e;flex:1;display:flex;flex-direction:column;justify-content:center}.st.l{border:0}
+.st .k{font-size:44px;font-weight:700}.st .n{font-size:118px;margin:6px 0 14px}.st p{font-size:38px}.st p.m{color:var(--s);font-size:34px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:30px}
+.two .q{font:400 100px/1 IS}
+</style><body><script>
+const bars=[["Truckloads",387000],["AI systems for businesses",180000],["Coaching and community",137460],["Courses",113550],["Apps I build",108200],["My personal brand",41100],["Clothing bales",35000]];
+const f=n=>"$"+n.toLocaleString("en-US");
+const st=(k,n,m,p,l)=>`<div class="st ${l||""}"><div class="k">${k}</div><div class="n" ${p?"":'style="font-size:92px"'}>${n}</div><p class="m">${m}</p>${p?`<p>${p}</p>`:""}</div>`;
+const row=(a,b)=>`<div class="row"><b>${a}</b><span>${b}</span></div>`;
+const Q=[["Q1","$94,190","Split up the courses. Sell the first AI systems. Open coaching."],["Q2","$215,170","Launch the apps, the container course and the bales."],["Q3","$336,460","Biggest truckload months. Students earn 30% for referrals."],["Q4","$356,490","All 7 running at the same time."]];
+const S=[
+`<div class="mid"><h1>I gave Claude <i>everything</i> I know.</h1><h1 style="font-size:92px;margin-top:56px">It came back with 7 ways to make me $1 million in 2027.</h1></div>`,
+`<h2>What I gave Claude</h2><div class="mid">${row("20+ years around used clothing","Over 9 million pounds sold")}${row("Sales","$489K selling truckloads in 12 months")}${row("AI and automation","4 years building systems that run a business")}${row("App building","My own CRM, dashboards and a marketplace")}${row("Teaching","7 mini courses and group coaching")}${row("Marketing","Ads, emails, sales pages and content")}</div>`,
+`<h2>7 income streams.<br>One goal.</h2><div class="mid">${bars.map(([a,v])=>`<div class="bar"><p><span>${a}</span><span>${f(v)}</span></p><u style="width:${v/3870}%"></u></div>`).join("")}</div><p style="font-weight:700;font-size:44px;margin-bottom:28px">Total: <b class="t">$1,002,310</b> in sales</p>`,
+st("1. Truckloads of used clothing","$387,000","30 loads x $12,900","The business I already know. I've sold more than this in a year before.")+st("2. AI systems for businesses","$180,000","30 setups x $3,500, plus $500 a month to run them","I built AI to answer leads and follow up for my own company. Now I'll sell it to others.","l"),
+st("3. Coaching and community","$137,460","80 seats x $997, plus 100 members x $577 a year","Small live groups working on real deals with me.")+st("4. Courses, split up","$113,550","1,200 orders at about $70, plus 150 at $197","One course for one problem, instead of seven at once.","l"),
+st("5. Apps I build","$108,200","A bale finder for resellers at $19 a month. A CRM for wholesalers at $400 a month")+st("6. My personal brand","$41,100","20 brand deals, 8 paid talks and 300 seats in a Claude workshop")+st("7. Clothing bales","$35,000","140 bales x $250. The customer pays first, then the bale ships.","","l"),
+`<h2>The year, quarter by quarter</h2><div class="mid">${Q.map(([q,n,p])=>`<div class="row two"><div class="q">${q}</div><div><b style="font-size:56px;color:var(--t)">${n}</b><span>${p}</span></div></div>`).join("")}</div>`,
+`<h2>What $1 million takes</h2><div class="mid"><div class="row"><div class="n">$2,739.73</div><span>every day</span></div><div class="row"><div class="n">$114.16</div><span>every hour, even while I sleep</span></div><div class="row"><div class="n">$1.90</div><span>every minute</span></div><p style="margin-top:36px">On average: 1 truckload and 1 new AI client every 12 days, and about 4 course orders a day.</p></div>`,
+`<div class="mid"><h1>If it works, you get the blueprint.</h1><h1 style="margin-top:48px"><i>If it fails, it fails in public.</i></h1><p style="font-size:46px;margin-top:80px">Follow to watch it happen from day 1.</p><p class="s" style="margin-top:28px;font-size:32px">This is my goal in sales, not profit, and not a promise of what anyone else will make.</p></div>`];
+document.body.innerHTML=S.map((s,i)=>`<section class="c">${s}<div class="h"><span>@rollandelendu</span><span>${i+1}/${S.length}</span></div></section>`).join("");
+</script>
