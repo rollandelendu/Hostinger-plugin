@@ -171,7 +171,11 @@ def cmd_prep(a):
         ic, warn = fresh_insights(g, logs, th)
         if warn:
             out["score_warning"] = warn
-        out["pick"] = score.pick(score.enrich(logs, ic, th), th, usable, hot,
+        scored = score.enrich(logs, ic, th)
+        if score.format_winner(scored, ic["refreshed_at"], today()):
+            out["format_today"] = "classic"
+            out["format_decision"] = "classic beat both 4.3 s formats two months in a row: every reel is classic now"
+        out["pick"] = score.pick(scored, th, usable, hot,
                                  concept_rows(texts.get("concepts", "")), out["last_template"])
     except Exception as e:
         out["score_warning"] = f"scoreboard unavailable, plan the old way: {e}"

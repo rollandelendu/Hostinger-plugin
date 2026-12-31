@@ -150,6 +150,11 @@ exact start (lint enforces it); the rest use fresh footage, so hot vs fresh can 
 insights: 7 HOT clips. Add new HOT lines as better reels come in.
 
 ## Loop formats (Rolland, 2026-12-21)
+**Format test (Rolland, 2026-12-31):** keep the rotation below (3 classic, 4 short, of 7)
+and study it. If classic beats both short formats two months straight since they
+started (Dec 22-Jan 21 and Jan 22-Feb 21, median views), classic wins and every
+reel uses classic and its length. `format_winner` in `reels/score.py` applies this
+by itself from Feb 25, 2027; don't change the split before then.
 Mixed into the day: the slot rotation is classic, typed, caption-loop, classic,
 typed, caption-loop, classic (`format_today` in status; lint enforces it).
 Both loop formats are **4.3 s** so viewers watch them several times, which

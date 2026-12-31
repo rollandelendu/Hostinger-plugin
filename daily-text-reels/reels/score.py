@@ -177,6 +177,28 @@ def daily(reels) -> list[dict]:
              "loops": sum(r["format"] != "classic" for r in v)} for k, v in sorted(d.items())]
 
 
+def format_medians(reels, start, end) -> dict:
+    """{format: (scored trial reels, median views)} for reels posted from start to end (dates)."""
+    out = {}
+    for f in ("classic", "typed", "caption-loop"):
+        v = [r["views"] for r in reels if r["scored"] and r["kind"] == "trial" and r["format"] == f and start <= r["date"] <= end]
+        out[f] = (len(v), _med(v))
+    return out
+
+
+def format_winner(reels, refreshed_at: str | None, today: str) -> str | None:
+    """'classic' once it beat both short formats in every month of config.FORMAT_TEST. None = keep
+    rotating (too early, numbers older than the decision day, too few reels, or classic lost a month)."""
+    t = config.FORMAT_TEST
+    if today < t["decide_from"] or not refreshed_at or refreshed_at[:10] < t["decide_from"]:
+        return None
+    for start, end in t["months"]:
+        m = format_medians(reels, start, end)
+        if any(n < 10 for n, _ in m.values()) or m["classic"][1] <= max(m["typed"][1], m["caption-loop"][1]):
+            return None
+    return "classic"
+
+
 # ------------------------------------------------------------------ Google Sheet
 def write_sheet(g, reels, th, cache) -> dict:
     """Rebuilds the whole Sheet (same link every time) from an xlsx through the Drive API: the
@@ -244,6 +266,15 @@ def write_sheet(g, reels, th, cache) -> dict:
     tab("Pairs", head, grows(("template", "clip_code"), "Template x clip"), w)
     tab("Daily", ["Date", "Trial reels posted", "Scored", "Median views", "Loop-format reels"],
         [[d["date"], d["posted"], d["scored"], d["views"], d["loops"]] for d in daily(reels)], (12, 18, 10, 14, 18))
+    weeks, day = [], dt.date.fromisoformat(config.FORMAT_TEST["months"][0][0])
+    while reels and day.isoformat() <= max(r["date"] for r in reels):
+        weeks.append((day.isoformat(), (day + dt.timedelta(days=6)).isoformat()))
+        day += dt.timedelta(days=7)
+    tab("Formats", ["Period", "From", "To", "Classic reels", "Classic median", "Typed reels", "Typed median",
+                    "Caption-loop reels", "Caption-loop median"],
+        [[p, a, b, *(x for f in format_medians(reels, a, b).values() for x in f)]
+         for p, (a, b) in [(f"Month {i}", m) for i, m in enumerate(config.FORMAT_TEST["months"], 1)] + [("Week", w) for w in weeks]],
+        (10, 12, 12, 13, 14, 12, 13, 18, 19))
     buf = io.BytesIO()
     wb.save(buf)
     return g.put_file(SHEET_NAME, config.FOLDERS["daily"], buf.getvalue(), XLSX_MIME, SHEET_MIME)

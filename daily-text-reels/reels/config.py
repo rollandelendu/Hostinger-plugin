@@ -62,6 +62,12 @@ PROMOS = [
      "note": "Rolland's wording: end every caption with these two lines exactly."},
 ]
 
+# Format test (Rolland, 2026-12-31): keep the classic / typed / caption-loop rotation (3 classic of 7).
+# If classic has the higher median views than BOTH 4.3 s formats in each of the two months since they
+# went into the rotation, classic wins and every reel becomes classic. Each window is [from, to].
+FORMAT_TEST = {"months": [("2026-12-22", "2027-01-21"), ("2027-01-22", "2027-02-21")],
+               "decide_from": "2027-02-25"}     # the last reels need 72 h before they count
+
 # Dated overrides of REELS PER DAY (Rolland, 2026-12-22: 10 a day through Dec 25, back to 7 on Dec 26).
 # Inside a window this wins over the Settings doc; outside it, Settings decides.
 REELS_PER_DAY_OVERRIDES = [

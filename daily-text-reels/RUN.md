@@ -54,6 +54,7 @@ to the plan and `--test` to deliver: no Log line, no posting.
      trial reels reach different non-followers every time (Rolland,
      2026-12-21). Favor the concepts from his approved and most-engaged reels.
      Write it in new words following the approved pattern in CLAUDE.md.
+   - If status has `format_decision`, say so in the first notification of the day.
    - **Format** = `format_today` from status (classic / typed /
      caption-loop; CLAUDE.md "Loop formats"). Put it in the plan as `"format"`.
      typed: headline, blank line, then the lines that type in. caption-loop:
