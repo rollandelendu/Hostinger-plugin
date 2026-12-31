@@ -162,4 +162,5 @@ rules are condensed in `CLAUDE.md`, the daily procedure in `RUN.md`.
 - 2026-12-31: performance loop. `reels/insights.py` (Meta numbers, cache in data/ + a private JSON in Drive because containers are fresh), `reels/score.py` (verdicts, Sheet, 80/20 pick), `run.py score` / `pick`, prep writes `status.pick`, lint enforces it. Results live in the Sheet only (public repo).
   - Trial reels are in GET /{ig}/media (is_shared_to_feed=false). total_views_count + shares_count work with instagram_basic. /insights (reels_skip_rate, watch time, reach, saved, total_interactions) returns (#10) until the token has instagram_manage_insights; the hourly run notices by itself once it does. follows + profile_visits don't exist for reels.
   - Sheets API is disabled in the Google Cloud project: the Sheet is rebuilt from an xlsx through Drive (same link).
-  - Skip-rate scale and watch-time parsing follow Meta's docs but haven't been seen live yet: check them on the first pull with the permission.
+  - 2026-12-31, later: the token has instagram_manage_insights. Every METRICS name returned a value for every reel, trials included. reels_skip_rate comes as a percentage (0-100), watch times in milliseconds.
+  - Format test (config.FORMAT_TEST): rotation stays until Feb 2027; `format_winner` switches to classic by itself if it wins both months.
