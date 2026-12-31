@@ -10,6 +10,8 @@ between them (see RUN.md).
   python -m reels.run post-preview PLAN       show exactly what AUTO-POST would send (sends nothing)
   python -m reels.run audio [QUERY]           trending Instagram library music (Meta Audio API)
   python -m reels.run post PLAN               AUTO-POST only: publish the delivered reel with its sound
+  python -m reels.run score                   refresh Instagram numbers + the Scoreboard Sheet
+  python -m reels.run pick                    dry run: the next pick, plus an example of each kind
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ import traceback
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import dynamic, cache, config, render
+from . import dynamic, cache, config, render, score
 from .config import DOCS, FOLDERS, WORK, LOGS
 
 TZ = ZoneInfo("America/Chicago")
@@ -156,12 +158,26 @@ def cmd_prep(a):
     hot.sort(key=lambda h: last_use.get(h["id"], -1))   # least recently used first
     out["hot_clips"] = [h for h in hot if h["id"] != out["last_clip_id"]]
     out["hot_slot"] = bool(out["hot_clips"]) and len(done_today) % 2 == 0
+    out["pick"] = None
     uses = {}
     for r in logs:
         uses[r["clip_id"]] = uses.get(r["clip_id"], 0) + 1
     out["recent_hooks"] = [r["hook"] for r in logs]
     usable = [dict(c, uses=uses.get(c["id"], 0)) for c in cat if not c["skip"] and c["id"] != out["last_clip_id"]]
     out["usable_clips"] = len(usable)
+    # 80/20 from the Scoreboard. If anything here fails, plan the old way: never block a reel.
+    try:
+        th = score.thresholds(texts["settings"])
+        ic, warn = fresh_insights(g, logs, th)
+        if warn:
+            out["score_warning"] = warn
+        out["pick"] = score.pick(score.enrich(logs, ic, th), th, usable, hot,
+                                 concept_rows(texts.get("concepts", "")), out["last_template"])
+    except Exception as e:
+        out["score_warning"] = f"scoreboard unavailable, plan the old way: {e}"
+        runlog("score_failed", error=str(e), trace=traceback.format_exc()[-1500:])
+    if out["pick"]:
+        out["hot_slot"] = False         # the Scoreboard now decides the clip; hot rows only give the start time
     (d / "catalog_usable.json").write_text(json.dumps(usable, indent=1, ensure_ascii=False))
 
     # new clips not in the catalog (Memes never used)
@@ -190,6 +206,111 @@ def cmd_prep(a):
            new_clips=len(new))
     print(json.dumps({k: v for k, v in out.items() if k != "recent_hooks"}, indent=1, ensure_ascii=False))
     print(f"\ncontext docs in {ctx}")
+
+
+# ------------------------------------------------------------------ scoreboard + 80/20 pick
+def refresh_scoreboard(g, logs, th, ic=None) -> tuple[dict, str | None, dict | None]:
+    """Pull live numbers, save the cache, rebuild the Sheet. Returns (cache, warning, sheet)."""
+    from . import insights
+    ic = insights.refresh(ic or insights.load(g), with_shortcodes(logs))
+    warn, sheet = [], None
+    if not ic["insights_permission"]:
+        warn.append("Meta token lacks instagram_manage_insights: views only, no skip rate")
+    try:
+        insights.save(g, ic)
+    except Exception as e:
+        warn.append(f"insights cache not saved to Drive: {e}")
+    try:
+        sheet = score.write_sheet(g, score.enrich(logs, ic, th), th, ic)
+    except Exception as e:
+        warn.append(f"Scoreboard Sheet not updated: {e}")
+    runlog("score", media=len(ic["media"]), warnings=warn)
+    return ic, "; ".join(warn) or None, sheet
+
+
+def with_shortcodes(logs) -> list[dict]:
+    out = []
+    for r in logs:
+        m = re.search(r"instagram\.com/(?:reel|p)/([\w-]+)", r["post"])
+        if m:
+            out.append({**r, "shortcode": m.group(1)})
+    return out
+
+
+def fresh_insights(g, logs, th) -> tuple[dict, str | None]:
+    """The cached numbers, refreshed first when older than SCORE REFRESH DAYS. A failed refresh
+    keeps the old numbers."""
+    from . import insights
+    ic = insights.load(g)
+    age = insights.age_days(ic)
+    if age is not None and age <= th["refresh_days"]:
+        if ic["insights_permission"]:
+            return ic, None
+        if not insights.has_permission(ic):
+            return ic, "Meta token lacks instagram_manage_insights: views only, no skip rate"
+    try:
+        ic, warn, _ = refresh_scoreboard(g, logs, th, ic)
+        return ic, warn
+    except Exception as e:
+        if age is None:
+            raise
+        return ic, f"refresh failed, using numbers from {ic['refreshed_at'][:10]}: {e}"
+
+
+def cmd_score(a):
+    g = google()
+    th = score.thresholds(g.doc_text(DOCS["settings"]))
+    logs = log_rows(g.doc_text(DOCS["log"]))
+    ic, warn, sheet = refresh_scoreboard(g, logs, th)
+    reels = score.enrich(logs, ic, th)
+    base = score.overall(reels)
+    print(f"{len(ic['media'])} reels pulled, {base['n']} trial reels scored. Overall median {base['views']} views, "
+          f"skip rate {base['skip'] if base['skip'] is not None else 'n/a'}")
+    if ic.get("missing"):
+        print("in the Log but not on Instagram:", ", ".join(ic["missing"]))
+    if warn:
+        print("WARNING:", warn)
+    for name, rows in score.boards(reels, th).items():
+        print(f"\n{name}")
+        for r in rows if name != "pair" else rows[:8]:
+            print(f"  {r['verdict']:<7}{r['name']:<36}n={r['n']:<4}median={r['views']:<8g}x{r['x']:<6}week x{r['vs_week']:<6}"
+                  f">1k={r['over_1k']}%  skip={r['skip']}  watch={r['watch']}")
+    print("\ndaily (posted / median views)")
+    for d in score.daily(reels):
+        print(f"  {d['date']}  {d['posted']:>2} posted, {d['loops']} loops, median {d['views']}")
+    if not sheet:
+        sys.exit(1)
+    print("\nSheet:", sheet.get("webViewLink"))
+
+
+def cmd_pick(a):
+    """Shows the picks. Changes nothing."""
+    from . import insights
+    g = google()
+    st = state()
+    th = score.thresholds(g.doc_text(DOCS["settings"]))
+    logs = log_rows(g.doc_text(DOCS["log"]))
+    ic = insights.load(g)
+    if not ic.get("refreshed_at"):
+        raise SystemExit("no numbers yet: run `python -m reels.run score` first")
+    last = [r for r in logs if r["new_format"]][-1]
+    usable = [c for c in catalog_rows(g.doc_text(DOCS["catalog"])) if not c["skip"] and c["id"] != last["clip_id"]]
+    hot = hot_rows(g.doc_text(st["clip_scores_doc"])) if st.get("clip_scores_doc") else []
+    concepts = concept_rows(g.doc_text(st["concepts_doc"])) if st.get("concepts_doc") else []
+    reels = score.enrich(logs, ic, th)
+    for title, force in (("NEXT RUN", None), ("EXAMPLE repurpose", "repurpose"),
+                         ("EXAMPLE test of copy", "test-copy"), ("EXAMPLE test of a clip", "test-clip")):
+        p = score.pick(reels, th, usable, hot, concepts, last["template"], force)
+        print(f"\n=== {title}")
+        if not p:
+            print("not enough scored reels: the run plans the old way")
+            continue
+        print(f"  {p['label']}  ({p['basis']})\n  why:  {p['why']}\n  copy: {p['why_copy']}")
+        for c in p["clips"][:4]:
+            print(f"  clip: {c['score']}  start {c.get('start', 'pick from frames')}  {c['what'][:60]}")
+        print(f"  concepts: {', '.join(p['concepts'][:8])}")
+    n = p["n"] if p else 0
+    print("\nnext 20 slots:", " ".join("T" if score.is_test_slot(n + i, th["repurpose_pct"]) else "R" for i in range(20)))
 
 
 # ------------------------------------------------------------------ frames
@@ -318,7 +439,9 @@ def lint(plan: dict, status: dict | None = None) -> list[str]:
         norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
         if any(norm(plan.get("hook", "")) == norm(h) for h in status.get("recent_hooks", [])):
             errs.append("hook already in the Log")
-        if status.get("hot_slot"):
+        if status.get("pick"):
+            errs += score.check_plan(plan, status["pick"])
+        elif status.get("hot_slot"):
             hot = {h["id"]: h for h in status.get("hot_clips", [])}
             h = hot.get(plan.get("clip_id"))
             if not h:
@@ -466,6 +589,18 @@ def reel_doc_text(plan, video, status) -> str:
     return "\n".join(lines) + "\n"
 
 
+def log_notes(plan) -> str:
+    """repurpose / test: <what changed>, then the angle, always with the concept code (the Scoreboard reads both)."""
+    n = score.note(plan) + (plan.get("outlier") or ("" if plan.get("mode") else "test"))
+    c = str(plan.get("concept") or "")
+    if c and not re.search(rf"\b{re.escape(c)}\b", n):
+        n += f", concept {c}"
+    fmt = plan.get("format", "classic")
+    if fmt != "classic" and fmt not in n.lower():
+        n += f", {fmt}"
+    return n.replace(" | ", " / ").replace("\n", " ").replace("; ,", ";").strip()
+
+
 def cmd_deliver(a):
     g = google()
     plan = load_plan(a.plan)
@@ -499,7 +634,7 @@ def cmd_deliver(a):
     post_status = "TEST, not logged" if plan["test"] else ("saved" if not plan.get("post_link") else f"posted {plan['post_link']}")
     line = " | ".join([plan.get("date", today()), plan["style"], plan["template"], plan["clip_id"], plan["clip_code"],
                        plan["hook"].replace("\n", " "), video["webViewLink"],
-                       (plan.get("outlier") or "test") + (" [hot clip]" if plan.get("clip_pick") == "hot" else ""),
+                       log_notes(plan) + (" [hot clip]" if plan.get("clip_pick") == "hot" else ""),
                        sound, post_status])
     report["log_line"] = line
     if not plan["test"]:
@@ -762,6 +897,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prep")
+    sub.add_parser("score")
+    sub.add_parser("pick")
     p = sub.add_parser("frames"); p.add_argument("clip")
     p = sub.add_parser("catalog-add"); p.add_argument("line")
     p = sub.add_parser("lint"); p.add_argument("plan")
@@ -777,7 +914,7 @@ def main():
     p.add_argument("--top", type=int, default=10); p.add_argument("--min-score", type=int, default=6)
     a = ap.parse_args()
     try:
-        {"prep": cmd_prep, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
+        {"prep": cmd_prep, "score": cmd_score, "pick": cmd_pick, "frames": cmd_frames, "catalog-add": cmd_catalog_add, "lint": cmd_lint,
          "render": cmd_render, "deliver": cmd_deliver, "post-preview": cmd_post_preview,
          "post": cmd_post, "post-test": cmd_post_test, "audio": cmd_audio,
          "concept-add": cmd_concept_add, "concept-candidates": cmd_concept_candidates}[a.cmd](a)

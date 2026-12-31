@@ -74,9 +74,10 @@ class Google:
         return h
 
     def req(self, method, url, retries=5, **kw):
+        extra, timeout = kw.pop("headers", None), kw.pop("timeout", 120)    # kept for every retry
         for i in range(retries):
             try:
-                r = self.s.request(method, url, headers=self._h(kw.pop("headers", None)), timeout=kw.pop("timeout", 120), **kw)
+                r = self.s.request(method, url, headers=self._h(extra), timeout=timeout, **kw)
             except requests.RequestException:
                 if i == retries - 1:
                     raise
@@ -211,6 +212,24 @@ class Google:
             return found[0]
         return self.req("POST", f"{DRIVE}/files", params={"supportsAllDrives": True},
                         json={"name": name, "mimeType": FOLDER_MIME, "parents": [parent]}).json()
+
+    def read_bytes(self, file_id) -> bytes:
+        return self.req("GET", f"{DRIVE}/files/{file_id}", params={"alt": "media", "supportsAllDrives": True}).content
+
+    def put_file(self, name, folder_id, body: bytes, mime, as_mime=None) -> dict:
+        """Create or overwrite a small file this system owns, by name. as_mime converts it (an xlsx
+        becomes a Google Sheet, keeping the same id and link on later updates)."""
+        found = self.find_in_folder(folder_id, name, as_mime)
+        info = {} if found else {"name": name, "parents": [folder_id]}
+        if as_mime:
+            info["mimeType"] = as_mime
+        sep = "text-reels-part"
+        data = (f"--{sep}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(info)}\r\n"
+                f"--{sep}\r\nContent-Type: {mime}\r\n\r\n").encode() + body + f"\r\n--{sep}--".encode()
+        url = f"{UPLOAD}/{found[0]['id']}" if found else UPLOAD
+        return self.req("PATCH" if found else "POST", url, data=data,
+                        params={"uploadType": "multipart", "supportsAllDrives": True, "fields": "id,name,webViewLink"},
+                        headers={"Content-Type": f"multipart/related; boundary={sep}"}).json()
 
     def share_anyone(self, file_id) -> str:
         """Anyone-with-link reader on a file this system created (temporary posting copy).

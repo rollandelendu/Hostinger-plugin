@@ -7,6 +7,7 @@ saves the MP4 and a caption doc to Drive > Daily Text Reels, then logs it.
 - `reels/`: scripts. `render.py` (Pillow + ffmpeg), `gapi.py` (Drive/Docs,
   resumable), `cache.py` (clip cache, 8 GB cap), `scrape.py` (Apify),
   `outliers.py` (median-of-10 math), `run.py` (the CLI).
+- `reels/insights.py` + `reels/score.py`: Scoreboard and the 80/20 pick (`score`, `pick`).
 - `fonts/`: TikTok Sans, Montserrat (OFL), Noto Color Emoji.
 
 ## Run it by hand

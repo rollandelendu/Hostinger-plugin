@@ -112,8 +112,8 @@ Every line follows from the one before. No jargon, no unexplained people.
 - Max two emojis on screen, from 💰 💡 📞.
 - Styles alternate: **box** (black on white rounded boxes, 46px, top at 17%) /
   **outline** (white, black outline, 52px). TikTok Sans, Montserrat fallback.
-- Templates (never the same twice in a row; ~3 of 4 reels lean on what the
-  Outliers doc shows works, the 4th tests something new):
+- Templates (never the same twice in a row; 80% proven copy + clip, 20% tests,
+  from the Scoreboard: RUN.md "80/20 pick"):
   hook+proof, title+facts, realization story, formula+math, deal breakdown.
 - Caption (classic and typed): 3-6 short lines expanding the idea, ending with the CTA line built
   from CURRENT CTA in Settings. **The CTA must give a reason** (Rolland,
@@ -139,6 +139,9 @@ Every line follows from the one before. No jargon, no unexplained people.
   Never a price on screen.
 
 ## Hot clips (Rolland, 2026-12-22)
+**Since 2026-12-31 the Scoreboard picks the clip** (RUN.md "80/20 pick"). HOT lines
+now only supply the start time; the slot rule below is the fallback when there
+is no pick.
 His experience: the footage is often what stops the scroll. The **Clip
 Scoreboard** doc (Drive, id in state.json) lists HOT clips: clip + start time
 whose reel had <= 36% skipped in the first 3 s and 2,000+ views. Every

@@ -5,8 +5,8 @@ around the top of the hour, 9 AM to 3 PM. **Each run makes and posts exactly
 one reel.** The number per day comes from REELS PER DAY in Settings (7),
 unless a dated override in `config.REELS_PER_DAY_OVERRIDES` applies (Dec
 22-25, 2026 was 10 a day, with runs until 5:45 PM; back to 7 on Dec 26).
-Runs after the day's quota stop at prep. Every other reel (slots 0, 2, 4...)
-uses a hot clip.
+Runs after the day's quota stop at prep. What each reel should be (proven copy
+or a test) comes from the Scoreboard: see "80/20 pick" below.
 
 Work from `daily-text-reels/`. Scripts do the mechanics; you do the judgment.
 Follow `CLAUDE.md`. If one step fails, still deliver what worked, and say what
@@ -23,6 +23,9 @@ to the plan and `--test` to deliver: no Log line, no posting.
      latest Log line (earlier today counts); never reuse a hook from the Log,
      including today's.
    - Follow everything under NOTES FOR THE RUN.
+   - prep also refreshes the Scoreboard when its numbers are older than SCORE
+     REFRESH DAYS (7), and writes `pick`. A `score_warning` never stops the
+     reel: mention it in the notification only if `pick` is null.
 2. **Learn from his edits.** `rolland_edits` lists reel docs from the last 7
    days where ROLLAND'S COPY differs from AS WRITTEN BY THE RUN. Write today in
    his wording style. If the difference is about wording, add one dated lesson
@@ -42,7 +45,10 @@ to the plan and `--test` to deliver: no Log line, no posting.
    line) with `python -m reels.run concept-add "concept | idea in plain words |
    proof and numbers | source reel codes"`. Numbers must be in the Knowledge
    Base. Skip launch/cart posts and anything with no clear idea.
-5. **Write the text, then pick the clip.**
+5. **Write the text, then pick the clip.** First read `pick` in status.json and
+   follow "80/20 pick" below: it sets the template, hook form, clip list and
+   concepts. If `pick` is null, use the bullets here on their own (hot slots,
+   Outliers, 1 test in 4).
    - Pick a concept from the Concept Library (`context/concepts.txt`) and put
      its code in the plan as `"concept": "C03"`. Repeating a concept is fine:
      trial reels reach different non-followers every time (Rolland,
@@ -54,7 +60,7 @@ to the plan and `--test` to deliver: no Log line, no posting.
      only the headline on screen; the numbered information goes in the
      caption. Both: `"duration": 4.3`, optional `"clip2_id"` + `"start2"`.
    - Start from a proven angle in the Outliers doc (remake list), with footage
-     like what worked, unless today is the test day (about 1 reel in 4; check the
+     like what worked. Only when `pick` is null: test about 1 reel in 4 (check the
      Log's "outlier" column: if the last 3 were all outlier-based, test).
    - Style = `style_today`. Template != `last_template`.
    - Write per CLAUDE.md. Check every number against the Knowledge Base.
@@ -81,7 +87,8 @@ to the plan and `--test` to deliver: no Log line, no posting.
      ever: from Dec 22 through Dec 25 you can now get all 7 courses for just
      $47 instead of $107, if you comment "Access"."
      Price in the caption only, never on screen. Lint checks it.
-   - **Hot clip or fresh** (Clip Scoreboard doc, `context/clips.txt`): when
+   - **Hot clip or fresh** (only when `pick` is null; with a pick, `hot_slot` is
+     false and the clip comes from `pick.clips`) (Clip Scoreboard doc, `context/clips.txt`): when
      `hot_slot` is true (4 of the 7 daily slots), use the FIRST clip in
      `hot_clips` (least recently used) at its listed `start`, and set
      `"clip_pick": "hot"` (Log marks it [hot clip]). Same clip, same moment:
@@ -108,6 +115,7 @@ to the plan and `--test` to deliver: no Log line, no posting.
     "hook": "first sentence", "caption": "line\nline\nComment \"Access\" ...",
     "clip_id": "...", "clip_code": "BALES-03", "start": 4.0, "duration": 12.6,
     "outlier": "IG DgGBqKeRUs8 angle", "concept": "C03",
+    "mode": "repurpose", "changed": null,
     "cold_read": {"what_he_does": "...", "the_point": "...", "hook_link": "..."},
     "sound": {"name": "", "artist": "",
     "link": "", "checked": "YYYY-MM-DD", "note": ""},
@@ -131,3 +139,45 @@ to the plan and `--test` to deliver: no Log line, no posting.
    Log line "posted <link>". If it fails, the reel stays saved: say so first in
    the notification. Otherwise skip.
 12. **Notify** Rolland: hook, sound to add, saved or posted, links. Failures first.
+
+## 80/20 pick (Rolland, 2026-12-31)
+
+Copy is the main lever: the same clip does very well or very badly depending on
+the text. So the copy is chosen first and the clip second.
+
+**Scoreboard.** `python -m reels.run score` pulls the numbers of every reel in the
+Log from Meta's Graph API (read only, free) and rebuilds the Google Sheet "Text
+Reels - Scoreboard" next to the Log (tabs: Summary, Reels, Copy, B-roll, Pairs,
+Daily). prep does it by itself when the numbers are over 7 days old. Only reels
+72+ hours old count, trial reels are compared only with trial reels, and a trial
+he graduated is scored apart. Verdicts:
+- **USE**: 3+ reels, median views 1.5x the overall median or more, and skip rate
+  at or below the overall median.
+- **RETIRE**: 3+ reels, median views 0.6x the overall median or less.
+- **TEST**: everything else.
+
+All these numbers are lines in the Settings doc (SCORE ..., REPURPOSE PERCENT,
+RETEST AT MOST 1 IN). Without the `instagram_manage_insights` permission on the
+token there is no skip rate, and USE goes by views only (`pick.basis` says so).
+
+**What `pick` says** (`python -m reels.run pick` shows it without changing anything):
+- `mode`: "repurpose" or "test". Every 5th reel is a test at 80%. Copy it into the
+  plan as `"mode"`.
+- `template` + `hook_form` ("Don't X", "question" or "statement"): use these. If
+  they don't suit the footage or the format, any pair in `copy_options` is fine.
+- `clips`: use the first one that fits the text. `start` is there when a good
+  moment is known; otherwise find it in step 6.
+- `concepts`: the allowed concept codes, best first.
+- **repurpose**: proven copy in fresh words over a proven clip. Never reuse a
+  hook from the Log.
+- **test**: exactly one new thing. Copy `changed` into the plan. "copy" = a
+  little-used concept from `concepts` over a proven clip. "clip" = proven copy over
+  a new or little-used clip from `clips`. Everything else stays proven.
+- `retired`: never use these. Only exception, a deliberate retest: a test slot
+  with `retest_allowed` true, `"retest": "<what>"` in the plan. Don't do it unless
+  there's a reason (e.g. Rolland asked).
+
+lint checks all of this. deliver writes "repurpose; ..." or "test: concept C08; ..."
+/ "test: clip SHOES-01; ..." in the Log notes, always with the concept code and
+the format: the Scoreboard reads them, so don't change that wording.
+Copy rules in CLAUDE.md still apply to every reel.
