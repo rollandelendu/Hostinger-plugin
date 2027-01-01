@@ -197,7 +197,7 @@ AI-made. Committed in `.claude/skills/` (unmodified) so they load in every sessi
 - **`/design-taste-frontend`** (Leonxlnx/taste-skill 2.6.0, MIT): art direction
   for new sites, landing pages and dashboards. This is the author's compact build
   (`node tools/pack.mjs`); the full repo is 122 MB. Its browser check needs
-  `CHROME_PATH=/opt/pw-browsers/chromium`.
+  `CHROME_PATH="$PWD/.claude/bin/chromium.sh"` (run from the repo root).
 - **`/impeccable`** (pbakaus/impeccable 4.13.22, Apache-2.0): critique, audit,
   polish, typeset, layout, etc., plus iOS and Android rules. Its launcher
   downloads a checksum-verified program from GitHub releases on first use; if
