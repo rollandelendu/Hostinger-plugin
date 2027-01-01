@@ -1,0 +1,6 @@
+out/
+parts/
+events.json
+*.mp4
+stills/
+__pycache__/

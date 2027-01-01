@@ -1,7 +1,9 @@
 # The Coat You Donated: treatment
 
 15 s · 1080×1920 · 24 fps (paper moves on twos) · Vintage Engraving Collage · English
-Typed slips and period music, no voice-over. Nothing has been rendered yet.
+Typed slips and period music, no voice-over.
+
+**As made:** the 30% and 20% slips land at 9.14 s and 10.31 s, later than planned, so each cut finishes first. Both stay up to the end. The coat lies on a mustard paper disc in shot 1. Sources: `FACTS.md`; licences: `CREDITS`.
 
 ## 1. Three structures
 

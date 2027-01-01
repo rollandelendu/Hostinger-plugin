@@ -1,0 +1,17 @@
+THE COAT YOU DONATED: third-party material
+
+Pictures
+- Coat: The Gazette of Fashion, 1872, unknown author. Public domain (author's life + 70 years).
+  https://commons.wikimedia.org/wiki/File:Mens_Coats_1872_Fashion_Plate.jpg
+- Steamer: specimen book of Farmer, Little & Co., 1867, unknown engraver. Public domain in the United States;
+  the page warns it may not be elsewhere. https://commons.wikimedia.org/wiki/File:Steamer_1867.png
+- Scissors: Pearson Scott Foresman, released into the public domain worldwide.
+  https://commons.wikimedia.org/wiki/File:Scissors_(PSF).png (licence read on the page of its SVG version)
+
+Fonts (SIL Open Font License 1.1, texts in fonts/): IM FELL English, Courier Prime, Abril Fatface, Alfa Slab One
+
+Sound: original score and sound effects. Instrument samples (CC0): VS Chamber Orchestra: Community Edition and
+Versilian Community Sample Library (Versilian Studios)
+
+Code: src/collage_lib.py and parts of index.html and mix.py are adapted from Lemo-Opuscar (MIT License,
+Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab), https://github.com/lemomo-ai/lemo-opuscar
