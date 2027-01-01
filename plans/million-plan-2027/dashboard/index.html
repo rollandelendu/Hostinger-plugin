@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My $1 million year</title>
+<meta name="claude:search" content="A money goal dashboard for one year. It shows sales made so far against the goal, a live countdown, what is needed per day and hour, a month by month chart, income streams, a to-do list, a what-if planner and a sales log. You log each sale and the rest of the year updates. Bold red and black look with a red digital clock. Also known as a goal tracker, income tracker or sales goal planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=Oxanium:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101114;--p:#1a1c21;--p2:#25282f;--ink:#fff;--mut:#adb1ba;--line:#30343c;--red:#e02619;--hot:#ff5143}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+h1,h2,h3,p{margin:0}em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--red)}
+.top{display:flex;align-items:center;gap:8px 20px;padding-block:12px;flex-wrap:wrap}
+.top h1{font-size:18px;font-weight:700;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;white-space:nowrap;flex:none}
+nav a[aria-current]{background:#fff;color:#101114}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:clamp(20px,4vw,52px)}
+.big{font-weight:800;font-size:clamp(64px,13vw,168px);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.l{font-size:clamp(52px,10vw,128px)}
+.hero em{font-size:clamp(28px,4vw,48px);line-height:1.1;display:block;margin-top:6px}
+.clock{background:#08090d;border-radius:26px;padding:clamp(20px,3vw,36px) 14px;border:10px solid #1c1e24;box-shadow:0 18px 0 -6px #0003;text-align:center}
+.clock b{font:700 clamp(30px,8.6vw,38px)/1 Oxanium,monospace;color:#ff3b2c;letter-spacing:.02em;display:flex;justify-content:center;font-variant-numeric:tabular-nums}
+.clock div{display:flex;justify-content:center;margin-top:10px;color:#c9ccd3;font-size:13px}.clock div span,.clock b span{width:23%}.clock div span:first-child,.clock b span:first-child{width:31%}.clock b span:not(:last-child){border-right:2px solid #30343c}
+.clock p{margin-top:16px;color:#c9ccd3}
+@media(min-width:820px){.clock b{font-size:clamp(30px,4vw,52px)}}
+.prog{grid-column:1/-1}.track{height:30px;background:#101114;border-radius:6px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:#fff;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.track s{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(120deg,#fff9 0 4px,#fff0 4px 9px)}
+.prog p{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;margin-top:10px;font-weight:600}
+.need{background:#fff;color:#101114}.need .w{padding-block:20px}.need h2{font-size:18px;margin-bottom:10px}
+.need dl{margin:0;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:12px 20px}.need dl div{display:flex;flex-direction:column-reverse}
+.need dd{margin:0;font-weight:800;font-size:clamp(24px,3.5vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.need dt{font:italic 22px/1.2 "Instrument Serif",serif}
+section{padding-top:clamp(28px,4vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+.sub{color:var(--mut);margin-top:6px;max-width:66ch}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.8vw,12px);margin-top:22px}
+.mon button{padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:270px;border-radius:8px}
+.mon span{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--mut);padding:6px 0;font-variant-numeric:tabular-nums}
+.col{position:relative;background:var(--p2);border-radius:5px 5px 0 0;overflow:hidden;transition:height .6s}.col i,.col s{position:absolute;left:0;right:0;bottom:0;background:var(--hot);transition:height .8s}
+.col s{background:repeating-linear-gradient(120deg,var(--hot) 0 4px,#0000 4px 9px)}
+.mon [aria-pressed=true] .col{background:#4a4f5a}.mon [aria-pressed=true] span{color:#fff}.mon button:hover .col{background:#3b3f49}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mut);font-size:14px;margin-top:6px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:var(--p2)}
+.pan{background:var(--p);border-radius:14px;padding:clamp(16px,2.4vw,28px);margin-top:16px}
+.pan h3{font-size:20px;display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 32px;margin-top:10px}
+.goals p{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.goals b{white-space:nowrap;font-variant-numeric:tabular-nums}.ok{color:#7ee2a0}
+.sr{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.sr>span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:18px;font-weight:600}.sr b{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}.sr small{color:var(--mut);font-size:15px;font-weight:500}
+.bar{display:block;height:12px;background:var(--p2);border-radius:4px;margin-top:10px;position:relative;overflow:hidden}.bar i,.bar s{position:absolute;inset:0 auto 0 0;background:var(--hot);transition:width .8s}.bar s{background:repeating-linear-gradient(120deg,var(--hot) 0 4px,#0000 4px 9px)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:6px 0 26px}.det h3{font-size:17px;margin-bottom:6px}.det ol{margin:0;padding-left:20px}.det li{margin-bottom:8px}
+.it{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.it b{white-space:nowrap}.it small{display:block;color:var(--mut);font-size:14px}
+.tk{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
+.tk>button:first-child{display:flex;gap:14px;flex:1;text-align:left;padding:11px 0}.tk i{flex:none;width:24px;height:24px;border:2px solid #767c88;border-radius:7px;display:grid;place-items:center}
+.tk.d i{background:var(--hot);border-color:var(--hot)}.tk.d i::after{content:"";width:6px;height:12px;border:solid #101114;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.tk.d span{color:var(--mut);text-decoration:line-through}
+.x{color:var(--mut);padding:0 12px;font-size:14px}.x:hover{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips button{padding:8px 16px;border-radius:99px;background:var(--p2);font-weight:600}.chips [aria-pressed=true]{background:#fff;color:#101114}
+.grp{break-inside:avoid;padding-top:24px}.grp h3{font-size:19px;display:flex;justify-content:space-between;gap:12px}.grp h3 small{color:var(--mut);font-weight:500}.cols{columns:2;column-gap:56px}
+.btn{background:var(--red);color:#fff;font-weight:700;padding:10px 22px;border-radius:99px}.btn.w2{background:#fff;color:#101114}.btn.g{background:var(--p2)}
+.fab{position:fixed;right:max(16px,4vw);bottom:max(20px,env(safe-area-inset-bottom));font-size:18px;min-height:56px;padding:0 28px;box-shadow:0 6px 24px #000a;z-index:5;background:#fff;color:#101114}
+input,select{background:var(--p2);border:1px solid #4a4f5a;border-radius:10px;min-height:48px;padding:8px 14px;width:100%;font-size:17px}
+label{display:block;font-weight:600;margin-top:14px}label input,label select{margin-top:6px;font-weight:500}
+dialog{background:var(--p);color:#fff;border:0;border-radius:20px;padding:24px;width:min(520px,calc(100vw - 24px));max-height:92vh}dialog::backdrop{background:#000b}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.act{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.act .btn:first-child{flex:1}
+input[type=range]{appearance:none;-webkit-appearance:none;border:0;padding:0;height:44px;min-height:44px;background:linear-gradient(var(--hot),var(--hot)) 0/var(--v,50%) 10px no-repeat,linear-gradient(var(--p2),var(--p2)) 0/100% 10px no-repeat;background-position:0 50%;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:0}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0}
+.wi{position:sticky;top:0;background:var(--bg);padding:14px 0;z-index:3;border-bottom:1px solid var(--line)}.wi p{font-size:18px;font-weight:600;margin-top:8px}
+.add{display:flex;gap:10px;margin-top:18px}
+#win{position:fixed;inset:0;z-index:20;background:var(--red);display:none;place-content:center;text-align:center;padding:20px}#win.on{display:grid;animation:in .25s}#win em{font-size:clamp(30px,6vw,60px)}
+@keyframes in{from{clip-path:circle(0 at 90% 95%)}to{clip-path:circle(150% at 90% 95%)}}
+#toast{position:fixed;left:16px;bottom:24px;background:#fff;color:#101114;border-radius:12px;padding:6px 8px 6px 18px;display:none;align-items:center;gap:10px;font-weight:600;z-index:9;max-width:calc(100vw - 190px)}#toast button{color:var(--red);font-weight:700;padding:0 10px}
+.msg{padding:60px 0;font-size:20px}[hidden]{display:none!important}
+@media(max-width:819px){.hero,.two,.det{grid-template-columns:minmax(0,1fr)}.cols{columns:1}.need dl{grid-template-columns:repeat(6,1fr)}.need dl div{grid-column:span 2}.need dl div:nth-child(n+4){grid-column:span 3}.mon button{height:210px}}
+@media(max-width:560px){.mon .v{display:none}.mon span{font-size:12px}.top h1{width:100%}.mon .mn{font-size:0}.mon .mn::first-letter{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="w"><div class="top"><h1 id="name">My $1 million year</h1><nav id="nav" aria-label="Pages"></nav></div>
+<div class="hero" id="hero" hidden><div><div class="big" id="made">$0</div><em id="of"></em></div>
+<div class="clock" role="timer" aria-label="Time left this year"><b id="clk"></b><div><span>days</span><span>hours</span><span>min</span><span>sec</span></div><p id="clkp"></p></div>
+<div class="prog"><div class="track"><s id="pb"></s><i id="pm"></i></div><p><span id="pl"></span><span id="pr"></span></p></div></div></div></header>
+<div class="need" id="need" hidden><div class="w"><h2>From right now, I need to make</h2><dl id="nd"></dl></div></div>
+<main class="w" id="main"><p class="msg" id="msg">Opening your plan...</p></main>
+<button class="btn fab" id="log" hidden>Log a sale</button>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt">Log a sale</h2>
+<label for="fi">What did you sell?<select id="fi"></select></label>
+<div class="r2"><label for="fq">How many?<input id="fq" type="number" min="1" step="1" inputmode="numeric" required></label><label for="fa">Total amount ($)<input id="fa" type="number" min="0" step="0.01" inputmode="decimal" required></label></div>
+<label for="fd">Date<input id="fd" type="date" required></label><label for="fn">Note (optional)<input id="fn" type="text" maxlength="200" autocomplete="off"></label>
+<p class="sub" id="fh"></p><div class="act"><button class="btn" id="fs">Save sale</button><button type="button" class="btn g" id="fx">Cancel</button></div></form></dialog>
+<div id="win" aria-live="polite"><div class="big l" id="wa"></div><em id="wt"></em></div><div id="toast" role="status"><span id="tt"></span><button id="tu">Undo</button></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=(n,c=0)=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:c,maximumFractionDigits:c}),N=n=>Math.round(n).toLocaleString('en-US');
+const K=n=>n>=1000?'$'+Math.round(n/1000)+'K':D(n),MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const V=[['dashboard','Dashboard'],['streams','Streams'],['to-do','To do'],['what-if','What if'],['sales','Sales']],p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+let db,P,S=[],T=[],I={},st={m:null,open:'',g:'week',w:{}},draft=null,editId='',shown=0,C,raf;
+const saved=self.claude?.hot?.data;if(saved?.st)st={...st,...saved.st};
+const snap=()=>self.claude?.hot?.snapshot(()=>({st,draft:$('dlg').open?{id:editId,i:$('fi').value,q:$('fq').value,a:$('fa').value,d:$('fd').value,n:$('fn').value}:null}));
+const view=()=>V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard';
+const now=()=>new Date(),end=()=>new Date(P.year+1,0,1),start=()=>new Date(P.year,0,1);
+// What is done, what is booked for later, and how each month's goal moves.
+// A short month adds to the next one once it ends. Extra comes off the months after it right away.
+function calc(){const t=iso(now()),n=now(),cm=n<start()?-1:n>=end()?12:n.getMonth(),c={made:0,booked:0,plan:0,cm,month:[...Array(12)].map(()=>({goal:0,made:0,booked:0})),s:{},i:{}};
+ const extra=[];for(const s of P.streams){const a=c.s[s.id]={made:0,booked:0,plan:0,month:[...Array(12)].map(()=>({goal:0,made:0,booked:0}))};
+  for(const i of s.items){const q=Array(12).fill(0),o=c.i[i.id]={sold:0,plan:i.months.reduce((x,y)=>x+y,0),goal:[],q};a.plan+=o.plan*i.price;
+   for(const x of S)if(x.item===i.id&&x.date.startsWith(P.year+'-')){const m=+x.date.slice(5,7)-1,k=x.date>t?'booked':'made';q[m]+=x.qty;o.sold+=x.qty;a[k]+=x.amount;a.month[m][k]+=x.amount}
+   let carry=0;for(let m=0;m<12;m++){const w=i.months[m]+carry;o.goal[m]=Math.max(0,w);a.month[m].goal+=o.goal[m]*i.price;const r=w-q[m];carry=m<cm?r:Math.min(0,r)}}
+  c.made+=a.made;c.booked+=a.booked;c.plan+=a.plan;a.month.forEach((x,m)=>{for(const k in x)c.month[m][k]+=x[k]})}
+ for(const x of S)if(!I[x.item]&&x.date.startsWith(P.year+'-')){const m=+x.date.slice(5,7)-1,k=x.date>t?'booked':'made';c[k]+=x.amount;c.month[m][k]+=x.amount}
+ return c}
+const pc=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0)),bar=a=>`<span class="bar"><s style="width:${pc(a.made+a.booked,a.plan)}%"></s><i style="width:${pc(a.made,a.plan)}%"></i></span>`;
+const per=e=>{const n=now(),d=iso(n);if(e==='day')return d;if(e==='month')return d.slice(0,7);if(e==='quarter')return d.slice(0,4)+'q'+(n.getMonth()/3|0);const w=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7);return'w'+iso(w)};
+const isD=t=>t.every?t.done===per(t.every):!!t.done;
+const task=t=>`<div class="tk ${isD(t)?'d':''}"><button data-t="${E(t.id)}" aria-pressed="${isD(t)}"><i></i><span>${E(t.t)}</span></button>${view()==='to-do'?`<button class="x" data-del="${E(t.id)}" aria-label="Remove ${E(t.t)}">Remove</button>`:''}</div>`;
+const srow=(s,x='')=>{const a=C.s[s.id];return`<button class="sr" data-s="${E(s.id)}" ${x}><span>${E(s.name)}<b>${D(a.made)} <small>of ${D(a.plan)}</small></b></span>${bar(a)}</button>`};
+const goals=(ss,m)=>ss.flatMap(s=>s.items).filter(i=>C.i[i.id].goal[m]||C.i[i.id].q[m]).map(i=>{const o=C.i[i.id],ok=o.q[m]>=o.goal[m];return`<p><span>${E(i.many[0].toUpperCase()+i.many.slice(1))}</span><b class="${ok?'ok':''}">${N(o.q[m])} of ${N(o.goal[m])}${ok?' done':''}</b></p>`}).join('')||'<p>No sales planned this month.</p>';
+const cur=()=>Math.max(0,Math.min(11,C.cm));
+const R={
+dashboard(){const m=st.m??cur(),mx=Math.max(...C.month.map(x=>Math.max(x.goal,x.made+x.booked)))||1,x=C.month[m],up=T.filter(t=>!isD(t)&&!t.every).slice(0,6);
+ return`<section><h2>The year, month by month</h2><p class="sub">Miss a month and it adds to the next one. Beat a month and the rest get easier. Tap a month to see its goals.</p>
+ <div class="mon">${C.month.map((a,k)=>{const t=Math.max(a.goal,a.made+a.booked);return`<button data-m="${k}" aria-pressed="${k===m}" aria-label="${MN[k]}, goal ${D(a.goal)}, made ${D(a.made)}"><span class="v">${K(t)}</span><div class="col" style="height:${Math.max(4,t/mx*200)/2.7}%"><s style="height:${pc(a.made+a.booked,t)}%"></s><i style="height:${pc(a.made,t)}%"></i></div><span class="mn">${MN[k].slice(0,3)}</span></button>`}).join('')}</div>
+ <p class="key"><span><i></i>Goal</span><span><i style="background:var(--hot)"></i>Made</span><span><i style="background:repeating-linear-gradient(120deg,var(--hot) 0 3px,#0000 3px 6px)"></i>Booked for later</span></p>
+ <div class="pan"><h3><span>${MN[m]}</span><span>${D(x.made)}${x.booked?` made, ${D(x.booked)} booked,`:''} of ${D(x.goal)}</span></h3><div class="goals">${goals(P.streams,m)}</div></div></section>
+ <div class="two"><section><h2>${P.streams.length} ways to get there</h2>${P.streams.map(s=>srow(s)).join('')}</section>
+ <section><h2>Do this next</h2><div style="margin-top:6px">${up.map(task).join('')||'<p class="sub">Your list is clear.</p>'}</div><p style="margin-top:16px"><a class="btn g" style="display:inline-block;text-decoration:none" href="#to-do">See the whole list</a></p></section></div>`},
+streams(){const m=cur();return`<section><h2>The plan of attack</h2><p class="sub">Tap a stream to see its goals for this month and how to hit them.</p>${P.streams.map(s=>{const o=st.open===s.id;return srow(s,`aria-expanded="${o}"`)+(o?`<div class="det"><div><h3>${MN[m]}</h3><div class="goals" style="grid-template-columns:1fr;margin:0 0 18px">${goals([s],m)}</div><h3>The whole year</h3>${s.items.map(i=>{const a=C.i[i.id];return`<div class="it"><span>${E(i.name)}<small>${D(i.price)} each</small></span><b>${a.plan?`${N(a.sold)} of ${N(a.plan)}`:`${N(a.sold)} sold`}</b></div>`}).join('')}</div><div><h3>Number to hit</h3><p style="margin-bottom:16px">${E(s.hit)}</p><h3>How to get there</h3><ol>${s.steps.map(x=>`<li>${E(x)}</li>`).join('')}</ol><p class="sub" style="margin-top:14px">${E(s.about)}</p></div></div>`:'')}).join('')}</section>`},
+'to-do'(){const G=[['week','This week'],['build','Build'],['ready','Get ready'],['routine','Routine'],['mine','Added by me']],L=T.filter(t=>t.g===st.g),H=[...new Set(L.map(t=>t.h))],dn=T.filter(t=>!t.every&&isD(t)).length,al=T.filter(t=>!t.every).length;
+ return`<section><h2>${dn} of ${al} done</h2><span class="bar"><i style="width:${pc(dn,al)}%"></i></span><div class="chips">${G.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]===st.g}">${g[1]} (${T.filter(t=>t.g===g[0]&&!isD(t)).length})</button>`).join('')}</div>
+ <form class="add" id="af"><input id="an" aria-label="New task" placeholder="Add something to do" maxlength="200" autocomplete="off"><button class="btn w2">Add</button></form>
+ <div class="${H.length>1?'cols':''}">${H.map(h=>{const l=L.filter(t=>t.h===h);return`<div class="grp"><h3>${E(h)}<small>${l.filter(isD).length} of ${l.length}</small></h3>${l[0].note?`<p class="sub">${E(l[0].note)}</p>`:''}${l.map(task).join('')}</div>`}).join('')||'<p class="sub" style="margin-top:20px">Nothing here yet.</p>'}</div>${st.g==='routine'?'<p class="sub" style="margin-top:20px">These uncheck themselves when the next day, week, month or quarter starts.</p>':''}</section>`},
+'what-if'(){return`<section><h2>What if it goes differently?</h2><p class="sub">Slide any stream up or down to see where the year lands. This doesn't change your plan.</p><div class="wi"><div class="big l" id="wv"></div><p id="wp"></p></div>${P.streams.map(s=>`<div style="padding-top:20px"><div class="it" style="border:0;padding:0;font-size:18px;font-weight:600"><label for="w-${E(s.id)}" style="margin:0">${E(s.name)}</label><b id="a-${E(s.id)}"></b></div><input type="range" id="w-${E(s.id)}" data-w="${E(s.id)}" min="0" max="200" step="5" value="${st.w[s.id]??100}"><p class="sub" style="margin:0" id="u-${E(s.id)}"></p></div>`).join('')}<div class="chips"><button data-p="100">Back to the plan</button><button data-p="50">Everything sells half</button><button data-p="0t">No truckloads</button><button data-p="150">Everything sells 50% more</button></div></section>`},
+sales(){const L=[...S].sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));return`<section><h2>${L.length?`${N(L.length)} ${L.length===1?'sale':'sales'} logged`:'No sales yet'}</h2><p class="sub">${L.length?'Tap a sale to change it or take it out. Sales with a later date count as booked until that day.':'Log your first one and watch the whole year move.'}</p><div style="margin-top:12px">${L.map(x=>`<button class="sr" data-e="${E(x.id)}"><span>${E((x.qty>1?N(x.qty)+' x ':'')+(I[x.item]?.name||'Something else'))}<b>${D(x.amount,x.amount%1?2:0)}</b></span><small>${new Date(x.date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}${x.date>iso(now())?', booked':''}${x.note?'. '+E(x.note):''}</small></button>`).join('')}</div></section>`}};
+function whatif(){let t=0;for(const s of P.streams){const f=(st.w[s.id]??100)/100;let a=0,u=[];for(const i of s.items){const q=Math.round(C.i[i.id].plan*f);if(C.i[i.id].plan){a+=q*i.price;u.push(N(q)+' '+i.many)}}t+=a;$('a-'+s.id).textContent=D(a);$('u-'+s.id).textContent=u.join(', ');$('w-'+s.id).style.setProperty('--v',(st.w[s.id]??100)/2+'%')}
+ $('wv').textContent=D(t);const g=P.goal-t,e=P.streams.slice(0,4).filter(s=>s.id!=="coach").map(s=>s.items.filter(i=>C.i[i.id].plan).reduce((a,b)=>b.price>a.price?b:a));$('wp').textContent=g<=0?`That's ${D(-g)} over the goal.`:`${D(g)} short. To make that up: ${e.map(i=>N(Math.ceil(g/i.price))+' more '+i.many).join(', or ')}.`}
+function count(to){cancelAnimationFrame(raf);const from=shown,t0=performance.now();shown=to;const f=t=>{const k=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,(t-t0)/1100),v=from+(to-from)*(1-(1-k)**4);const s=D(Math.round(v));$('made').textContent=s;$('made').classList.toggle('l',s.length>6);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function tick(){if(!P||!C)return;const n=now(),ms=Math.max(0,end()-Math.max(n,start())),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,mi=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+ $('clk').innerHTML=[d,p2(h),p2(mi),p2(s)].map(x=>`<span>${x}</span>`).join('');const days=ms/864e5,left=Math.max(0,P.goal-C.made);
+ const r=days?[[left/Math.max(1,days/30.4167),'a month',0],[left/Math.max(1,days/7),'a week',0],[left/Math.max(1,days),'a day',0],[left/days/24,'an hour',2],[left/days/1440,'a minute',2]]:[];
+ $('nd').innerHTML=r.map(x=>`<div><dt>${x[1]}</dt><dd>${D(x[0],x[2])}</dd></div>`).join('');
+ if(C.day!==iso(n)){draw()}}
+function draw(){if(!P)return;C=calc();C.day=iso(now());const v=view(),ae=document.activeElement?.id;$('name').textContent=P.name;document.title=P.name;
+ $('nav').innerHTML=V.map(x=>`<a href="#${x[0]}" ${x[0]===v?'aria-current="page"':''}>${x[1]}</a>`).join('');
+ $('hero').hidden=$('need').hidden=v!=='dashboard';$('log').hidden=false;
+ if(shown!==C.made||$('made').textContent==='$0')count(C.made);$('of').textContent='made so far, of '+D(P.goal);$('pm').style.width=pc(C.made,P.goal)+'%';$('pb').style.width=pc(C.made+C.booked,P.goal)+'%';
+ const n=now(),dy=Math.max(1,Math.min(365,Math.floor((n-start())/864e5)+1)),m=cur(),x=C.month[m];$('clkp').textContent=`Day ${dy} of ${Math.round((end()-start())/864e5)}`;
+ $('pl').textContent=x.made>=x.goal&&x.goal?`${MN[m]} goal hit. Extra now comes off the next months.`:`${D(x.goal-x.made)} to go in ${MN[m]}`;$('pr').textContent=C.booked?`${D(C.booked)} more is booked`:`${(C.made/P.goal*100).toFixed(1)}% there`;
+ const keep=$('an')?.value;$('main').innerHTML=R[v]();if(keep&&$('an'))$('an').value=keep;if(ae&&$(ae)&&ae!=='log')$(ae).focus();if(v==='what-if')whatif();
+ if($('fi').options.length<2)$('fi').innerHTML=P.streams.map(s=>`<optgroup label="${E(s.name)}">${s.items.map(i=>`<option value="${E(i.id)}">${E(i.name)} (${D(i.price)})</option>`).join('')}</optgroup>`).join('')+'<option value="other">Something else</option>';
+ snap()}
+let hide;const toast=(t,u)=>{clearTimeout(hide);$('tt').textContent=t;$('tu').hidden=!u;$('tu').onclick=()=>{$('toast').style.display='none';u()};$('toast').style.display='flex';hide=setTimeout(()=>$('toast').style.display='none',6000)};
+const go=p=>p.catch(()=>toast("That didn't save. Check your connection and try again."));
+const hint=()=>{const f=$('fd').value>iso(now());$('fh').textContent=f?'This date is in the future, so it counts as booked until then.':''};
+function openD(x){editId=x?.id||'';$('dt').textContent=editId?'Change this sale':'Log a sale';$('fi').value=x?.item||P.streams[0].items[0].id;$('fq').value=x?.qty||1;$('fa').value=x?.amount??I[$('fi').value]?.price??'';$('fd').value=x?.date||iso(now());$('fn').value=x?.note||'';$('fx').textContent=editId?'Delete':'Cancel';hint();if(!$('dlg').open)$('dlg').showModal();snap()}
+const fill=()=>{const i=I[$('fi').value];if(i)$('fa').value=+(i.price*(+$('fq').value||1)).toFixed(2)};$('fi').onchange=fill;$('fq').oninput=fill;$('fd').onchange=hint;$('f').oninput=snap;
+$('log').onclick=()=>openD();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('fx').onclick=()=>{$('dlg').close();if(!editId)return;const x=S.find(y=>y.id===editId);if(!x)return;const{id,...d}=x;go(db.doc('sales/'+id).delete().then(()=>toast('Sale deleted.',()=>go(db.doc('sales/'+id).set(d)))))};
+$('f').onsubmit=async e=>{e.preventDefault();const a=+$('fa').value,old=S.find(x=>x.id===editId),d={item:$('fi').value,qty:Math.max(1,Math.round(+$('fq').value||1)),amount:a,date:$('fd').value,note:$('fn').value.trim(),at:old?.at||Date.now()},id=editId||'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ $('fs').disabled=true;try{await db.doc('sales/'+id).set(d);$('dlg').close();if(!old){const f=d.date>iso(now());$('wa').textContent='+'+D(a);$('wt').textContent=f?'booked':D(Math.max(0,P.goal-C.made-(S.some(x=>x.id===id)?0:a)))+' to go';$('win').className='on';setTimeout(()=>$('win').className='',1900)}else toast('Sale updated.')}catch{toast("That didn't save. Check your connection and try again.")}$('fs').disabled=false};
+$('win').onclick=()=>$('win').className='';
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.m){st.m=+d.m;draw()}else if(d.s){if(view()==='streams'){st.open=st.open===d.s?'':d.s;draw()}else{st.open=d.s;location.hash='streams'}}
+ else if(d.t){const t=T.find(x=>x.id===d.t);go(db.doc('tasks/'+t.id).update({done:isD(t)?'':t.every?per(t.every):'yes'}))}
+ else if(d.del){const{id,...t}=T.find(x=>x.id===d.del);go(db.doc('tasks/'+id).delete().then(()=>toast('Removed.',()=>go(db.doc('tasks/'+id).set(t)))))}
+ else if(d.g){st.g=d.g;draw()}else if(d.e)openD(S.find(x=>x.id===d.e));
+ else if(d.p){for(const s of P.streams)st.w[s.id]=d.p==='0t'?(s===P.streams[0]?0:100):+d.p;draw()}};
+$('main').oninput=e=>{const w=e.target.dataset.w;if(w){st.w[w]=+e.target.value;whatif();snap()}};
+$('main').onsubmit=e=>{e.preventDefault();const v=$('an').value.trim();if(!v)return;$('an').value='';st.g='mine';go(db.doc('tasks/u'+Date.now().toString(36)).set({t:v,g:'mine',h:'Added by me',n:Date.now(),done:''}));draw()};
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});setInterval(tick,1000);
+(async()=>{const late=setTimeout(()=>{if(!P)$('msg').textContent="Your plan is taking a while to open. Check your connection, then open this page again."},10000);
+ db=await self.claude?.use('db');if(!db){$('msg').textContent='Sign in to Claude to open this plan.';return}
+ const bad=()=>{if(!P)$('msg').textContent="Your plan couldn't open. Try this page again in a minute."},rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));let first=1;
+ const ready=()=>{if(P){clearTimeout(late);draw();tick();if(first){first=0;if(saved?.draft){const x=saved.draft;openD({id:x.id,item:x.i,qty:x.q,amount:x.a,date:x.d,note:x.n})}}}};
+ db.doc('plan/main').onSnapshot(s=>{if(s.exists){P=s.data();I={};for(const x of P.streams)for(const i of x.items)I[i.id]=i;ready()}else if(!s.metadata?.fromCache)$('msg').textContent='No plan here yet.'},bad);
+ db.collection('sales').onSnapshot(s=>{S=rows(s).filter(x=>x.date&&x.amount>=0);ready()},bad);
+ db.collection('tasks').onSnapshot(s=>{T=rows(s).sort((a,b)=>a.n-b.n);ready()},bad)})();
+}</script></body></html>
