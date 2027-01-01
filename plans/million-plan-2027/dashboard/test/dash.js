@@ -6,7 +6,7 @@ const errs=[];async function pg(w,h,sales,when,sc=1){const c=await b.newContext(
 const seed=[{item:'load',qty:1,amount:12900,date:'2027-03-05',note:'Shoes load',at:1}];
 await Promise.all([(async()=>{const p=await pg(1180,820,seed,'2027-01-01T09:00:00');await p.screenshot({path:o+'d1.png',fullPage:true});
  // log flow
- await p.click('#log');await p.selectOption('#fi','c_truck');await p.fill('#fq','2');const amt=await p.inputValue('#fa');await p.screenshot({path:o+'d2.png'});await p.click('#fs');await p.clock.runFor(600);await p.screenshot({path:o+'d3.png'});await p.clock.runFor(3000);
+ await p.click('#log');await p.selectOption('#fi','c_truck');await p.fill('#fq','2');const amt=await p.inputValue('#fa');await p.screenshot({path:o+'d2.png'});await p.click('#fs');await p.waitForTimeout(1200);await p.screenshot({path:o+'d3.png'});await p.clock.runFor(3000);
  console.log('amt',amt,'made',await p.textContent('#made'),'need',(await p.textContent('#nd')));
  for(const v of ['streams','to-do','what-if','sales']){await p.evaluate(v=>location.hash=v,v);await p.clock.runFor(300);if(v==='streams')await p.click('[data-s=ai]');if(v==='what-if')await p.click('[data-p="0t"]');await p.clock.runFor(1200);await p.screenshot({path:o+'v-'+v+'.png'})}
  await p.click('[data-e]');await p.click('#fx');await p.clock.runFor(300);console.log('toast',await p.textContent('#tt'));await p.click('#tu');await p.clock.runFor(300);console.log('sales',await p.evaluate(()=>Object.keys(__st).filter(k=>k.startsWith('sales')).length));
