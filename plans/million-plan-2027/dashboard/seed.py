@@ -33,7 +33,7 @@ G=[('trucks','Truckloads',['load']),('ai','AI systems for roofers',['ai_setup','
 ('apps','Bale finder and social media system',['app_basic','app_prem','app_year','sys_setup','sys_month']),('brand','Personal brand',['br_deal','br_seat','br_talk']),('planner','Goal planner app',['gp_month','gp_year'])]
 P={'co_full':2997,'gp_year':79}
 up=lambda s:s[0].upper()+s[1:]
-plan={'name':'My $1 million year','year':2027,'goal':1000000,'streams':[{'id':g,'name':n,'hit':up(cap['st'][i][2]),'about':cap['st'][i][3].replace('’',"'"),'steps':[s.replace('’',"'") for s in cap['st'][i][4]],
+plan={'name':"Rolland's $1 Million Year",'year':2027,'goal':1000000,'streams':[{'id':g,'name':n,'hit':up(cap['st'][i][2]),'about':cap['st'][i][3].replace('’',"'"),'steps':[s.replace('’',"'") for s in cap['st'][i][4]],
  'items':[{'id':k,'name':L[k][0],'many':L[k][1],'price':I[k][0] if k in I else P[k],'months':M.get(k,[0]*12)} for k in ks]} for i,(g,n,ks) in enumerate(G)]}
 assert sum(i['price']*sum(i['months']) for s in plan['streams'] for i in s['items'])==1005697
 json.dump(plan,open('plan.json','w'))
