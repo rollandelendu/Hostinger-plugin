@@ -188,3 +188,25 @@ Both are enabled in `.claude/settings.json`.
   new session. `CLAUDE_SEO_TRUSTED_PROXIES` in settings lets it use the cloud
   machine's local proxy. Sites being audited must be in the environment's
   allowed hosts (usedclothingincomemastery.com already is).
+
+## Design skills (added Jan 2027)
+
+For websites, web apps and native app screens that must look expensive, not
+AI-made. Committed in `.claude/skills/` (unmodified) so they load in every session.
+
+- **`/design-taste-frontend`** (Leonxlnx/taste-skill 2.6.0, MIT): art direction
+  for new sites, landing pages and dashboards. This is the author's compact build
+  (`node tools/pack.mjs`); the full repo is 122 MB. Its browser check needs
+  `CHROME_PATH=/opt/pw-browsers/chromium`.
+- **`/impeccable`** (pbakaus/impeccable 4.13.22, Apache-2.0): critique, audit,
+  polish, typeset, layout, etc., plus iOS and Android rules. Its launcher
+  downloads a checksum-verified program from GitHub releases on first use; if
+  that fails the skill has a manual fallback. Its auto-run hooks are not installed.
+- **Emil Kowalski's 17 skills** (emilkowalski/skills 2.0.0, MIT): motion and
+  finishing detail. `/emil-design-eng` is the main one; `/animate-expo` is for
+  React Native, `/mobile-native` makes web apps feel native, `/ask-emil` routes.
+
+**Use one skill to set the direction, never several at once.** New page or site:
+taste, then `/impeccable critique` and `polish`, then Emil for motion. App UI or
+native screens: impeccable leads, then Emil. Rolland's own brand and brief win
+over any skill's taste. Reel graphics still use `motion-design`.
